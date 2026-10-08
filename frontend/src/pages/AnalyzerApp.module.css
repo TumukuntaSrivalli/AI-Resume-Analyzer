@@ -1,0 +1,224 @@
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.navbar {
+  padding: 16px 5%;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.backBtn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.backBtn:hover {
+  color: var(--text-primary);
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--primary);
+}
+
+.main {
+  flex: 1;
+  padding: 40px 5%;
+  display: flex;
+  flex-direction: column;
+}
+
+.inputSection {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-bottom: 32px;
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 400px;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.icon {
+  color: var(--secondary);
+}
+
+.dropzone {
+  flex: 1;
+  border: 2px dashed var(--glass-border);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.dropzone:hover, .dropzoneActive {
+  border-color: var(--primary);
+  background: rgba(99, 102, 241, 0.05);
+}
+
+.dropzoneFilled {
+  border: 2px solid var(--primary);
+  background: rgba(99, 102, 241, 0.1);
+}
+
+.dropContent {
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.uploadIcon {
+  color: var(--primary);
+  margin-bottom: 16px;
+}
+
+.dropContent span {
+  display: block;
+  font-size: 0.875rem;
+  margin-top: 8px;
+  opacity: 0.7;
+}
+
+.fileInfo {
+  text-align: center;
+}
+
+.fileIcon {
+  color: var(--success);
+  margin-bottom: 16px;
+}
+
+.fileInfo p {
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.textarea {
+  flex: 1;
+  resize: none;
+  min-height: 200px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--glass-border);
+  padding: 16px;
+  border-radius: 12px;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.textarea:focus {
+  outline: none;
+  border-color: var(--secondary);
+}
+
+.actionRow {
+  display: flex;
+  justify-content: center;
+}
+
+.analyzeBtn {
+  font-size: 1.25rem;
+  padding: 16px 48px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.analyzeBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Loading state */
+.loadingSection {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.spinner {
+  color: var(--primary);
+  animation: spin 1s linear infinite;
+  margin-bottom: 32px;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.loadingSection p {
+  color: var(--text-secondary);
+  margin-top: 16px;
+  margin-bottom: 40px;
+}
+
+.progressSteps {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: left;
+}
+
+.step {
+  color: var(--success);
+  font-weight: 500;
+  opacity: 0.7;
+}
+
+.activeStep {
+  color: var(--primary);
+  opacity: 1;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.7; }
+  50% { opacity: 1; }
+  100% { opacity: 0.7; }
+}
+
+.dashboardContainer {
+  width: 100%;
+}

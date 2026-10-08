@@ -1,0 +1,24 @@
+Jane Doe
+Frontend Developer
+Email: jane.doe@example.com
+
+Summary:
+Passionate Frontend Developer with 4 years of experience building scalable web applications. Strong focus on modern JavaScript frameworks and user experience.
+
+Skills:
+- JavaScript, TypeScript, React, HTML, CSS, Redux
+- Git, Webpack, Vite, REST APIs
+- Familiar with Node.js and SQL
+
+Experience:
+Web Developer | Tech Innovations Inc | 2021 - Present
+- Developed and maintained multiple React-based web applications, serving thousands of users.
+- Collaborated with UI/UX designers to implement pixel-perfect responsive designs.
+- Optimized application performance, reducing initial load time by 20%.
+
+Junior Developer | StartUp Solutions | 2019 - 2021
+- Fixed bugs and implemented minor features using vanilla JavaScript and jQuery.
+- Assisted in the migration of a legacy application to React.
+
+Education:
+B.S. in Computer Science | University of Technology | 2015 - 2019
