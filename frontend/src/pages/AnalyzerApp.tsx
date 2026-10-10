@@ -7,6 +7,30 @@ import { useDropzone } from 'react-dropzone';
 import Dashboard from '../components/Dashboard';
 import styles from './AnalyzerApp.module.css';
 
+const RESUME_KEYWORDS = [
+  'experience', 'education', 'skills', 'projects', 'resume', 'email', 'phone',
+  'employment', 'internship', 'college', 'university', 'developer', 'engineering',
+  'java', 'react', 'python', 'sql', 'node', 'javascript', 'typescript'
+];
+
+const validateResumeText = (text: string) => {
+  const normalized = text.toLowerCase().replace(/\s+/g, ' ').trim();
+
+  if (!normalized || normalized.length < 120) {
+    return 'This does not look like a proper resume. Please upload a real resume with experience, education, skills, or project details.';
+  }
+
+  const score = RESUME_KEYWORDS.reduce((count, keyword) => {
+    return count + (normalized.includes(keyword) ? 1 : 0);
+  }, 0);
+
+  if (score < 2) {
+    return 'This file appears to be dummy or invalid content. Please upload a real resume or a valid resume text file.';
+  }
+
+  return null;
+};
+
 const AnalyzerApp = () => {
   const [file, setFile] = useState<File | null>(null);
   const [jd, setJd] = useState('');
@@ -26,8 +50,36 @@ const AnalyzerApp = () => {
     maxFiles: 1
   });
 
+  const readTextFromFile = (selectedFile: File) => {
+    return new Promise<string>((resolve, reject) => {
+      if (selectedFile.type === 'application/pdf' || selectedFile.name.toLowerCase().endsWith('.pdf')) {
+        resolve('');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result || ''));
+      reader.onerror = () => reject(new Error('Unable to read the file.'));
+      reader.readAsText(selectedFile);
+    });
+  };
+
   const handleAnalyze = async () => {
     if (!file || !jd) return;
+
+    if (file.type === 'text/plain' || file.name.toLowerCase().endsWith('.txt')) {
+      try {
+        const text = await readTextFromFile(file);
+        const validationMessage = validateResumeText(text);
+        if (validationMessage) {
+          alert(validationMessage);
+          return;
+        }
+      } catch (error) {
+        alert('Unable to read the uploaded file. Please upload a valid resume file.');
+        return;
+      }
+    }
 
     setLoading(true);
     const formData = new FormData();
@@ -35,7 +87,6 @@ const AnalyzerApp = () => {
     formData.append('jobDescription', jd);
 
     try {
-      // Point to backend server
       const res = await axios.post('http://localhost:5000/api/analyze', formData);
       setResult(res.data.result);
     } catch (err) {
@@ -123,7 +174,7 @@ const AnalyzerApp = () => {
                       <button
                         className="btn-secondary"
                         style={{ padding: '6px 12px', fontSize: '0.8rem' }}
-                        onClick={() => setJd("We are looking for a Full Stack Developer with strong experience in React, Node.js, and TypeScript. You should be familiar with Cloud technologies like AWS and containerization using Docker. Experience with GraphQL and CI/CD pipelines is a huge plus. You will be responsible for building scalable web applications and mentoring junior developers.")}
+                        onClick={() => setJd("We are looking for a Full Stack Developer with strong experience in React, Node.js, and TypeScript. You should be familiar with Cloud technologies like AWS, Docker, and CI/CD pipelines. Strong communication and problem-solving skills are required.")}
                       >
                         Load Demo JD
                       </button>
@@ -141,7 +192,7 @@ const AnalyzerApp = () => {
               <div className={styles.actionRow}>
                 <div className={styles.actionHint}>
                   <span>AI</span>
-                  Powered by Gemini — deep resume &amp; JD semantic analysis
+                  Resume intelligence
                 </div>
                 <button
                   className={`btn-primary ${styles.analyzeBtn}`}
