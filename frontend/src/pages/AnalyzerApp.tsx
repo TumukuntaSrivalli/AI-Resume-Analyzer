@@ -65,8 +65,29 @@ const AnalyzerApp = () => {
               exit={{ opacity: 0, x: -20 }}
               className={styles.inputSection}
             >
-              <h1>Analyze Your <span className="gradient-text">Resume</span></h1>
-              <p>Upload your resume and paste a job description to get a full AI-powered career intelligence report.</p>
+              <div className={styles.pageTopRow}>
+                <div>
+                  <h1>Analyze Your <span className="gradient-text">Resume</span></h1>
+                  <p>Upload your resume &amp; paste a job description to get your AI career report.</p>
+                </div>
+                <div className={styles.stepsRow}>
+                  <div className={`${styles.step} ${styles.stepActive}`}>
+                    <div className={styles.stepDot}>1</div>
+                    Upload
+                  </div>
+                  <div className={styles.stepConnector} />
+                  <div className={styles.step}>
+                    <div className={styles.stepDot}>2</div>
+                    Analyze
+                  </div>
+                  <div className={styles.stepConnector} />
+                  <div className={styles.step}>
+                    <div className={styles.stepDot}>3</div>
+                    Results
+                  </div>
+                </div>
+              </div>
+              <div className={styles.divider} />
               <div className={styles.grid}>
                 <div className={`glass-panel ${styles.panel}`}>
                   <div className={styles.panelHeader}>
@@ -118,12 +139,16 @@ const AnalyzerApp = () => {
               </div>
 
               <div className={styles.actionRow}>
+                <div className={styles.actionHint}>
+                  <span>AI</span>
+                  Powered by Gemini — deep resume &amp; JD semantic analysis
+                </div>
                 <button
                   className={`btn-primary ${styles.analyzeBtn}`}
                   disabled={!file || !jd}
                   onClick={handleAnalyze}
                 >
-                  Generate AI Analysis <ChevronRight size={20} />
+                  Generate AI Analysis <ChevronRight size={18} />
                 </button>
               </div>
             </motion.div>

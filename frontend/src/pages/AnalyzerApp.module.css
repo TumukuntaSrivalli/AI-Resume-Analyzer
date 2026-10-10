@@ -47,7 +47,7 @@
 /* ── MAIN ── */
 .main {
   flex: 1;
-  padding: 32px 5%;
+  padding: 16px 5% 24px;
   display: flex;
   flex-direction: column;
 }
@@ -58,47 +58,118 @@
   margin: 0 auto;
 }
 
+/* Page header row */
+.pageTopRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  gap: 16px;
+}
+
 .inputSection h1 {
-  font-size: 1.8rem;
+  font-size: 1.6rem;
   font-weight: 800;
-  margin-bottom: 6px;
+  margin-bottom: 2px;
   letter-spacing: -0.02em;
 }
 
 .inputSection > p {
   color: var(--text-secondary);
-  font-size: 0.9rem;
-  margin-bottom: 28px;
+  font-size: 0.85rem;
+  margin-bottom: 0;
+}
+
+/* Steps indicator */
+.stepsRow {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-shrink: 0;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.stepDot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.stepActive .stepDot {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+.stepActive {
+  color: var(--text-primary);
+}
+
+.stepConnector {
+  width: 28px;
+  height: 1px;
+  background: var(--glass-border);
+  margin: 0 4px;
+}
+
+.divider {
+  height: 1px;
+  background: var(--glass-border);
+  margin-bottom: 16px;
 }
 
 .grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  margin-bottom: 24px;
+  gap: 16px;
+  margin-bottom: 14px;
 }
 
 @media (max-width: 768px) {
   .grid { grid-template-columns: 1fr; }
+  .pageTopRow { flex-direction: column; align-items: flex-start; }
+  .stepsRow { display: none; }
 }
 
 /* ── PANELS ── */
 .panel {
   display: flex;
   flex-direction: column;
-  min-height: 380px;
+  min-height: 320px;
+  padding: 18px !important;
 }
 
 .panelHeader {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 18px;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--glass-border);
 }
 
 .panelHeader h2 {
-  font-size: 1rem;
+  font-size: 0.9rem;
   font-weight: 700;
+  letter-spacing: 0.01em;
 }
 
 .icon { color: var(--secondary); }
@@ -134,8 +205,8 @@
 
 .uploadIcon {
   color: var(--primary);
-  margin-bottom: 14px;
-  opacity: 0.7;
+  margin-bottom: 10px;
+  opacity: 0.65;
 }
 
 .dropContent p {
@@ -171,15 +242,16 @@
 .textarea {
   flex: 1;
   resize: none;
-  min-height: 200px;
+  min-height: 160px;
   background: rgba(0, 0, 0, 0.2);
   border: 1px solid var(--glass-border);
-  padding: 14px 16px;
-  border-radius: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
   color: var(--text-primary);
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 0.875rem;
   line-height: 1.6;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .textarea:focus {
@@ -191,21 +263,46 @@
 /* ── ACTION ROW ── */
 .actionRow {
   display: flex;
-  justify-content: center;
-  padding: 8px 0;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 0;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 12px 16px;
+}
+
+.actionHint {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.actionHint span {
+  background: rgba(79,70,229,0.15);
+  border: 1px solid rgba(79,70,229,0.3);
+  color: #a5b4fc;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  letter-spacing: 0.04em;
 }
 
 .analyzeBtn {
-  font-size: 1.1rem !important;
-  padding: 14px 44px !important;
+  font-size: 0.95rem !important;
+  padding: 11px 32px !important;
   display: flex;
   align-items: center;
-  gap: 10px;
-  border-radius: 14px !important;
+  gap: 8px;
+  border-radius: 10px !important;
 }
 
 .analyzeBtn:disabled {
-  opacity: 0.4;
+  opacity: 0.35;
   cursor: not-allowed;
 }
 
