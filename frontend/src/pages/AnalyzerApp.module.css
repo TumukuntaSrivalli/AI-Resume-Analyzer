@@ -6,10 +6,10 @@
 
 /* ── NAVBAR ── */
 .navbar {
-  padding: 14px 5%;
+  padding: 12px 5%;
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
   border-bottom: 1px solid var(--glass-border);
   backdrop-filter: blur(10px);
   position: sticky;
@@ -47,7 +47,7 @@
 /* ── MAIN ── */
 .main {
   flex: 1;
-  padding: 16px 5% 24px;
+  padding: 14px 5% 20px;
   display: flex;
   flex-direction: column;
 }
@@ -63,12 +63,12 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
   gap: 16px;
 }
 
 .inputSection h1 {
-  font-size: 1.6rem;
+  font-size: 1.5rem;
   font-weight: 800;
   margin-bottom: 2px;
   letter-spacing: -0.02em;
@@ -76,7 +76,7 @@
 
 .inputSection > p {
   color: var(--text-secondary);
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   margin-bottom: 0;
 }
 
@@ -92,22 +92,22 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 600;
   color: var(--text-secondary);
   white-space: nowrap;
 }
 
 .stepDot {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.65rem;
+  font-size: 0.6rem;
   font-weight: 800;
   color: var(--text-secondary);
   flex-shrink: 0;
@@ -124,23 +124,23 @@
 }
 
 .stepConnector {
-  width: 28px;
+  width: 24px;
   height: 1px;
   background: var(--glass-border);
-  margin: 0 4px;
+  margin: 0 3px;
 }
 
 .divider {
   height: 1px;
   background: var(--glass-border);
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 
 .grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin-bottom: 14px;
+  gap: 12px;
+  margin-bottom: 10px;
 }
 
 @media (max-width: 768px) {
@@ -153,21 +153,21 @@
 .panel {
   display: flex;
   flex-direction: column;
-  min-height: 320px;
-  padding: 18px !important;
+  min-height: 280px;
+  padding: 16px !important;
 }
 
 .panelHeader {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 12px;
-  padding-bottom: 10px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
   border-bottom: 1px solid var(--glass-border);
 }
 
 .panelHeader h2 {
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.01em;
 }
@@ -178,7 +178,7 @@
 .dropzone {
   flex: 1;
   border: 2px dashed var(--glass-border);
-  border-radius: 14px;
+  border-radius: 12px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -205,21 +205,21 @@
 
 .uploadIcon {
   color: var(--primary);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   opacity: 0.65;
 }
 
 .dropContent p {
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   color: var(--text-primary);
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 
 .dropContent span {
   display: block;
-  font-size: 0.8rem;
-  margin-top: 6px;
+  font-size: 0.75rem;
+  margin-top: 4px;
   opacity: 0.6;
 }
 
@@ -229,28 +229,28 @@
 
 .fileIcon {
   color: var(--success);
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .fileInfo p {
   font-weight: 600;
-  margin-bottom: 14px;
-  font-size: 0.9rem;
+  margin-bottom: 10px;
+  font-size: 0.85rem;
 }
 
 /* ── TEXTAREA ── */
 .textarea {
   flex: 1;
   resize: none;
-  min-height: 160px;
+  min-height: 140px;
   background: rgba(0, 0, 0, 0.2);
   border: 1px solid var(--glass-border);
-  padding: 12px 14px;
+  padding: 11px 12px;
   border-radius: 10px;
   color: var(--text-primary);
   font-family: inherit;
-  font-size: 0.875rem;
-  line-height: 1.6;
+  font-size: 0.85rem;
+  line-height: 1.5;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
@@ -265,36 +265,35 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
-  padding: 0;
+  gap: 12px;
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
-  border-radius: 14px;
-  padding: 12px 16px;
+  border-radius: 12px;
+  padding: 10px 14px;
 }
 
 .actionHint {
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   color: var(--text-secondary);
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
 }
 
 .actionHint span {
   background: rgba(79,70,229,0.15);
   border: 1px solid rgba(79,70,229,0.3);
   color: #a5b4fc;
-  font-size: 0.7rem;
+  font-size: 0.65rem;
   font-weight: 700;
-  padding: 2px 8px;
+  padding: 2px 7px;
   border-radius: 999px;
   letter-spacing: 0.04em;
 }
 
 .analyzeBtn {
-  font-size: 0.95rem !important;
-  padding: 11px 32px !important;
+  font-size: 0.9rem !important;
+  padding: 10px 28px !important;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -314,13 +313,13 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 40px 0;
+  padding: 30px 0;
 }
 
 .spinner {
   color: var(--primary);
   animation: spin 1s linear infinite;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 @keyframes spin {
@@ -329,23 +328,23 @@
 }
 
 .loadingSection h2 {
-  font-size: 1.6rem;
-  margin-bottom: 8px;
+  font-size: 1.5rem;
+  margin-bottom: 6px;
 }
 
 .loadingSection p {
   color: var(--text-secondary);
-  margin-top: 12px;
-  margin-bottom: 36px;
-  font-size: 0.9rem;
+  margin-top: 8px;
+  margin-bottom: 28px;
+  font-size: 0.85rem;
 }
 
 .terminalSim {
   width: 100%;
-  max-width: 480px;
+  max-width: 420px;
   background: rgba(8, 8, 14, 0.95);
   border: 1px solid var(--glass-border);
-  border-radius: 12px;
+  border-radius: 10px;
   overflow: hidden;
   text-align: left;
   font-family: 'Courier New', Courier, monospace;
@@ -354,16 +353,16 @@
 
 .termHeader {
   background: rgba(255,255,255,0.04);
-  padding: 10px 14px;
+  padding: 8px 12px;
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   border-bottom: 1px solid var(--glass-border);
 }
 
 .dotRed, .dotYellow, .dotGreen {
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
 }
 
@@ -374,18 +373,18 @@
 .termTitle {
   margin-left: auto;
   margin-right: auto;
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   color: var(--text-secondary);
 }
 
 .termBody {
-  padding: 16px;
+  padding: 12px;
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 7px;
   color: #a5b4fc;
-  font-size: 0.82rem;
-  line-height: 1.5;
+  font-size: 0.78rem;
+  line-height: 1.4;
 }
 
 .activeStep {
@@ -402,6 +401,3 @@
 .dashboardContainer {
   width: 100%;
 }
-
-
-
