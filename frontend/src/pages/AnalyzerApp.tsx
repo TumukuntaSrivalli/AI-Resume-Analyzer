@@ -28,7 +28,7 @@ const AnalyzerApp = () => {
 
   const handleAnalyze = async () => {
     if (!file || !jd) return;
-    
+
     setLoading(true);
     const formData = new FormData();
     formData.append('resume', file);
@@ -52,27 +52,29 @@ const AnalyzerApp = () => {
         <button className={styles.backBtn} onClick={() => navigate('/')}>
           <ArrowLeft size={20} /> Back
         </button>
-        <div className={styles.logo}>Nova AI Analyzer</div>
+        <div className={styles.logo}>AI Resume Analyzer</div>
       </nav>
 
       <main className={styles.main}>
         <AnimatePresence mode="wait">
           {!result && !loading && (
-            <motion.div 
+            <motion.div
               key="input"
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -20 }}
               className={styles.inputSection}
             >
+              <h1>Analyze Your <span className="gradient-text">Resume</span></h1>
+              <p>Upload your resume and paste a job description to get a full AI-powered career intelligence report.</p>
               <div className={styles.grid}>
                 <div className={`glass-panel ${styles.panel}`}>
                   <div className={styles.panelHeader}>
                     <FileText className={styles.icon} />
                     <h2>Upload Resume</h2>
                   </div>
-                  <div 
-                    {...getRootProps()} 
+                  <div
+                    {...getRootProps()}
                     className={`${styles.dropzone} ${isDragActive ? styles.dropzoneActive : ''} ${file ? styles.dropzoneFilled : ''}`}
                   >
                     <input {...getInputProps()} />
@@ -97,8 +99,8 @@ const AnalyzerApp = () => {
                     <Briefcase className={styles.icon} />
                     <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center' }}>
                       <h2>Target Job Description</h2>
-                      <button 
-                        className="btn-secondary" 
+                      <button
+                        className="btn-secondary"
                         style={{ padding: '6px 12px', fontSize: '0.8rem' }}
                         onClick={() => setJd("We are looking for a Full Stack Developer with strong experience in React, Node.js, and TypeScript. You should be familiar with Cloud technologies like AWS and containerization using Docker. Experience with GraphQL and CI/CD pipelines is a huge plus. You will be responsible for building scalable web applications and mentoring junior developers.")}
                       >
@@ -106,7 +108,7 @@ const AnalyzerApp = () => {
                       </button>
                     </div>
                   </div>
-                  <textarea 
+                  <textarea
                     className={styles.textarea}
                     placeholder="Paste the job description here..."
                     value={jd}
@@ -116,8 +118,8 @@ const AnalyzerApp = () => {
               </div>
 
               <div className={styles.actionRow}>
-                <button 
-                  className={`btn-primary ${styles.analyzeBtn}`} 
+                <button
+                  className={`btn-primary ${styles.analyzeBtn}`}
                   disabled={!file || !jd}
                   onClick={handleAnalyze}
                 >
@@ -128,7 +130,7 @@ const AnalyzerApp = () => {
           )}
 
           {loading && (
-            <motion.div 
+            <motion.div
               key="loading"
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -136,19 +138,29 @@ const AnalyzerApp = () => {
               className={styles.loadingSection}
             >
               <Loader2 className={styles.spinner} size={64} />
-              <h2 className="gradient-text">Analyzing your career profile...</h2>
-              <p>Extracting text, evaluating ATS rules, and identifying skill gaps.</p>
-              
-              <div className={styles.progressSteps}>
-                <div className={styles.step}>✓ Parsing document</div>
-                <div className={styles.step}>✓ Matching skills with Deep Learning</div>
-                <div className={`${styles.step} ${styles.activeStep}`}>⟳ Generating recommendations</div>
+              <h2 className="gradient-text">Executing Deep Analysis...</h2>
+              <p>Simulating Applicant Tracking System (ATS) parsing and embedding extraction.</p>
+
+              <div className={styles.terminalSim}>
+                <div className={styles.termHeader}>
+                  <span className={styles.dotRed}></span>
+                  <span className={styles.dotYellow}></span>
+                  <span className={styles.dotGreen}></span>
+                  <span className={styles.termTitle}>ats_simulation.exe</span>
+                </div>
+                <div className={styles.termBody}>
+                  <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>&gt; Initializing OCR engine...</motion.div>
+                  <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8 }}>&gt; Extracting semantic tokens...</motion.div>
+                  <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.5 }}>&gt; Vectorizing skills and mapping to JD...</motion.div>
+                  <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.2 }}>&gt; Checking against top 10% competitor baseline...</motion.div>
+                  <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3.0 }} className={styles.activeStep}>&gt; Generating AI recommendations...</motion.div>
+                </div>
               </div>
             </motion.div>
           )}
 
           {result && !loading && (
-            <motion.div 
+            <motion.div
               key="result"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}

@@ -56,12 +56,14 @@ const HistoryPage = () => {
         <button className={styles.backBtn} onClick={() => navigate('/')}>
           <ArrowLeft size={20} /> Back to Home
         </button>
-        <div className={styles.logo}>Nova AI History</div>
+        <div className={styles.logo}>AI Resume Analyzer</div>
       </nav>
 
       <main className={styles.main}>
-        <h1 className="gradient-text">Past Analyses</h1>
-        <p className={styles.subtitle}>Review your previous resume improvements.</p>
+        <div className={styles.pageHeader}>
+          <h1>Past <span className="gradient-text">Analyses</span></h1>
+          <p className={styles.subtitle}>Review and revisit your previous AI resume analyses.</p>
+        </div>
 
         {loading ? (
           <p>Loading history...</p>
