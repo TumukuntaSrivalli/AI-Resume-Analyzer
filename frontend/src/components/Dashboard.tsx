@@ -1,6 +1,16 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Download, RefreshCcw, LayoutDashboard, Target, Activity, Scan, Briefcase, MessageSquareText, Sparkles, Map } from 'lucide-react';
+import {
+  Download,
+  RefreshCcw,
+  LayoutDashboard,
+  Target,
+  Activity,
+  Scan,
+  Briefcase,
+  MessageSquareText,
+  Sparkles
+} from 'lucide-react';
 import styles from './Dashboard.module.css';
 
 // Tabs
@@ -17,7 +27,7 @@ interface DashboardProps {
   onReset: () => void;
 }
 
-const Dashboard: React.FC<DashboardProps> = ({ result, onReset }) => {
+const Dashboard = ({ result, onReset }: DashboardProps) => {
   const [activeTab, setActiveTab] = useState('Overview');
 
   const tabs = [
@@ -36,6 +46,7 @@ const Dashboard: React.FC<DashboardProps> = ({ result, onReset }) => {
       <aside className={styles.sidebar}>
         <div className={styles.sidebarHeader}>
           <h2>Career Intelligence</h2>
+          <span className={styles.sidebarBadge}>AI Report</span>
         </div>
         <nav className={styles.navMenu}>
           {tabs.map(tab => (
@@ -44,16 +55,16 @@ const Dashboard: React.FC<DashboardProps> = ({ result, onReset }) => {
               className={`${styles.navItem} ${activeTab === tab.name ? styles.navItemActive : ''}`}
               onClick={() => setActiveTab(tab.name)}
             >
-              <tab.icon size={18} className={activeTab === tab.name ? 'icon-primary' : ''} />
-              {tab.name}
+              <tab.icon size={18} />
+              <span>{tab.name}</span>
             </button>
           ))}
         </nav>
         <div className={styles.sidebarFooter}>
-          <button className="btn-secondary" style={{ width: '100%', marginBottom: '12px' }} onClick={() => window.print()}>
+          <button className="btn-secondary" style={{ width: '100%' }} onClick={() => window.print()}>
             <Download size={16} /> Export Report
           </button>
-          <button className="btn-secondary" style={{ width: '100%', border: '1px solid var(--danger)', color: 'var(--danger)' }} onClick={onReset}>
+          <button className="btn-secondary" style={{ width: '100%', borderColor: 'var(--danger-border)', color: 'var(--danger)' }} onClick={onReset}>
             <RefreshCcw size={16} /> New Analysis
           </button>
         </div>
@@ -64,10 +75,10 @@ const Dashboard: React.FC<DashboardProps> = ({ result, onReset }) => {
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -20 }}
-            transition={{ duration: 0.3 }}
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -15 }}
+            transition={{ duration: 0.25 }}
             style={{ width: '100%', height: '100%' }}
           >
             {activeTab === 'Overview' && <OverviewTab result={result} setActiveTab={setActiveTab} />}

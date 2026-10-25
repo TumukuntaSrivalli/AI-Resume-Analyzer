@@ -1,38 +1,104 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { MessageSquareText, Terminal, Users } from 'lucide-react';
+import { MessageSquareText, Terminal, Users, Sparkles, HelpCircle } from 'lucide-react';
 
 const InterviewPrepTab = ({ result }: { result: any }) => {
   const [activeCategory, setActiveCategory] = useState<'technical' | 'behavioral' | 'hr'>('technical');
 
-  const questions = result.interviewQuestions[activeCategory] || [];
+  const questions = (result.interviewQuestions && result.interviewQuestions[activeCategory]) || [];
+  const starHint = (result.interviewQuestions && result.interviewQuestions.starHints) || 'Structure response with Situation, Task, Action, and Measurable Result.';
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
       <div>
-        <h2 style={{ fontSize: '2rem', marginBottom: '8px' }}>Interview Readiness Predictor</h2>
-        <p style={{ color: 'var(--text-secondary)' }}>Generated technical, behavioral, and HR questions based on your specific resume gaps and JD.</p>
+        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'var(--primary)', background: 'var(--primary-subtle)', padding: '4px 10px', borderRadius: '9999px', fontSize: '0.75rem', fontWeight: 700, marginBottom: '8px' }}>
+          <MessageSquareText size={12} /> INTERVIEW READINESS PREDICTOR
+        </div>
+        <h2 style={{ fontSize: '1.8rem', fontWeight: 800, margin: '2px 0 8px', letterSpacing: '-0.02em' }}>
+          Predictive Interview Preparation
+        </h2>
+        <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
+          AI-generated technical, situational behavioral, and HR questions predicted specifically from your resume gaps and the job description.
+        </p>
       </div>
 
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px' }}>
-        <button className={activeCategory === 'technical' ? 'btn-primary' : 'btn-secondary'} onClick={() => setActiveCategory('technical')} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Terminal size={18}/> Technical</button>
-        <button className={activeCategory === 'behavioral' ? 'btn-primary' : 'btn-secondary'} onClick={() => setActiveCategory('behavioral')} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><MessageSquareText size={18}/> Behavioral</button>
-        <button className={activeCategory === 'hr' ? 'btn-primary' : 'btn-secondary'} onClick={() => setActiveCategory('hr')} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Users size={18}/> HR / Culture</button>
+      {/* Category Pills */}
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
+        <button
+          className={activeCategory === 'technical' ? 'btn-primary' : 'btn-secondary'}
+          onClick={() => setActiveCategory('technical')}
+          style={{ fontSize: '0.9rem' }}
+        >
+          <Terminal size={17} /> Technical Depth
+        </button>
+        <button
+          className={activeCategory === 'behavioral' ? 'btn-primary' : 'btn-secondary'}
+          onClick={() => setActiveCategory('behavioral')}
+          style={{ fontSize: '0.9rem' }}
+        >
+          <MessageSquareText size={17} /> Behavioral (STAR Method)
+        </button>
+        <button
+          className={activeCategory === 'hr' ? 'btn-primary' : 'btn-secondary'}
+          onClick={() => setActiveCategory('hr')}
+          style={{ fontSize: '0.9rem' }}
+        >
+          <Users size={17} /> Cultural &amp; Leadership Fit
+        </button>
       </div>
 
+      {/* Question Cards */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
         {questions.map((q: string, i: number) => (
-          <motion.div key={i} className="glass-panel" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.1 }}>
-            <h3 style={{ fontSize: '1.2rem', marginBottom: '16px', display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
-              <span style={{ color: 'var(--primary)', fontWeight: 'bold' }}>Q{i+1}.</span> {q}
-            </h3>
+          <motion.div
+            key={i}
+            className="glass-panel"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: i * 0.05 }}
+          >
+            <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start', marginBottom: '14px' }}>
+              <span style={{ 
+                background: 'var(--primary-subtle)', 
+                color: 'var(--primary)', 
+                fontWeight: 800, 
+                fontSize: '0.85rem',
+                padding: '4px 10px', 
+                borderRadius: '8px',
+                border: '1px solid var(--primary-border)',
+                flexShrink: 0
+              }}>
+                Q{i + 1}
+              </span>
+              <h3 style={{ fontSize: '1.15rem', fontWeight: 700, lineHeight: 1.4, color: 'var(--text-primary)' }}>
+                {q}
+              </h3>
+            </div>
             
-            <div style={{ background: 'rgba(255,255,255,0.02)', padding: '16px', borderLeft: '2px solid var(--secondary)', borderRadius: '0 8px 8px 0' }}>
-              <h4 style={{ fontSize: '0.8rem', textTransform: 'uppercase', color: 'var(--text-secondary)', marginBottom: '8px', letterSpacing: '0.05em' }}>AI STAR Answer Builder Hint</h4>
-              <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>{result.interviewQuestions.starHints}</p>
+            <div style={{ 
+              background: 'var(--input-bg)', 
+              padding: '16px 20px', 
+              borderLeft: '3px solid var(--secondary)', 
+              borderRadius: '0 10px 10px 0',
+              border: '1px solid var(--glass-border)',
+              borderLeftColor: 'var(--secondary)'
+            }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.75rem', textTransform: 'uppercase', color: 'var(--secondary)', marginBottom: '6px', fontWeight: 700, letterSpacing: '0.04em' }}>
+                <Sparkles size={14} /> AI STAR Answer Framework
+              </div>
+              <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+                {starHint}
+              </p>
             </div>
           </motion.div>
         ))}
+
+        {questions.length === 0 && (
+          <div className="glass-panel" style={{ textAlign: 'center', padding: '40px' }}>
+            <HelpCircle size={40} style={{ color: 'var(--text-muted)', marginBottom: '12px' }} />
+            <p style={{ color: 'var(--text-secondary)' }}>No specific questions for this category.</p>
+          </div>
+        )}
       </div>
     </div>
   );
