@@ -126,19 +126,19 @@ export const SettingsPage = () => {
               Appearance & Dual Theme
             </h3>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', margin: '0 0 20px 0' }}>
-              Switch between High-Contrast Dark (`#0B1020` deep midnight) and Clean Daylight (`#F7F8FC` pearl white).
+              Switch between Near-Black Forest Dark (<code style={{ color: '#D7FA75' }}>#121915</code>) and Warm Off-White Light (<code style={{ color: 'var(--primary)' }}>#F5F7F3</code>).
             </p>
 
-            <div style={{ display: 'flex', gap: '16px' }}>
+            <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
               <button
                 onClick={() => { if (theme !== 'dark') toggleTheme(); }}
                 style={{
-                  flex: 1,
+                  flex: '1 1 200px',
                   padding: '16px',
                   borderRadius: '12px',
-                  border: theme === 'dark' ? '2px solid var(--primary)' : '1px solid var(--border-color)',
-                  background: '#0B1020',
-                  color: '#FFFFFF',
+                  border: theme === 'dark' ? '2px solid #D7FA75' : '1px solid var(--border-color)',
+                  background: '#121915',
+                  color: '#E7EEE8',
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
@@ -148,18 +148,18 @@ export const SettingsPage = () => {
                   fontSize: '0.95rem'
                 }}
               >
-                <Moon size={18} /> Deep Midnight Dark
+                <Moon size={18} style={{ color: '#D7FA75' }} /> Near-Black Forest Dark
               </button>
 
               <button
                 onClick={() => { if (theme !== 'light') toggleTheme(); }}
                 style={{
-                  flex: 1,
+                  flex: '1 1 200px',
                   padding: '16px',
                   borderRadius: '12px',
-                  border: theme === 'light' ? '2px solid var(--primary)' : '1px solid var(--border-color)',
-                  background: '#FFFFFF',
-                  color: '#182033',
+                  border: theme === 'light' ? '2px solid #27372E' : '1px solid var(--border-color)',
+                  background: '#F5F7F3',
+                  color: '#1D2824',
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
@@ -170,7 +170,7 @@ export const SettingsPage = () => {
                   boxShadow: '0 2px 8px rgba(0,0,0,0.06)'
                 }}
               >
-                <Sun size={18} /> Clean Daylight Light
+                <Sun size={18} style={{ color: '#27372E' }} /> Warm Off-White Light
               </button>
             </div>
           </div>

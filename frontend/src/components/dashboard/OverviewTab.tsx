@@ -19,8 +19,8 @@ const ScoreRing = ({ value, label, color, isDark }: ScoreRingProps) => (
         text={`${value}%`}
         styles={buildStyles({
           pathColor: color,
-          textColor: isDark ? '#f8fafc' : '#0f172a',
-          trailColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(203, 213, 225, 0.6)',
+          textColor: isDark ? '#E7EEE8' : '#1D2824',
+          trailColor: isDark ? 'rgba(215, 250, 117, 0.08)' : '#E8ECE7',
           textSize: '22px',
           pathTransitionDuration: 1.2,
         })}
@@ -47,10 +47,8 @@ const OverviewTab = ({ result, setActiveTab }: { result: any, setActiveTab: (t: 
           alignItems: 'center',
           gap: '36px',
           flexWrap: 'wrap',
-          background: isDark
-            ? 'linear-gradient(135deg, rgba(99, 102, 241, 0.12) 0%, rgba(18, 22, 36, 0.7) 100%)'
-            : 'linear-gradient(135deg, rgba(79, 70, 229, 0.06) 0%, rgba(255, 255, 255, 0.9) 100%)',
-          borderColor: isDark ? 'rgba(99, 102, 241, 0.25)' : 'rgba(79, 70, 229, 0.2)',
+          background: isDark ? '#202B24' : '#EAF0E6',
+          borderColor: isDark ? '#2B3830' : '#E8ECE7',
           padding: '28px 32px'
         }}
       >
@@ -60,8 +58,8 @@ const OverviewTab = ({ result, setActiveTab }: { result: any, setActiveTab: (t: 
             text={`${result.careerReadiness || 78}`}
             styles={buildStyles({
               pathColor: 'var(--primary)',
-              textColor: isDark ? '#f8fafc' : '#0f172a',
-              trailColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(203, 213, 225, 0.6)',
+              textColor: isDark ? '#E7EEE8' : '#1D2824',
+              trailColor: isDark ? 'rgba(215, 250, 117, 0.08)' : '#E8ECE7',
               textSize: '24px',
               pathTransitionDuration: 1.5,
             })}

@@ -12,9 +12,9 @@ const AmbientParticles = ({ isDark }: { isDark: boolean }) => {
   const [positions, colors] = useMemo(() => {
     const pos = new Float32Array(count * 3);
     const col = new Float32Array(count * 3);
-    const c1 = new THREE.Color(isDark ? '#6366f1' : '#4f46e5');
-    const c2 = new THREE.Color(isDark ? '#06b6d4' : '#0284c7');
-    const c3 = new THREE.Color(isDark ? '#ec4899' : '#db2777');
+    const c1 = new THREE.Color(isDark ? '#D7FA75' : '#27372E');
+    const c2 = new THREE.Color(isDark ? '#A3E635' : '#466353');
+    const c3 = new THREE.Color(isDark ? '#17221E' : '#81908A');
     for (let i = 0; i < count; i++) {
       pos[i * 3] = (Math.random() - 0.5) * 20;
       pos[i * 3 + 1] = (Math.random() - 0.5) * 20;
@@ -61,9 +61,9 @@ const LaptopModel = () => {
     groupRef.current.position.y = Math.sin(s.clock.elapsedTime * 0.5) * 0.12;
   });
 
-  const bodyMat = { color: '#1a1a2e', roughness: 0.3, metalness: 0.8 };
-  const screenMat = { color: '#0f0f1a', roughness: 0.2, metalness: 0.5 };
-  const rimMat = { color: '#4f46e5', roughness: 0.1, metalness: 1, emissive: '#4f46e5', emissiveIntensity: 0.3 };
+  const bodyMat = { color: '#17221E', roughness: 0.3, metalness: 0.8 };
+  const screenMat = { color: '#111A16', roughness: 0.2, metalness: 0.5 };
+  const rimMat = { color: '#27372E', roughness: 0.1, metalness: 1, emissive: '#D7FA75', emissiveIntensity: 0.3 };
 
   return (
     <group ref={groupRef} position={[0, -0.3, 0]} rotation={[0.1, 0, 0]}>
@@ -75,12 +75,12 @@ const LaptopModel = () => {
       {/* Keyboard area cutout highlight */}
       <mesh position={[0, 0.045, 0.05]}>
         <boxGeometry args={[2.0, 0.01, 1.2]} />
-        <meshStandardMaterial color="#111124" roughness={0.8} metalness={0.1} />
+        <meshStandardMaterial color="#121915" roughness={0.8} metalness={0.1} />
       </mesh>
       {/* Touchpad */}
       <mesh position={[0, 0.046, 0.5]}>
         <boxGeometry args={[0.55, 0.008, 0.35]} />
-        <meshStandardMaterial color="#16162a" roughness={0.4} metalness={0.3} />
+        <meshStandardMaterial color="#1B241F" roughness={0.4} metalness={0.3} />
       </mesh>
       {/* Screen hinge */}
       <mesh position={[0, 0.12, -0.76]} rotation={[0.22, 0, Math.PI / 2]}>
@@ -96,14 +96,14 @@ const LaptopModel = () => {
         {/* Screen bezel */}
         <mesh position={[0, 0.65, 0.038]}>
           <boxGeometry args={[2.3, 1.38, 0.01]} />
-          <meshStandardMaterial color="#0a0a18" roughness={0.1} metalness={0.2} />
+          <meshStandardMaterial color="#0E1512" roughness={0.1} metalness={0.2} />
         </mesh>
         {/* Screen display */}
         <mesh position={[0, 0.65, 0.042]}>
           <planeGeometry args={[2.0, 1.18]} />
           <meshStandardMaterial
-            color="#050510"
-            emissive="#4f46e5"
+            color="#121915"
+            emissive="#27372E"
             emissiveIntensity={0.55}
             roughness={0.05}
           />
@@ -113,21 +113,21 @@ const LaptopModel = () => {
           <mesh key={i} position={[-0.3 + i * 0.05, 0.65 + y, 0.045]}>
             <planeGeometry args={[0.6 + Math.sin(i * 1.5) * 0.2 + 0.3, 0.04]} />
             <meshStandardMaterial
-              color={i % 3 === 0 ? '#6366f1' : i % 3 === 1 ? '#06b6d4' : '#10b981'}
-              emissive={i % 3 === 0 ? '#6366f1' : i % 3 === 1 ? '#06b6d4' : '#10b981'}
-              emissiveIntensity={0.8}
+              color={i % 3 === 0 ? '#D7FA75' : i % 3 === 1 ? '#A3E635' : '#81908A'}
+              emissive={i % 3 === 0 ? '#D7FA75' : i % 3 === 1 ? '#A3E635' : '#81908A'}
+              emissiveIntensity={0.85}
             />
           </mesh>
         ))}
         {/* Camera dot */}
         <mesh position={[0, 1.28, 0.042]}>
           <circleGeometry args={[0.025, 16]} />
-          <meshStandardMaterial color="#1a1a2e" emissive="#06b6d4" emissiveIntensity={0.5} />
+          <meshStandardMaterial color="#17221E" emissive="#D7FA75" emissiveIntensity={0.6} />
         </mesh>
         {/* Screen rim glow */}
         <mesh position={[0, 0.65, 0.035]}>
           <boxGeometry args={[2.32, 1.4, 0.01]} />
-          <meshStandardMaterial color="#4f46e5" emissive="#4f46e5" emissiveIntensity={0.15} transparent opacity={0.3} />
+          <meshStandardMaterial color="#27372E" emissive="#D7FA75" emissiveIntensity={0.15} transparent opacity={0.3} />
         </mesh>
       </group>
     </group>
@@ -220,7 +220,7 @@ const DataStream = () => {
       <bufferGeometry>
         <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
-      <pointsMaterial size={0.04} color="#06b6d4" transparent opacity={0.7} blending={THREE.AdditiveBlending} depthWrite={false} />
+      <pointsMaterial size={0.04} color="#D7FA75" transparent opacity={0.7} blending={THREE.AdditiveBlending} depthWrite={false} />
     </points>
   );
 };
@@ -239,9 +239,9 @@ const ParticleHero = () => {
       >
         {/* Transparent canvas allows underlying radial mesh gradients to shine through */}
         <ambientLight intensity={isDark ? 0.35 : 0.65} />
-        <pointLight position={[3, 4, 3]} intensity={isDark ? 2 : 1.8} color="#4f46e5" />
-        <pointLight position={[-4, -2, 2]} intensity={isDark ? 1.5 : 1.2} color="#06b6d4" />
-        <pointLight position={[0, 2, -3]} intensity={1} color="#ec4899" />
+        <pointLight position={[3, 4, 3]} intensity={isDark ? 2 : 1.8} color="#D7FA75" />
+        <pointLight position={[-4, -2, 2]} intensity={isDark ? 1.5 : 1.2} color="#27372E" />
+        <pointLight position={[0, 2, -3]} intensity={1} color="#A3E635" />
         <spotLight position={[0, 6, 2]} intensity={isDark ? 3 : 2.5} color="#ffffff" angle={0.4} penumbra={0.8} castShadow={false} />
 
         {/* Background particles */}
@@ -254,16 +254,16 @@ const ParticleHero = () => {
         <DataStream />
 
         {/* Floating orbs */}
-        <FloatingOrb position={[-2.5, 0.5, 0]} color="#4f46e5" speed={1.2} distort={0.4} />
-        <FloatingOrb position={[2.6, 0.2, 0.5]} color="#06b6d4" speed={0.9} distort={0.5} />
-        <FloatingOrb position={[-2.0, -0.8, 1]} color="#ec4899" speed={1.5} distort={0.3} />
-        <FloatingOrb position={[2.2, -0.6, -0.5]} color="#f59e0b" speed={1.1} distort={0.45} />
-        <FloatingOrb position={[0.5, 1.8, 1]} color="#10b981" speed={0.8} distort={0.35} />
+        <FloatingOrb position={[-2.5, 0.5, 0]} color="#D7FA75" speed={1.2} distort={0.4} />
+        <FloatingOrb position={[2.6, 0.2, 0.5]} color="#27372E" speed={0.9} distort={0.5} />
+        <FloatingOrb position={[-2.0, -0.8, 1]} color="#A3E635" speed={1.5} distort={0.3} />
+        <FloatingOrb position={[2.2, -0.6, -0.5]} color="#81908A" speed={1.1} distort={0.45} />
+        <FloatingOrb position={[0.5, 1.8, 1]} color="#D7FA75" speed={0.8} distort={0.35} />
 
         {/* Orbit rings */}
-        <OrbitRing radius={2.0} color="#4f46e5" speed={0.4} tilt={Math.PI / 4} />
-        <OrbitRing radius={2.8} color="#06b6d4" speed={-0.3} tilt={Math.PI / 3} />
-        <OrbitRing radius={3.4} color="#ec4899" speed={0.25} tilt={Math.PI / 5} />
+        <OrbitRing radius={2.0} color="#D7FA75" speed={0.4} tilt={Math.PI / 4} />
+        <OrbitRing radius={2.8} color="#27372E" speed={-0.3} tilt={Math.PI / 3} />
+        <OrbitRing radius={3.4} color="#A3E635" speed={0.25} tilt={Math.PI / 5} />
 
         {/* Controls */}
         <OrbitControls

@@ -17,9 +17,9 @@ export const BrandLogo = ({ size = 30, showText = true, className = '' }: BrandL
       >
         <defs>
           <linearGradient id="kmLogoGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#8B5CF6" />
-            <stop offset="50%" stopColor="#6366F1" />
-            <stop offset="100%" stopColor="#22D3EE" />
+            <stop offset="0%" stopColor="#27372E" />
+            <stop offset="50%" stopColor="#4A6B56" />
+            <stop offset="100%" stopColor="#D7FA75" />
           </linearGradient>
         </defs>
         {/* Path-line curve symbolizing progress & upward journey */}
@@ -41,7 +41,7 @@ export const BrandLogo = ({ size = 30, showText = true, className = '' }: BrandL
           opacity="0.6"
         />
         {/* Guiding spark star */}
-        <circle cx="34" cy="6" r="3" fill="#22D3EE" />
+        <circle cx="34" cy="6" r="3" fill="#D7FA75" />
       </svg>
       {showText && (
         <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.1 }}>

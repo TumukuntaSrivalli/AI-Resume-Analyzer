@@ -347,8 +347,8 @@ const LandingPage = () => {
                     text="82%"
                     styles={buildStyles({
                       pathColor: 'var(--primary)',
-                      textColor: isDark ? '#F8FAFC' : '#182033',
-                      trailColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(203, 213, 225, 0.6)',
+                      textColor: isDark ? '#E7EEE8' : '#1D2824',
+                      trailColor: isDark ? 'rgba(215, 250, 117, 0.08)' : '#E8ECE7',
                       textSize: '24px'
                     })}
                   />
@@ -643,8 +643,8 @@ const LandingPage = () => {
                     text="82%"
                     styles={buildStyles({
                       pathColor: 'var(--primary)',
-                      textColor: isDark ? '#F8FAFC' : '#182033',
-                      trailColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(203, 213, 225, 0.6)',
+                      textColor: isDark ? '#E7EEE8' : '#1D2824',
+                      trailColor: isDark ? 'rgba(215, 250, 117, 0.08)' : '#E8ECE7',
                       textSize: '22px'
                     })}
                   />

@@ -15,11 +15,12 @@ const SkillRadarChart = ({ matched, missing }: SkillChartProps) => {
     ...missing.map(skill => ({ skill, score: 25, fullMark: 100 }))
   ].slice(0, 8);
 
-  const gridColor = isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(203, 213, 225, 0.8)';
-  const tickColor = isDark ? '#94a3b8' : '#475569';
-  const tooltipBg = isDark ? '#0f121d' : '#ffffff';
-  const tooltipBorder = isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(203, 213, 225, 0.9)';
-  const tooltipText = isDark ? '#f8fafc' : '#0f172a';
+  const gridColor = isDark ? '#2B3830' : '#E8ECE7';
+  const tickColor = isDark ? '#9EAAA2' : '#81908A';
+  const tooltipBg = isDark ? '#1B241F' : '#FFFFFF';
+  const tooltipBorder = isDark ? '#2B3830' : '#E8ECE7';
+  const tooltipText = isDark ? '#E7EEE8' : '#1D2824';
+  const radarColor = isDark ? '#D7FA75' : '#27372E';
 
   return (
     <div style={{ width: '100%', height: '320px' }}>
@@ -31,9 +32,9 @@ const SkillRadarChart = ({ matched, missing }: SkillChartProps) => {
           <Radar
             name="Skill Match"
             dataKey="score"
-            stroke="#6366f1"
-            fill="#6366f1"
-            fillOpacity={isDark ? 0.45 : 0.35}
+            stroke={radarColor}
+            fill={radarColor}
+            fillOpacity={isDark ? 0.45 : 0.25}
           />
           <Tooltip 
             contentStyle={{ 

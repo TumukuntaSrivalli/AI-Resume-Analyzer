@@ -54,7 +54,7 @@
 }
 
 .heroGradientWords {
-  background: linear-gradient(135deg, #8B5CF6 0%, #6366F1 45%, #22D3EE 100%);
+  background: var(--gradient-brand);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
