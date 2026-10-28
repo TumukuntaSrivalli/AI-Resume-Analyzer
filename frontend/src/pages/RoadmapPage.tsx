@@ -211,7 +211,7 @@ export const RoadmapPage = () => {
                 {milestones.find((m) => m.status !== 'Completed')?.skill || 'All Current Milestones Achieved!'}
               </h3>
               <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--text-muted)', maxWidth: '640px' }}>
-                {milestones.find((m) => m.status !== 'Completed')?.why_it_matters || 'Take on real-world interview practice or audit your resume with the Kaushal Marg analyzer.'}
+                {milestones.find((m) => m.status !== 'Completed')?.why_it_matters || 'Take on real-world interview practice or audit your resume with the CareerPath AI analyzer.'}
               </p>
             </div>
           </div>

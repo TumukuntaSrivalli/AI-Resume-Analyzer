@@ -43,7 +43,7 @@ export const SettingsPage = () => {
 
     const backupData = {
       exported_at: new Date().toISOString(),
-      platform: 'Kaushal Marg (कौशल मार्ग)',
+      platform: 'CareerPath AI',
       version: '1.0.0',
       theme_preference: theme,
       analyses_history: analyses,
@@ -63,7 +63,7 @@ export const SettingsPage = () => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `kaushal-marg-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `careerpath-ai-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -419,7 +419,7 @@ export const SettingsPage = () => {
               Zero-Surveillance Architecture
             </h4>
             <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', lineHeight: 1.6 }}>
-              Kaushal Marg operates under strict privacy ethics. Resumes are parsed in-memory on your local FastAPI server. We do not sell candidate datasets, track behavioral ad cookies, or use candidate data to train shared public foundation models without consent.
+              CareerPath AI operates under strict privacy ethics. Resumes are parsed in-memory on your local FastAPI server. We do not sell candidate datasets, track behavioral ad cookies, or use candidate data to train shared public foundation models without consent.
             </p>
           </div>
         </div>

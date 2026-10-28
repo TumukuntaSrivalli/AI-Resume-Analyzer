@@ -9,7 +9,7 @@ def test_health_endpoint():
     assert response.status_code == 200
     data = response.json()
     assert data["status"] == "healthy"
-    assert "Kaushal Marg" in data["service"]
+    assert "CareerPath AI" in data["service"]
 
 def test_demo_endpoint():
     response = client.get("/api/demo")
@@ -122,3 +122,69 @@ def test_interview_generate_and_evaluate():
     assert eval_data["clarity_score"] > 50
     assert eval_data["evidence_score"] > 50
     assert "feedback" in eval_data
+
+def test_resume_versioning_flow():
+    # 1. Create a version
+    payload = {
+        "title": "Full-Stack v1",
+        "target_role": "Full-Stack Engineer",
+        "style": "achievement-focused",
+        "content": "- Built reactive dashboard in React and FastAPI.\n- Improved response times by 35% using Redis caching.",
+        "change_notes": "Initial version tailored to Senior Full-Stack role"
+    }
+    res_create = client.post("/api/versions", json=payload)
+    assert res_create.status_code == 200
+    v_data = res_create.json()
+    assert v_data["title"] == "Full-Stack v1"
+    version_id = v_data["id"]
+
+    # 2. List versions
+    res_list = client.get("/api/versions")
+    assert res_list.status_code == 200
+    assert len(res_list.json()) >= 1
+
+    # 3. Duplicate version
+    res_dup = client.post(f"/api/versions/{version_id}/duplicate")
+    assert res_dup.status_code == 200
+    assert "(Copy)" in res_dup.json()["title"]
+
+    # 4. Update version
+    res_update = client.put(f"/api/versions/{version_id}", json={"title": "Full-Stack v1.1 Renamed"})
+    assert res_update.status_code == 200
+    assert res_update.json()["title"] == "Full-Stack v1.1 Renamed"
+
+    # 5. Delete version
+    res_del = client.delete(f"/api/versions/{version_id}")
+    assert res_del.status_code == 200
+
+def test_career_digital_twin_profile():
+    # 1. Get profile
+    res = client.get("/api/profile")
+    assert res.status_code == 200
+    data = res.json()
+    assert "full_name" in data
+    assert "skills" in data
+
+    # 2. Update profile
+    update_payload = {
+        "full_name": "Alex Vance",
+        "career_goal": "AI & Machine Learning Engineer",
+        "skills": ["Python", "PyTorch", "FastAPI", "Docker"]
+    }
+    res_upd = client.put("/api/profile", json=update_payload)
+    assert res_upd.status_code == 200
+    assert res_upd.json()["full_name"] == "Alex Vance"
+
+def test_what_if_simulation():
+    form_data = {
+        "current_score": 75,
+        "added_skills": "AWS, Docker, Kubernetes",
+        "target_role": "Cloud Architect"
+    }
+    res = client.post("/api/simulate", data=form_data)
+    assert res.status_code == 200
+    sim = res.json()
+    assert sim["simulated_score"] > 75
+    assert sim["gain"] > 0
+    assert "SIMULATION ONLY" in sim["disclaimer"]
+

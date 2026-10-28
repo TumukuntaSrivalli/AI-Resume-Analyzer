@@ -10,10 +10,10 @@ class RubricWeights(BaseModel):
     readability: int = 10
 
 class Settings:
-    PROJECT_NAME: str = "Kaushal Marg (कौशल मार्ग) API"
+    PROJECT_NAME: str = "CareerPath AI API"
     VERSION: str = "1.0.0"
-    TAGLINE: str = "कौशल से अवसर तक. From skill to opportunity."
-    DATABASE_URL: str = os.getenv("DATABASE_URL", "sqlite:///./kaushal_marg.db")
+    TAGLINE: str = "Your skills. Your next opportunity."
+    DATABASE_URL: str = os.getenv("DATABASE_URL", "sqlite:///./careerpath_ai.db")
     MAX_FILE_SIZE_MB: int = 10
     MAX_FILE_SIZE_BYTES: int = 10 * 1024 * 1024
     ALLOWED_EXTENSIONS: set = {".pdf", ".docx", ".txt"}

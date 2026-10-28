@@ -9,11 +9,17 @@ const WhatIfTab = ({ result }: { result: any }) => {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
   
-  const currentScore = result.atsScore || 75;
-  const items = result.whatIfSimulator || [];
+  const currentScore = result.explainable_match_estimate || result.atsScore || 75;
+  const rawItems = result.what_if_simulator || result.whatIfSimulator || [];
+  const items = rawItems.map((x: any) => ({
+    skill: x.skill,
+    potentialGain: x.potential_gain || x.potentialAtsIncrease || 5,
+    category: x.category || 'Core Skill'
+  }));
+
   const addedScore = selectedSkills.reduce((acc, skill) => {
     const s = items.find((x: any) => x.skill === skill);
-    return acc + (s ? s.potentialAtsIncrease : 0);
+    return acc + (s ? s.potentialGain : 0);
   }, 0);
   const potentialScore = Math.min(100, currentScore + addedScore);
 
@@ -77,7 +83,7 @@ const WhatIfTab = ({ result }: { result: any }) => {
                     <span style={{ fontWeight: 600, color: 'var(--text-primary)', fontSize: '0.9rem' }}>{item.skill}</span>
                   </div>
                   <span style={{ color: 'var(--success)', fontWeight: 700, fontSize: '0.85rem' }}>
-                    +{item.potentialAtsIncrease}% ATS
+                    +{item.potentialGain}% Match
                   </span>
                 </div>
               );

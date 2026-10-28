@@ -45,11 +45,11 @@ export const BrandLogo = ({ size = 30, showText = true, className = '' }: BrandL
       </svg>
       {showText && (
         <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.1 }}>
-          <span style={{ fontWeight: 800, fontSize: '1.2rem', letterSpacing: '-0.02em', color: 'var(--text-primary)' }}>
-            Kaushal<span className="gradient-text">Marg</span>
+          <span style={{ fontWeight: 800, fontSize: '1.22rem', letterSpacing: '-0.02em', color: 'var(--text-primary)' }}>
+            CareerPath<span className="gradient-text">AI</span>
           </span>
-          <span className="devanagari" style={{ fontSize: '0.68rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
-            कौशल मार्ग
+          <span style={{ fontSize: '0.68rem', color: 'var(--text-secondary)', fontWeight: 600, letterSpacing: '0.02em' }}>
+            Intelligent Career Platform
           </span>
         </div>
       )}

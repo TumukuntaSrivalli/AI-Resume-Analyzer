@@ -369,7 +369,7 @@ const AnalyzerApp = () => {
                   <span className={styles.dotRed} />
                   <span className={styles.dotYellow} />
                   <span className={styles.dotGreen} />
-                  <span className={styles.termTitle}>kaushal_match_engine.py</span>
+                  <span className={styles.termTitle}>careerpath_match_engine.py</span>
                 </div>
                 <div className={styles.termBody}>
                   <div>&gt; Inspecting file header and magic byte integrity... [PASS]</div>
@@ -410,7 +410,7 @@ const AnalyzerApp = () => {
 
                 <div style={{ display: 'flex', gap: '10px' }}>
                   <button className="btn-secondary" onClick={() => navigate('/editor')}>
-                    <Edit3 size={16} /> Open in Vikās Editor
+                    <Edit3 size={16} /> Open in AI Resume Editor
                   </button>
                   <button className="btn-secondary" onClick={() => setResult(null)}>
                     <RotateCcw size={16} /> New Analysis

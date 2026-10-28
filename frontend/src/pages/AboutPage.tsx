@@ -72,16 +72,16 @@ export const AboutPage = () => {
         <div style={{ textAlign: 'center', marginBottom: '64px' }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 14px', borderRadius: '100px', background: 'var(--primary-glow)', color: 'var(--primary)', fontSize: '0.82rem', fontWeight: 600, marginBottom: '20px' }}>
             <Compass size={14} />
-            <span>Kaushal Marg • कौशल मार्ग — The Philosophy</span>
+            <span>CareerPath AI — The Philosophy</span>
           </div>
           <h1 style={{ fontSize: '3rem', fontWeight: 800, letterSpacing: '-0.03em', margin: '0 0 16px 0', lineHeight: 1.2 }}>
-            "कौशल से अवसर तक"
+            "Your Skills. Your Next Opportunity."
           </h1>
           <p style={{ fontSize: '1.4rem', color: 'var(--primary)', fontWeight: 600, margin: '0 0 20px 0' }}>
-            From skill to opportunity.
+            Intelligent Resume Analyzer &amp; Career Learning Platform
           </p>
           <p style={{ color: 'var(--text-muted)', fontSize: '1.1rem', maxWidth: '740px', margin: '0 auto', lineHeight: 1.7 }}>
-            Kaushal Marg was created to replace the opaque, deceptive commercial resume industry with transparent, explainable career engineering based on verifiable proof.
+            CareerPath AI was created to replace the opaque, deceptive commercial resume industry with transparent, explainable career engineering based on verifiable proof.
           </p>
         </div>
 
@@ -146,7 +146,7 @@ export const AboutPage = () => {
               Real Applicant Tracking Systems (such as Greenhouse, Lever, Workday, and BambooHR) are primarily relational databases. They index candidate resumes and allow human recruiters to filter candidates by keywords, location, and years of experience. <strong>They do not assign magical percentage scores to reject resumes automatically.</strong>
             </p>
             <p style={{ margin: 0 }}>
-              At Kaushal Marg, we never assign fake "ATS scores". Instead, we provide an <strong>Explainable Match Estimate</strong> calculated using an open, fully documented 6-criteria rubric.
+              At CareerPath AI, we never assign fake "ATS scores". Instead, we provide an <strong>Explainable Match Estimate</strong> calculated using an open, fully documented 6-criteria rubric.
             </p>
           </div>
         </div>
@@ -224,7 +224,7 @@ export const AboutPage = () => {
               Built for Candidate Sovereignty
             </h3>
             <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-muted)', lineHeight: 1.7 }}>
-              Kaushal Marg is designed to empower software engineers with uncompromised data integrity. We do not invent metrics, scrape your contact information for recruiters, or lock fundamental insights behind artificial paywalls. All algorithms and scoring weights are transparent and auditable.
+              CareerPath AI is designed to empower software engineers with uncompromised data integrity. We do not invent metrics, scrape your contact information for recruiters, or lock fundamental insights behind artificial paywalls. All algorithms and scoring weights are transparent and auditable.
             </p>
           </div>
         </div>

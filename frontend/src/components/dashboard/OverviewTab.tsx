@@ -34,6 +34,13 @@ const OverviewTab = ({ result, setActiveTab }: { result: any, setActiveTab: (t: 
   const { theme } = useTheme();
   const isDark = theme === 'dark';
 
+  const compositeScore = result.explainable_match_estimate || result.careerReadiness || 78;
+  const rb = result.rubric_breakdown || {};
+  const skillCoveragePct = rb.skill_coverage !== undefined ? Math.round((rb.skill_coverage / 30) * 100) : (result.atsScore || 80);
+  const experiencePct = rb.experience !== undefined ? Math.round((rb.experience / 20) * 100) : (result.matchPercentage || 75);
+  const projectsPct = rb.projects !== undefined ? Math.round((rb.projects / 15) * 100) : (result.healthScore || 85);
+  const readabilityPct = rb.readability !== undefined ? Math.round((rb.readability / 10) * 100) : (result.interviewReadiness || 70);
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
       
@@ -54,8 +61,8 @@ const OverviewTab = ({ result, setActiveTab }: { result: any, setActiveTab: (t: 
       >
         <div style={{ width: 130, height: 130, flexShrink: 0 }}>
           <CircularProgressbar 
-            value={result.careerReadiness || 78} 
-            text={`${result.careerReadiness || 78}`}
+            value={compositeScore} 
+            text={`${compositeScore}%`}
             styles={buildStyles({
               pathColor: 'var(--primary)',
               textColor: isDark ? '#E7EEE8' : '#1D2824',
@@ -67,13 +74,13 @@ const OverviewTab = ({ result, setActiveTab }: { result: any, setActiveTab: (t: 
         </div>
         <div style={{ flex: 1, minWidth: '240px' }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'var(--primary)', background: 'var(--primary-subtle)', padding: '4px 10px', borderRadius: '9999px', fontSize: '0.75rem', fontWeight: 700, marginBottom: '8px' }}>
-            <Sparkles size={12} /> COMPOSITE READINESS
+            <Sparkles size={12} /> EXPLAINABLE RUBRIC SCORE
           </div>
           <h2 style={{ fontSize: '1.8rem', fontWeight: 800, marginBottom: '6px', letterSpacing: '-0.02em' }}>
             Overall Career Readiness
           </h2>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', maxWidth: '600px', lineHeight: 1.6 }}>
-            Calculated across Applicant Tracking System (ATS) parsability, keyword alignment with target JD, and interview predictability score.
+            Calculated across public 6-criteria rubric: Skill Coverage (30 pts), Experience (20 pts), Projects (15 pts), Requirement Coverage (15 pts), Metrics Specificity (10 pts), and Readability (10 pts).
           </p>
         </div>
       </motion.div>
@@ -81,16 +88,16 @@ const OverviewTab = ({ result, setActiveTab }: { result: any, setActiveTab: (t: 
       {/* Mini Score Cards */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '20px' }}>
         <motion.div className="glass-panel" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }} style={{ display: 'flex', justifyContent: 'center', padding: '22px' }}>
-          <ScoreRing value={result.atsScore || 80} label="ATS Compatibility" color="var(--success)" isDark={isDark} />
+          <ScoreRing value={skillCoveragePct} label="Skill Coverage" color="var(--success)" isDark={isDark} />
         </motion.div>
         <motion.div className="glass-panel" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} style={{ display: 'flex', justifyContent: 'center', padding: '22px' }}>
-          <ScoreRing value={result.matchPercentage || 75} label="Job Match Score" color="var(--warning)" isDark={isDark} />
+          <ScoreRing value={experiencePct} label="Experience Signals" color="var(--warning)" isDark={isDark} />
         </motion.div>
         <motion.div className="glass-panel" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }} style={{ display: 'flex', justifyContent: 'center', padding: '22px' }}>
-          <ScoreRing value={result.healthScore || 85} label="Resume Health" color="var(--primary)" isDark={isDark} />
+          <ScoreRing value={projectsPct} label="Project Depth" color="var(--primary)" isDark={isDark} />
         </motion.div>
         <motion.div className="glass-panel" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} style={{ display: 'flex', justifyContent: 'center', padding: '22px' }}>
-          <ScoreRing value={result.interviewReadiness || 70} label="Interview Readiness" color="var(--secondary)" isDark={isDark} />
+          <ScoreRing value={readabilityPct} label="Document Clarity" color="var(--secondary)" isDark={isDark} />
         </motion.div>
       </div>
 

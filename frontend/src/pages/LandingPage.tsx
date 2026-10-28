@@ -263,7 +263,7 @@ const LandingPage = () => {
             </h1>
 
             <p className={styles.heroSubtitle}>
-              Kaushal Marg bridges the gap between where your resume stands and where your ambitions lead. Uncover explainable match estimates, precise skill gap diagnostics, and guided roadmaps.
+              Analyze your resume, discover your strongest skills, uncover career opportunities, and create a practical roadmap to your dream role.
             </p>
 
             <div className={styles.heroCtas}>
@@ -386,7 +386,7 @@ const LandingPage = () => {
                 "A resume is a historical record of where you were; your skill roadmap is the living architecture of where you are going."
               </p>
               <span className={styles.quoteOrigin}>
-                — Kaushal Marg Career Philosophy
+                — CareerPath AI Career Philosophy
               </span>
             </div>
 
@@ -538,7 +538,7 @@ const LandingPage = () => {
         {/* ── 6. LEARNING MILESTONES ── */}
         <section className={styles.learningSection}>
           <div className={styles.sectionHeader}>
-            <div className={styles.sectionBadge}>Kaushal (कौशल) • Skill Development</div>
+            <div className={styles.sectionBadge}>Skill Development • Targeted Milestones</div>
             <h2 className={styles.sectionTitle}>
               Turn Your Skill Gaps Into Your <span className="gradient-text">Next Milestone</span>
             </h2>
@@ -586,7 +586,7 @@ const LandingPage = () => {
               Six Stages From Learning to <span className="gradient-text">Interview Success</span>
             </h2>
             <p className={styles.sectionSubtitle}>
-              Click each stage to explore how Kaushal Marg guides you through every transition point.
+              Click each stage to explore how CareerPath AI guides you through every transition point.
             </p>
           </div>
 
@@ -771,7 +771,7 @@ const LandingPage = () => {
           <div className={styles.footerBrandCol}>
             <BrandLogo size={32} />
             <p>
-              कौशल से अवसर तक. From skill to opportunity. Kaushal Marg is an explainable, ethical career companion built for modern engineers and analysts.
+              Your skills. Your next opportunity. CareerPath AI is an explainable, intelligent career platform built for modern students, job seekers, and engineers.
             </p>
           </div>
 
@@ -781,7 +781,7 @@ const LandingPage = () => {
               <li><a href="/analyze">Resume Analyzer</a></li>
               <li><a href="/careers">Career Paths</a></li>
               <li><a href="/skills">Skill Gap Matrix</a></li>
-              <li><a href="/roadmap">7-Phase Roadmap</a></li>
+              <li><a href="/roadmap">Learning Roadmap</a></li>
             </ul>
           </div>
 
@@ -789,7 +789,7 @@ const LandingPage = () => {
             <h5>Practice &amp; Proof</h5>
             <ul>
               <li><a href="/interview">Interview Simulator</a></li>
-              <li><a href="/editor">Vikās Resume Editor</a></li>
+              <li><a href="/editor">AI Resume Editor</a></li>
               <li><a href="/portfolio">Proof-of-Skills</a></li>
               <li><a href="/settings">Settings &amp; Data Control</a></li>
             </ul>
@@ -801,13 +801,13 @@ const LandingPage = () => {
               <li><a href="/about">Rubric Methodology</a></li>
               <li><a href="/about#privacy">Privacy &amp; Data Retention</a></li>
               <li><a href="/about#terms">Terms of Service</a></li>
-              <li><a href="mailto:support@kaushalmarg.local">Contact Support</a></li>
+              <li><a href="mailto:support@careerpathai.local">Contact Support</a></li>
             </ul>
           </div>
         </div>
 
         <div className={styles.footerBottom}>
-          <div>© {new Date().getFullYear()} Kaushal Marg (कौशल मार्ग). All rights reserved.</div>
+          <div>© {new Date().getFullYear()} CareerPath AI. All rights reserved.</div>
           <div>Honest AI Career Guidance • Zero Fabricated Claims</div>
         </div>
       </footer>

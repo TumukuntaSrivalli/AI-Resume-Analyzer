@@ -11,15 +11,16 @@ export const Navbar = () => {
 
   const navItems = [
     { name: 'Home', path: '/', sub: '' },
-    { name: 'Resume Analyzer', path: '/analyze', sub: 'जांच' },
-    { name: 'Career Paths', path: '/careers', sub: 'दिशा' },
-    { name: 'Skill Development', path: '/skills', sub: 'कौशल' },
-    { name: 'Roadmap', path: '/roadmap', sub: 'संकल्प' },
-    { name: 'Interview Practice', path: '/interview', sub: 'अभ्यास' },
-    { name: 'Resume Editor', path: '/editor', sub: 'विकास' },
-    { name: 'Portfolio', path: '/portfolio', sub: 'प्रमाण' },
-    { name: 'Settings', path: '/settings', sub: 'व्यवस्था' },
-    { name: 'About', path: '/about', sub: 'परिचय' }
+    { name: 'Dashboard', path: '/dashboard', sub: '' },
+    { name: 'Resume Analyzer', path: '/analyze', sub: '' },
+    { name: 'Career Paths', path: '/careers', sub: '' },
+    { name: 'Skill Development', path: '/skills', sub: '' },
+    { name: 'Roadmap', path: '/roadmap', sub: '' },
+    { name: 'Interview Practice', path: '/interview', sub: '' },
+    { name: 'Resume Editor', path: '/editor', sub: '' },
+    { name: 'Portfolio', path: '/portfolio', sub: '' },
+    { name: 'History', path: '/history', sub: '' },
+    { name: 'About', path: '/about', sub: '' }
   ];
 
   return (

@@ -40,12 +40,27 @@ class ResumeVersion(Base):
     id = Column(Integer, primary_key=True, index=True)
     resume_id = Column(Integer, ForeignKey("resumes.id", ondelete="CASCADE"), nullable=True)
     title = Column(String(255), default="Untitled Version")
+    target_role = Column(String(255), default="Full-Stack Engineer")
     style = Column(String(50), default="achievement-focused")  # concise, technical, achievement-focused, entry-level
     content = Column(Text, nullable=False)
     change_notes = Column(Text, nullable=True)
     created_at = Column(DateTime, default=datetime.datetime.utcnow)
 
     resume = relationship("Resume", back_populates="versions")
+
+class CareerProfile(Base):
+    __tablename__ = "career_profiles"
+
+    id = Column(Integer, primary_key=True, index=True)
+    full_name = Column(String(255), default="Candidate")
+    career_goal = Column(String(255), default="Full-Stack Engineer")
+    target_level = Column(String(50), default="Mid-Level")
+    skills = Column(JSON, default=list)
+    projects = Column(JSON, default=list)
+    education = Column(JSON, default=list)
+    experience = Column(JSON, default=list)
+    achievements = Column(JSON, default=list)
+    updated_at = Column(DateTime, default=datetime.datetime.utcnow, onupdate=datetime.datetime.utcnow)
 
 class LearningProgress(Base):
     __tablename__ = "learning_progress"

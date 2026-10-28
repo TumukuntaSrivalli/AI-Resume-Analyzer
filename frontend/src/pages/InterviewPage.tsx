@@ -97,7 +97,7 @@ export const InterviewPage = () => {
         <div style={{ marginBottom: '32px' }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 14px', borderRadius: '100px', background: 'var(--primary-glow)', color: 'var(--primary)', fontSize: '0.82rem', fontWeight: 600, marginBottom: '16px' }}>
             <Terminal size={14} />
-            <span>Abhyāsa • अभ्यास — Technical & Behavioral Mock Arena</span>
+            <span>Technical &amp; Behavioral Mock Arena</span>
           </div>
           <h1 style={{ fontSize: '2.4rem', fontWeight: 800, letterSpacing: '-0.02em', margin: '0 0 12px 0' }}>
             Interview Practice & Answer Evaluation

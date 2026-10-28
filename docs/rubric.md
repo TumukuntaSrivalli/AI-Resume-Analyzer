@@ -1,6 +1,6 @@
-# Explainable Match Engine Rubric • कौशल मार्ग
+# Explainable Match Engine Rubric • CareerPath AI
 
-> **Philosophical Principle:** We reject fake, black-box "ATS Pass/Fail Scores". Real Applicant Tracking Systems (Workday, Greenhouse, Lever) do not assign arbitrary percentage rejection scores. Instead, Kaushal Marg calculates an **Explainable Match Estimate** across 6 mathematically documented dimensions totaling 100 points.
+> **Philosophical Principle:** We reject fake, black-box "ATS Pass/Fail Scores". Real Applicant Tracking Systems (Workday, Greenhouse, Lever) do not assign arbitrary percentage rejection scores. Instead, CareerPath AI calculates an **Explainable Match Estimate** across 6 mathematically documented dimensions totaling 100 points.
 
 ---
 

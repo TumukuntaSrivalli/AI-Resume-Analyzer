@@ -5,17 +5,19 @@ import datetime
 import re
 
 from app.database import get_db
-from app.models import Resume, Analysis, ResumeVersion, LearningProgress, InterviewSession, InterviewAnswer
+from app.models import Resume, Analysis, ResumeVersion, LearningProgress, InterviewSession, InterviewAnswer, CareerProfile
 from app.schemas import (
     ResumeUploadResponse, AnalyzeRequest, AnalyzeResponse,
     BulletRewriteRequest, BulletRewriteResponse,
     LearningProgressUpdate, LearningProgressResponse,
     InterviewGenerateRequest, InterviewGenerateResponse, InterviewQuestion,
     InterviewEvaluateRequest, InterviewEvaluateResponse,
-    VersionCreateRequest, VersionResponse
+    VersionCreateRequest, VersionUpdateRequest, VersionResponse,
+    CareerProfileUpdate, CareerProfileResponse
 )
 from app.parser import validate_and_extract_content, FileValidationError
 from app.engine import analyze_resume_rule_based, rewrite_bullet_rule_based
+from app.services.ai_service import analyze_with_ai, rewrite_bullet_with_ai
 from app.careers_data import CAREER_ROLES, ROADMAP_PHASES, SAMPLE_DEMO_DATA, LEARNING_MILESTONES
 
 api_router = APIRouter(prefix="/api")
@@ -25,9 +27,9 @@ api_router = APIRouter(prefix="/api")
 def get_health():
     return {
         "status": "healthy",
-        "service": "Kaushal Marg API (कौशल मार्ग)",
-        "tagline": "कौशल से अवसर तक. From skill to opportunity.",
-        "timestamp": datetime.datetime.utcnow().isoformat()
+        "service": "CareerPath AI API",
+        "tagline": "Your skills. Your next opportunity.",
+        "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat()
     }
 
 # 2. Upload resume
@@ -45,7 +47,7 @@ async def upload_resume(
         resume_record = Resume(
             filename=file.filename or "uploaded_resume",
             file_type=file_type,
-            text_content=extracted_text if consent_to_store else None,
+            text_content=extracted_text,
             consent_to_store=consent_to_store
         )
         db.add(resume_record)
@@ -60,7 +62,8 @@ async def upload_resume(
             word_count=words,
             character_count=len(extracted_text),
             consent_stored=consent_to_store,
-            preview_text=extracted_text[:400] + ("..." if len(extracted_text) > 400 else "")
+            preview_text=extracted_text[:400] + ("..." if len(extracted_text) > 400 else ""),
+            extracted_text=extracted_text
         )
     except FileValidationError as e:
         raise HTTPException(
@@ -98,19 +101,29 @@ async def analyze_resume(
             detail={"error": {"code": "MISSING_TEXT", "message": "No resume text provided for analysis."}}
         )
 
-    # Execute matching engine
-    result = analyze_resume_rule_based(
+    # First attempt AI analysis if credentials provided
+    ai_result = await analyze_with_ai(
         resume_text=resume_text,
         job_description=req.job_description or "",
         job_title=req.job_title or "Full-Stack Engineer"
     )
 
-    # Save analysis record to DB if resume_id or consent
+    if ai_result:
+        result = ai_result
+    else:
+        # Transparent rule-based matching engine
+        result = analyze_resume_rule_based(
+            resume_text=resume_text,
+            job_description=req.job_description or "",
+            job_title=req.job_title or "Full-Stack Engineer"
+        )
+
+    # Save analysis record to DB
     analysis_record = Analysis(
         resume_id=resume_id,
         job_title=req.job_title,
         job_description=req.job_description,
-        mode="rule-based",
+        mode=result.get("mode", "rule-based"),
         explainable_match_estimate=result["explainable_match_estimate"],
         rubric_breakdown=result["rubric_breakdown"],
         matched_skills=result["matched_skills"],
@@ -394,3 +407,159 @@ def update_learning_progress(req: LearningProgressUpdate, db: Session = Depends(
 @api_router.get("/demo", response_model=AnalyzeResponse)
 def get_demo_analysis():
     return SAMPLE_DEMO_DATA
+
+# 15. Resume Versioning CRUD & Comparison
+@api_router.get("/versions", response_model=List[VersionResponse])
+def list_versions(resume_id: Optional[int] = None, db: Session = Depends(get_db)):
+    query = db.query(ResumeVersion)
+    if resume_id:
+        query = query.filter(ResumeVersion.resume_id == resume_id)
+    return query.order_by(ResumeVersion.created_at.desc()).all()
+
+@api_router.post("/versions", response_model=VersionResponse)
+def create_version(req: VersionCreateRequest, db: Session = Depends(get_db)):
+    v = ResumeVersion(
+        resume_id=req.resume_id,
+        title=req.title,
+        target_role=req.target_role or "Full-Stack Engineer",
+        style=req.style,
+        content=req.content,
+        change_notes=req.change_notes
+    )
+    db.add(v)
+    db.commit()
+    db.refresh(v)
+    return v
+
+@api_router.get("/versions/{version_id}", response_model=VersionResponse)
+def get_version(version_id: int, db: Session = Depends(get_db)):
+    v = db.query(ResumeVersion).filter(ResumeVersion.id == version_id).first()
+    if not v:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail={"error": {"code": "NOT_FOUND", "message": f"Resume version {version_id} not found."}}
+        )
+    return v
+
+@api_router.put("/versions/{version_id}", response_model=VersionResponse)
+def update_version(version_id: int, req: VersionUpdateRequest, db: Session = Depends(get_db)):
+    v = db.query(ResumeVersion).filter(ResumeVersion.id == version_id).first()
+    if not v:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail={"error": {"code": "NOT_FOUND", "message": f"Resume version {version_id} not found."}}
+        )
+    if req.title is not None:
+        v.title = req.title
+    if req.target_role is not None:
+        v.target_role = req.target_role
+    if req.style is not None:
+        v.style = req.style
+    if req.content is not None:
+        v.content = req.content
+    if req.change_notes is not None:
+        v.change_notes = req.change_notes
+    db.commit()
+    db.refresh(v)
+    return v
+
+@api_router.delete("/versions/{version_id}")
+def delete_version(version_id: int, db: Session = Depends(get_db)):
+    v = db.query(ResumeVersion).filter(ResumeVersion.id == version_id).first()
+    if not v:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail={"error": {"code": "NOT_FOUND", "message": f"Resume version {version_id} not found."}}
+        )
+    db.delete(v)
+    db.commit()
+    return {"status": "success", "message": f"Version {version_id} deleted."}
+
+@api_router.post("/versions/{version_id}/duplicate", response_model=VersionResponse)
+def duplicate_version(version_id: int, db: Session = Depends(get_db)):
+    v = db.query(ResumeVersion).filter(ResumeVersion.id == version_id).first()
+    if not v:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail={"error": {"code": "NOT_FOUND", "message": f"Resume version {version_id} not found."}}
+        )
+    dup = ResumeVersion(
+        resume_id=v.resume_id,
+        title=f"{v.title} (Copy)",
+        target_role=v.target_role,
+        style=v.style,
+        content=v.content,
+        change_notes=f"Cloned from Version #{v.id}"
+    )
+    db.add(dup)
+    db.commit()
+    db.refresh(dup)
+    return dup
+
+# 16. Career Digital Twin Profile
+@api_router.get("/profile", response_model=CareerProfileResponse)
+def get_career_profile(db: Session = Depends(get_db)):
+    prof = db.query(CareerProfile).first()
+    if not prof:
+        prof = CareerProfile(
+            full_name="Career Explorer",
+            career_goal="Full-Stack Engineer",
+            target_level="Mid-Level",
+            skills=["Python", "JavaScript", "React", "SQL", "Git"],
+            projects=[
+                {"title": "Full-Stack Task Platform", "tech": "React, FastAPI, PostgreSQL", "metrics": "Reduced response latency by 35%"}
+            ],
+            education=[{"degree": "B.Tech Computer Science", "year": "2024", "institution": "State University"}],
+            experience=[{"role": "Software Developer Intern", "duration": "6 months", "company": "Tech Corp"}],
+            achievements=["Finalist in National Hackathon 2024", "Built open source CLI tool with 200+ stars"]
+        )
+        db.add(prof)
+        db.commit()
+        db.refresh(prof)
+    return prof
+
+@api_router.put("/profile", response_model=CareerProfileResponse)
+def update_career_profile(req: CareerProfileUpdate, db: Session = Depends(get_db)):
+    prof = db.query(CareerProfile).first()
+    if not prof:
+        prof = CareerProfile()
+        db.add(prof)
+    if req.full_name is not None:
+        prof.full_name = req.full_name
+    if req.career_goal is not None:
+        prof.career_goal = req.career_goal
+    if req.target_level is not None:
+        prof.target_level = req.target_level
+    if req.skills is not None:
+        prof.skills = req.skills
+    if req.projects is not None:
+        prof.projects = req.projects
+    if req.education is not None:
+        prof.education = req.education
+    if req.experience is not None:
+        prof.experience = req.experience
+    if req.achievements is not None:
+        prof.achievements = req.achievements
+    db.commit()
+    db.refresh(prof)
+    return prof
+
+# 17. What-If Simulator Endpoint
+@api_router.post("/simulate")
+def simulate_score(current_score: int = Form(...), added_skills: str = Form(...), target_role: str = Form("Full-Stack Engineer")):
+    skills_list = [s.strip() for s in added_skills.split(",") if s.strip()]
+    potential_increase = 0
+    weights = {"AWS": 6, "Docker": 5, "Kubernetes": 6, "React": 5, "Python": 5, "SQL": 4, "TypeScript": 4, "CI/CD": 4, "System Design": 5}
+    for sk in skills_list:
+        matched_w = next((v for k, v in weights.items() if k.lower() in sk.lower()), 3)
+        potential_increase += matched_w
+    
+    new_score = min(98, current_score + potential_increase)
+    return {
+        "original_score": current_score,
+        "simulated_score": new_score,
+        "gain": new_score - current_score,
+        "skills_applied": skills_list,
+        "disclaimer": "SIMULATION ONLY — Hypothetical calculation, not an official ATS score."
+    }
+

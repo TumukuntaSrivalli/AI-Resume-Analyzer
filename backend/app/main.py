@@ -11,7 +11,7 @@ Base.metadata.create_all(bind=engine)
 app = FastAPI(
     title=settings.PROJECT_NAME,
     version=settings.VERSION,
-    description="Kaushal Marg (कौशल मार्ग) - AI Resume Analyzer + Career Guidance + Skill Roadmap + Interview Practice",
+    description="CareerPath AI — Intelligent Resume Analyzer & Career Learning Platform",
     docs_url="/docs",
     redoc_url="/redoc"
 )

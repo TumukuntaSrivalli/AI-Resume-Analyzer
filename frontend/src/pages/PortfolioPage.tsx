@@ -479,7 +479,7 @@ export const PortfolioPage = () => {
           color: 'var(--text-muted)',
           lineHeight: 1.6
         }}>
-          <strong>Honesty Notice • निष्ठा:</strong> All portfolio links and credentials displayed are user-submitted artifacts. Kaushal Marg does not conduct third-party identity verification; reviewers are encouraged to independently verify repository commit logs and live domains.
+          <strong>Honesty Notice:</strong> All portfolio links and credentials displayed are user-submitted artifacts. CareerPath AI does not conduct third-party identity verification; reviewers are encouraged to independently verify repository commit logs and live domains.
         </div>
       </main>
     </div>

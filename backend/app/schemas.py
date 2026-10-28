@@ -40,12 +40,13 @@ class ResumeUploadResponse(BaseModel):
     character_count: int
     consent_stored: bool
     preview_text: str
+    extracted_text: Optional[str] = None
 
 # Analyze Request / Response
 class AnalyzeRequest(BaseModel):
     resume_id: Optional[int] = None
     resume_text: Optional[str] = None
-    job_title: Optional[str] = "Full Stack Engineer"
+    job_title: Optional[str] = "Full-Stack Engineer"
     job_description: Optional[str] = None
     consent_to_store: bool = False
 
@@ -67,7 +68,7 @@ class AnalyzeResponse(BaseModel):
 class BulletRewriteRequest(BaseModel):
     bullet_text: str
     role_target: Optional[str] = "General"
-    style: str = "achievement-focused"  # concise, technical, achievement-focused, entry-level
+    style: str = "achievement-focused"  # concise, technical, achievement-focused, entry-level, professional
 
 class BulletRewriteResponse(BaseModel):
     original: str
@@ -81,18 +82,50 @@ class BulletRewriteResponse(BaseModel):
 class VersionCreateRequest(BaseModel):
     resume_id: Optional[int] = None
     title: str
-    content: str
+    target_role: Optional[str] = "Full-Stack Engineer"
     style: str = "achievement-focused"
+    content: str
+    change_notes: Optional[str] = None
+
+class VersionUpdateRequest(BaseModel):
+    title: Optional[str] = None
+    target_role: Optional[str] = None
+    style: Optional[str] = None
+    content: Optional[str] = None
     change_notes: Optional[str] = None
 
 class VersionResponse(BaseModel):
     id: int
-    resume_id: Optional[int]
+    resume_id: Optional[int] = None
     title: str
+    target_role: Optional[str] = "Full-Stack Engineer"
     style: str
     content: str
-    change_notes: Optional[str]
+    change_notes: Optional[str] = None
     created_at: datetime.datetime
+
+# Career Profile (Digital Twin)
+class CareerProfileUpdate(BaseModel):
+    full_name: Optional[str] = None
+    career_goal: Optional[str] = None
+    target_level: Optional[str] = None
+    skills: Optional[List[str]] = None
+    projects: Optional[List[Dict[str, Any]]] = None
+    education: Optional[List[Dict[str, Any]]] = None
+    experience: Optional[List[Dict[str, Any]]] = None
+    achievements: Optional[List[str]] = None
+
+class CareerProfileResponse(BaseModel):
+    id: int
+    full_name: str
+    career_goal: str
+    target_level: str
+    skills: List[str]
+    projects: List[Dict[str, Any]]
+    education: List[Dict[str, Any]]
+    experience: List[Dict[str, Any]]
+    achievements: List[str]
+    updated_at: datetime.datetime
 
 # Learning Progress
 class LearningProgressUpdate(BaseModel):

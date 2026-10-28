@@ -75,7 +75,7 @@ const SkillsPage = () => {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '20px', marginBottom: '32px' }}>
           <div>
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'var(--violet)', fontWeight: 800, fontSize: '0.75rem', textTransform: 'uppercase' }}>
-              <Target size={14} /> KAUSHAL (कौशल) • SKILL GAP MATRIX
+              <Target size={14} /> SKILL GAP MATRIX &amp; MASTERY LEDGER
             </div>
             <h1 style={{ fontSize: '2.4rem', fontWeight: 800, color: 'var(--text-primary)', marginTop: '2px', letterSpacing: '-0.02em' }}>
               Skill Progression &amp; <span className="gradient-text">Gap Tracking</span>
