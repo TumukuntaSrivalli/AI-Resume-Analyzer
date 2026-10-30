@@ -205,3 +205,4 @@ export const AuthVisualBackground: React.FC = () => {
 };
 
 export default AuthVisualBackground;
+

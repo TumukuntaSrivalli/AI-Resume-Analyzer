@@ -46,3 +46,4 @@ def generate_token(nbytes: int = 32) -> str:
 def generate_reset_token_expiry(hours: int = 2) -> datetime:
     """Generate an expiration timestamp for password reset."""
     return datetime.now(timezone.utc) + timedelta(hours=hours)
+
