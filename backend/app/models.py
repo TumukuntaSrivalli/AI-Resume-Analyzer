@@ -3,6 +3,25 @@ from sqlalchemy import Column, Integer, String, Text, DateTime, JSON, ForeignKey
 from sqlalchemy.orm import relationship
 from app.database import Base
 
+class User(Base):
+    __tablename__ = "users"
+
+    id = Column(Integer, primary_key=True, index=True)
+    full_name = Column(String(255), nullable=False)
+    email = Column(String(255), unique=True, index=True, nullable=False)
+    hashed_password = Column(String(255), nullable=False)
+    salt = Column(String(64), nullable=False)
+    auth_token = Column(String(255), unique=True, index=True, nullable=True)
+    reset_token = Column(String(255), unique=True, index=True, nullable=True)
+    reset_token_expires_at = Column(DateTime, nullable=True)
+    is_active = Column(Boolean, default=True)
+    is_onboarded = Column(Boolean, default=False)
+    onboarding_data = Column(JSON, default=dict)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+    updated_at = Column(DateTime, default=datetime.datetime.utcnow, onupdate=datetime.datetime.utcnow)
+
+    career_profile = relationship("CareerProfile", back_populates="user", uselist=False, cascade="all, delete-orphan")
+
 class Resume(Base):
     __tablename__ = "resumes"
 
@@ -52,6 +71,7 @@ class CareerProfile(Base):
     __tablename__ = "career_profiles"
 
     id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=True)
     full_name = Column(String(255), default="Candidate")
     career_goal = Column(String(255), default="Full-Stack Engineer")
     target_level = Column(String(50), default="Mid-Level")
@@ -61,6 +81,8 @@ class CareerProfile(Base):
     experience = Column(JSON, default=list)
     achievements = Column(JSON, default=list)
     updated_at = Column(DateTime, default=datetime.datetime.utcnow, onupdate=datetime.datetime.utcnow)
+
+    user = relationship("User", back_populates="career_profile")
 
 class LearningProgress(Base):
     __tablename__ = "learning_progress"

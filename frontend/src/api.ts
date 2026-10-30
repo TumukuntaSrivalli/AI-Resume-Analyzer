@@ -9,17 +9,31 @@ export const apiClient = axios.create({
   }
 });
 
+// Request interceptor to attach Bearer token automatically
+apiClient.interceptors.request.use((config) => {
+  const token = localStorage.getItem('careerpath_token') || sessionStorage.getItem('careerpath_token');
+  if (token && config.headers) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
 // Response interceptor to format error messages
 apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
     let msg = 'An unexpected error occurred.';
-    if (error.response?.data?.detail?.error?.message) {
-      msg = error.response.data.detail.error.message;
-    } else if (error.response?.data?.detail) {
-      msg = typeof error.response.data.detail === 'string' 
-        ? error.response.data.detail 
-        : JSON.stringify(error.response.data.detail);
+    if (error.response?.data?.detail) {
+      if (typeof error.response.data.detail === 'string') {
+        msg = error.response.data.detail;
+      } else if (Array.isArray(error.response.data.detail)) {
+        // Pydantic validation errors list
+        msg = error.response.data.detail.map((d: any) => d.msg || JSON.stringify(d)).join('; ');
+      } else {
+        msg = JSON.stringify(error.response.data.detail);
+      }
+    } else if (error.response?.data?.message) {
+      msg = error.response.data.message;
     } else if (error.message) {
       msg = error.message;
     }

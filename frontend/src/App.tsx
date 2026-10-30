@@ -12,33 +12,48 @@ import EditorPage from './pages/EditorPage';
 import PortfolioPage from './pages/PortfolioPage';
 import SettingsPage from './pages/SettingsPage';
 import AboutPage from './pages/AboutPage';
+import LoginPage from './pages/auth/LoginPage';
+import SignupPage from './pages/auth/SignupPage';
+import ForgotPasswordPage from './pages/auth/ForgotPasswordPage';
+import ResetPasswordPage from './pages/auth/ResetPasswordPage';
+import CareerOnboardingPage from './pages/auth/CareerOnboardingPage';
+import WelcomePage from './pages/auth/WelcomePage';
 import Chatbot from './components/Chatbot';
 import { ThemeProvider } from './context/ThemeContext';
+import { AuthProvider } from './context/AuthContext';
 import './index.css';
 
 function App() {
   return (
     <ThemeProvider>
-      <Router>
-        <div className="app-container">
-          <Routes>
-            <Route path="/" element={<LandingPage />} />
-            <Route path="/dashboard" element={<DashboardPage />} />
-            <Route path="/analyze" element={<AnalyzerApp />} />
-            <Route path="/careers" element={<CareersPage />} />
-            <Route path="/careers/:id" element={<CareerDetailPage />} />
-            <Route path="/skills" element={<SkillsPage />} />
-            <Route path="/roadmap" element={<RoadmapPage />} />
-            <Route path="/interview" element={<InterviewPage />} />
-            <Route path="/editor" element={<EditorPage />} />
-            <Route path="/portfolio" element={<PortfolioPage />} />
-            <Route path="/settings" element={<SettingsPage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/history" element={<HistoryPage />} />
-          </Routes>
-          <Chatbot />
-        </div>
-      </Router>
+      <AuthProvider>
+        <Router>
+          <div className="app-container">
+            <Routes>
+              <Route path="/" element={<LandingPage />} />
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/signup" element={<SignupPage />} />
+              <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+              <Route path="/reset-password" element={<ResetPasswordPage />} />
+              <Route path="/onboarding" element={<CareerOnboardingPage />} />
+              <Route path="/welcome" element={<WelcomePage />} />
+              <Route path="/dashboard" element={<DashboardPage />} />
+              <Route path="/analyze" element={<AnalyzerApp />} />
+              <Route path="/careers" element={<CareersPage />} />
+              <Route path="/careers/:id" element={<CareerDetailPage />} />
+              <Route path="/skills" element={<SkillsPage />} />
+              <Route path="/roadmap" element={<RoadmapPage />} />
+              <Route path="/interview" element={<InterviewPage />} />
+              <Route path="/editor" element={<EditorPage />} />
+              <Route path="/portfolio" element={<PortfolioPage />} />
+              <Route path="/settings" element={<SettingsPage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/history" element={<HistoryPage />} />
+            </Routes>
+            <Chatbot />
+          </div>
+        </Router>
+      </AuthProvider>
     </ThemeProvider>
   );
 }

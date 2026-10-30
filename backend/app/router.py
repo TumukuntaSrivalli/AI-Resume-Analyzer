@@ -1,11 +1,11 @@
-from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Form, status
+from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Form, Header, status
 from sqlalchemy.orm import Session
 from typing import List, Optional
 import datetime
 import re
 
 from app.database import get_db
-from app.models import Resume, Analysis, ResumeVersion, LearningProgress, InterviewSession, InterviewAnswer, CareerProfile
+from app.models import Resume, Analysis, ResumeVersion, LearningProgress, InterviewSession, InterviewAnswer, CareerProfile, User
 from app.schemas import (
     ResumeUploadResponse, AnalyzeRequest, AnalyzeResponse,
     BulletRewriteRequest, BulletRewriteResponse,
@@ -13,8 +13,11 @@ from app.schemas import (
     InterviewGenerateRequest, InterviewGenerateResponse, InterviewQuestion,
     InterviewEvaluateRequest, InterviewEvaluateResponse,
     VersionCreateRequest, VersionUpdateRequest, VersionResponse,
-    CareerProfileUpdate, CareerProfileResponse
+    CareerProfileUpdate, CareerProfileResponse,
+    UserSignupRequest, UserLoginRequest, ForgotPasswordRequest, ResetPasswordRequest,
+    OnboardingRequest, UserOut, AuthTokenResponse, ForgotPasswordResponse, ResetPasswordResponse
 )
+from app.security import hash_password, verify_password, generate_token, generate_reset_token_expiry
 from app.parser import validate_and_extract_content, FileValidationError
 from app.engine import analyze_resume_rule_based, rewrite_bullet_rule_based
 from app.services.ai_service import analyze_with_ai, rewrite_bullet_with_ai
@@ -31,6 +34,241 @@ def get_health():
         "tagline": "Your skills. Your next opportunity.",
         "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat()
     }
+
+# ==========================================
+# AUTHENTICATION & ONBOARDING ENDPOINTS
+# ==========================================
+
+@api_router.post("/auth/signup", response_model=AuthTokenResponse, status_code=status.HTTP_201_CREATED)
+def signup(payload: UserSignupRequest, db: Session = Depends(get_db)):
+    existing = db.query(User).filter(User.email == payload.email).first()
+    if existing:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="An account with this email address already exists. Please sign in instead."
+        )
+    hashed, salt = hash_password(payload.password)
+    token = generate_token()
+    user = User(
+        full_name=payload.full_name,
+        email=payload.email,
+        hashed_password=hashed,
+        salt=salt,
+        auth_token=token,
+        is_active=True,
+        is_onboarded=False,
+        onboarding_data={}
+    )
+    db.add(user)
+    db.commit()
+    db.refresh(user)
+
+    # Initialize associated CareerProfile
+    profile = CareerProfile(
+        user_id=user.id,
+        full_name=user.full_name,
+        career_goal="Full-Stack Engineer",
+        target_level="Entry-Level",
+        skills=[],
+        projects=[],
+        education=[],
+        experience=[],
+        achievements=[]
+    )
+    db.add(profile)
+    db.commit()
+
+    return AuthTokenResponse(
+        message="Account successfully created! Welcome to CareerPath AI.",
+        access_token=token,
+        user=UserOut(
+            id=user.id,
+            full_name=user.full_name,
+            email=user.email,
+            is_onboarded=user.is_onboarded,
+            onboarding_data=user.onboarding_data or {},
+            created_at=user.created_at
+        )
+    )
+
+@api_router.post("/auth/login", response_model=AuthTokenResponse)
+def login(payload: UserLoginRequest, db: Session = Depends(get_db)):
+    user = db.query(User).filter(User.email == payload.email).first()
+    if not user or not verify_password(payload.password, user.hashed_password, user.salt):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid email or password. Please verify your credentials."
+        )
+    if not user.is_active:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="This account has been deactivated. Please contact support."
+        )
+    # Refresh session token
+    user.auth_token = generate_token()
+    user.updated_at = datetime.datetime.utcnow()
+    db.commit()
+    db.refresh(user)
+
+    return AuthTokenResponse(
+        message="Successfully authenticated.",
+        access_token=user.auth_token,
+        user=UserOut(
+            id=user.id,
+            full_name=user.full_name,
+            email=user.email,
+            is_onboarded=user.is_onboarded,
+            onboarding_data=user.onboarding_data or {},
+            created_at=user.created_at
+        )
+    )
+
+@api_router.post("/auth/forgot-password", response_model=ForgotPasswordResponse)
+def forgot_password(payload: ForgotPasswordRequest, db: Session = Depends(get_db)):
+    user = db.query(User).filter(User.email == payload.email).first()
+    reset_token = None
+    reset_link = None
+    if user:
+        reset_token = generate_token()
+        user.reset_token = reset_token
+        user.reset_token_expires_at = datetime.datetime.utcnow() + datetime.timedelta(hours=2)
+        db.commit()
+        reset_link = f"/reset-password?token={reset_token}"
+
+    return ForgotPasswordResponse(
+        message="If that email address is registered, password reset instructions have been generated.",
+        demo_reset_token=reset_token,
+        demo_reset_link=reset_link
+    )
+
+@api_router.post("/auth/reset-password", response_model=ResetPasswordResponse)
+def reset_password(payload: ResetPasswordRequest, db: Session = Depends(get_db)):
+    user = db.query(User).filter(User.reset_token == payload.token).first()
+    if not user or not user.reset_token_expires_at:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid or expired password reset token."
+        )
+    if user.reset_token_expires_at < datetime.datetime.utcnow():
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Password reset token has expired. Please request a new reset link."
+        )
+    hashed, salt = hash_password(payload.password)
+    user.hashed_password = hashed
+    user.salt = salt
+    user.reset_token = None
+    user.reset_token_expires_at = None
+    user.auth_token = generate_token()
+    user.updated_at = datetime.datetime.utcnow()
+    db.commit()
+
+    return ResetPasswordResponse(
+        message="Your password has been successfully reset. Please log in with your new password.",
+        success=True
+    )
+
+@api_router.get("/auth/me", response_model=UserOut)
+def get_current_user_profile(
+    authorization: Optional[str] = Header(None),
+    db: Session = Depends(get_db)
+):
+    token = None
+    if authorization and authorization.startswith("Bearer "):
+        token = authorization.split("Bearer ")[1].strip()
+    if not token:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Missing or invalid authentication token.")
+    user = db.query(User).filter(User.auth_token == token).first()
+    if not user:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Session expired or invalid. Please log in again.")
+    return UserOut(
+        id=user.id,
+        full_name=user.full_name,
+        email=user.email,
+        is_onboarded=user.is_onboarded,
+        onboarding_data=user.onboarding_data or {},
+        created_at=user.created_at
+    )
+
+@api_router.post("/auth/onboarding")
+def complete_onboarding(
+    payload: OnboardingRequest,
+    authorization: Optional[str] = Header(None),
+    db: Session = Depends(get_db)
+):
+    user = None
+    if authorization and authorization.startswith("Bearer "):
+        token = authorization.split("Bearer ")[1].strip()
+        user = db.query(User).filter(User.auth_token == token).first()
+
+    onboarding_payload = {
+        "full_name": payload.full_name,
+        "education_level": payload.education_level,
+        "college": payload.college,
+        "grad_year": payload.grad_year,
+        "skills": payload.skills,
+        "career_interests": payload.career_interests,
+        "experience_level": payload.experience_level,
+        "target_role": payload.target_role,
+        "preferred_learning_areas": payload.preferred_learning_areas or [],
+        "career_objective": payload.career_objective or ""
+    }
+
+    if user:
+        user.full_name = payload.full_name
+        user.is_onboarded = True
+        user.onboarding_data = onboarding_payload
+        user.updated_at = datetime.datetime.utcnow()
+
+        profile = db.query(CareerProfile).filter(CareerProfile.user_id == user.id).first()
+        if not profile:
+            profile = CareerProfile(user_id=user.id)
+            db.add(profile)
+        profile.full_name = payload.full_name
+        profile.career_goal = payload.target_role
+        profile.target_level = payload.experience_level
+        profile.skills = payload.skills
+        profile.education = [{
+            "degree": payload.education_level,
+            "institution": payload.college,
+            "year": payload.grad_year
+        }]
+        db.commit()
+        db.refresh(user)
+    else:
+        profile = db.query(CareerProfile).first()
+        if not profile:
+            profile = CareerProfile()
+            db.add(profile)
+        profile.full_name = payload.full_name
+        profile.career_goal = payload.target_role
+        profile.target_level = payload.experience_level
+        profile.skills = payload.skills
+        profile.education = [{
+            "degree": payload.education_level,
+            "institution": payload.college,
+            "year": payload.grad_year
+        }]
+        db.commit()
+
+    return {
+        "message": f"Welcome to CareerPath AI, {payload.full_name}! Your onboarding is complete.",
+        "success": True,
+        "profile": onboarding_payload
+    }
+
+@api_router.post("/auth/logout")
+def logout(
+    authorization: Optional[str] = Header(None),
+    db: Session = Depends(get_db)
+):
+    if authorization and authorization.startswith("Bearer "):
+        token = authorization.split("Bearer ")[1].strip()
+        user = db.query(User).filter(User.auth_token == token).first()
+        if user:
+            user.auth_token = None
+            db.commit()
+    return {"message": "Logged out successfully."}
 
 # 2. Upload resume
 @api_router.post("/resumes/upload", response_model=ResumeUploadResponse)

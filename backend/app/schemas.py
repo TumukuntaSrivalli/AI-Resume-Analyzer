@@ -1,6 +1,7 @@
 from typing import List, Optional, Dict, Any
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator, model_validator
 import datetime
+import re
 
 # Error standard format
 class ErrorDetail(BaseModel):
@@ -172,3 +173,248 @@ class InterviewEvaluateResponse(BaseModel):
     evidence_score: int
     feedback: str
     suggested_improvement: str
+
+
+# ==========================================
+# AUTH & ONBOARDING SCHEMAS
+# ==========================================
+
+def validate_full_name(value: str) -> str:
+    if not value or not value.strip():
+        raise ValueError("Full name is required and cannot be empty.")
+    v = value.strip()
+    # Normalize internal whitespace
+    v = re.sub(r"\s+", " ", v)
+    if len(v) < 2 or len(v) > 60:
+        raise ValueError("Full name must be between 2 and 60 characters.")
+    # Reject digits
+    if re.search(r"\d", v):
+        raise ValueError("Full name cannot contain numbers.")
+    # Reject special symbols and emojis: allow only letters (unicode), spaces, hyphens, and apostrophes
+    for char in v:
+        if not (char.isalpha() or char in (" ", "-", "'")):
+            raise ValueError(f"Invalid character in name: '{char}'. Only letters, spaces, hyphens, and apostrophes are allowed.")
+    letter_count = sum(1 for c in v if c.isalpha())
+    if letter_count < 2:
+        raise ValueError("Full name must contain at least 2 letters.")
+    return v
+
+
+def validate_password_complexity(v: str) -> str:
+    if not v:
+        raise ValueError("Password is required.")
+    if len(v) < 8:
+        raise ValueError("Password must be at least 8 characters long.")
+    if not re.search(r"[A-Z]", v):
+        raise ValueError("Password must contain at least one uppercase letter.")
+    if not re.search(r"[a-z]", v):
+        raise ValueError("Password must contain at least one lowercase letter.")
+    if not re.search(r"\d", v):
+        raise ValueError("Password must contain at least one number.")
+    if not re.search(r"[!@#$%^&*(),.?\":{}|<>\-_+=\[\]\\/'`~;]", v):
+        raise ValueError("Password must contain at least one special character.")
+    return v
+
+
+def validate_email_address(v: str) -> str:
+    if not v:
+        raise ValueError("Email address is required.")
+    v = v.strip().lower()
+    if " " in v:
+        raise ValueError("Email cannot contain spaces.")
+    email_pattern = r"^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$"
+    if not re.match(email_pattern, v):
+        raise ValueError("Please provide a valid email address.")
+    return v
+
+
+class UserSignupRequest(BaseModel):
+    full_name: str
+    email: str
+    password: str
+    confirm_password: str
+    terms_accepted: bool = Field(..., description="Must explicitly agree to Terms and Conditions")
+
+    @field_validator("full_name")
+    @classmethod
+    def check_name(cls, v: str) -> str:
+        return validate_full_name(v)
+
+    @field_validator("email")
+    @classmethod
+    def check_email(cls, v: str) -> str:
+        return validate_email_address(v)
+
+    @field_validator("password")
+    @classmethod
+    def check_password(cls, v: str) -> str:
+        return validate_password_complexity(v)
+
+    @model_validator(mode="after")
+    def verify_passwords_and_terms(self):
+        if self.password != self.confirm_password:
+            raise ValueError("Confirm password does not match the password.")
+        if not self.terms_accepted:
+            raise ValueError("You must accept the Terms and Conditions to create an account.")
+        return self
+
+
+class UserLoginRequest(BaseModel):
+    email: str
+    password: str
+    remember_me: bool = False
+
+    @field_validator("email")
+    @classmethod
+    def check_email(cls, v: str) -> str:
+        return validate_email_address(v)
+
+    @field_validator("password")
+    @classmethod
+    def check_password(cls, v: str) -> str:
+        if not v or not v.strip():
+            raise ValueError("Password is required.")
+        return v
+
+
+class ForgotPasswordRequest(BaseModel):
+    email: str
+
+    @field_validator("email")
+    @classmethod
+    def check_email(cls, v: str) -> str:
+        return validate_email_address(v)
+
+
+class ResetPasswordRequest(BaseModel):
+    token: str
+    password: str
+    confirm_password: str
+
+    @field_validator("token")
+    @classmethod
+    def check_token(cls, v: str) -> str:
+        if not v or not v.strip():
+            raise ValueError("Reset token is required.")
+        return v.strip()
+
+    @field_validator("password")
+    @classmethod
+    def check_password(cls, v: str) -> str:
+        return validate_password_complexity(v)
+
+    @model_validator(mode="after")
+    def verify_passwords(self):
+        if self.password != self.confirm_password:
+            raise ValueError("Passwords do not match.")
+        return self
+
+
+class OnboardingRequest(BaseModel):
+    full_name: str
+    education_level: str
+    college: str
+    grad_year: int
+    skills: List[str]
+    career_interests: List[str]
+    experience_level: str
+    target_role: str
+    preferred_learning_areas: Optional[List[str]] = Field(default_factory=list)
+    career_objective: Optional[str] = Field(None, max_length=1000)
+
+    @field_validator("full_name")
+    @classmethod
+    def check_name(cls, v: str) -> str:
+        return validate_full_name(v)
+
+    @field_validator("education_level")
+    @classmethod
+    def check_edu_level(cls, v: str) -> str:
+        if not v or not v.strip():
+            raise ValueError("Education level is required.")
+        return v.strip()
+
+    @field_validator("college")
+    @classmethod
+    def check_college(cls, v: str) -> str:
+        if not v or not v.strip():
+            raise ValueError("College/University name is required.")
+        v_clean = v.strip()
+        if v_clean.isdigit():
+            raise ValueError("College name cannot consist only of numbers.")
+        return v_clean
+
+    @field_validator("grad_year")
+    @classmethod
+    def check_grad_year(cls, v: int) -> int:
+        if v < 1980 or v > 2035:
+            raise ValueError("Graduation year must be between 1980 and 2035.")
+        return v
+
+    @field_validator("skills")
+    @classmethod
+    def check_skills(cls, v: List[str]) -> List[str]:
+        # Deduplicate and trim
+        cleaned = []
+        seen = set()
+        for s in v:
+            item = s.strip()
+            if item and item.lower() not in seen:
+                seen.add(item.lower())
+                cleaned.append(item)
+        if len(cleaned) > 50:
+            raise ValueError("Maximum 50 skills allowed.")
+        return cleaned
+
+    @field_validator("career_interests")
+    @classmethod
+    def check_interests(cls, v: List[str]) -> List[str]:
+        cleaned = [item.strip() for item in v if item.strip()]
+        if not cleaned:
+            raise ValueError("Please select at least one career interest.")
+        return cleaned
+
+    @field_validator("experience_level")
+    @classmethod
+    def check_experience_level(cls, v: str) -> str:
+        valid_levels = [
+            "Student", "Fresher", "Beginner", "Intermediate", "Experienced Professional"
+        ]
+        if v not in valid_levels:
+            raise ValueError(f"Experience level must be one of: {', '.join(valid_levels)}")
+        return v
+
+    @field_validator("target_role")
+    @classmethod
+    def check_target_role(cls, v: str) -> str:
+        if not v or not v.strip():
+            raise ValueError("Target job role is required.")
+        return v.strip()
+
+
+class UserOut(BaseModel):
+    id: int
+    full_name: str
+    email: str
+    is_onboarded: bool
+    onboarding_data: Optional[Dict[str, Any]] = None
+    created_at: datetime.datetime
+
+
+class AuthTokenResponse(BaseModel):
+    message: str
+    access_token: str
+    token_type: str = "bearer"
+    user: UserOut
+
+
+class ForgotPasswordResponse(BaseModel):
+    message: str
+    demo_reset_token: Optional[str] = None
+    demo_reset_link: Optional[str] = None
+
+
+class ResetPasswordResponse(BaseModel):
+    message: str
+    success: bool
+

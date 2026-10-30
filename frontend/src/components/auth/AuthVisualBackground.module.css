@@ -1,0 +1,349 @@
+.bgWrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-color);
+}
+
+/* Ambient Radial Glows */
+.radialBackdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(215, 250, 117, 0.08) 0%, transparent 55%),
+    radial-gradient(circle at 80% 70%, rgba(39, 55, 46, 0.45) 0%, transparent 60%),
+    radial-gradient(circle at 50% 50%, rgba(27, 36, 31, 0.6) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+[data-theme="light"] .radialBackdrop {
+  background: 
+    radial-gradient(circle at 25% 25%, rgba(215, 250, 117, 0.22) 0%, transparent 60%),
+    radial-gradient(circle at 80% 75%, rgba(234, 240, 230, 0.8) 0%, transparent 65%),
+    radial-gradient(circle at 50% 50%, rgba(245, 247, 243, 0.4) 0%, transparent 100%);
+}
+
+/* 3D Scene Viewport */
+.scene3D {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  perspective: 1300px;
+  perspective-origin: 50% 48%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+/* 360-Degree Continuously Rotating Carousel Cylinder */
+.carousel360 {
+  position: absolute;
+  width: 320px;
+  height: 380px;
+  transform-style: preserve-3d;
+  animation: rotateCylinder360 48s linear infinite;
+  will-change: transform;
+}
+
+@keyframes rotateCylinder360 {
+  0% {
+    transform: rotateX(8deg) rotateY(0deg);
+  }
+  50% {
+    transform: rotateX(-4deg) rotateY(180deg);
+  }
+  100% {
+    transform: rotateX(8deg) rotateY(360deg);
+  }
+}
+
+/* Center Core Holographic Sphere */
+.coreHologram {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 160px;
+  height: 160px;
+  margin-top: -80px;
+  margin-left: -80px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--lime-border);
+  box-shadow: 0 0 50px rgba(215, 250, 117, 0.15), inset 0 0 30px rgba(215, 250, 117, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  animation: pulseCore 6s ease-in-out infinite alternate;
+}
+
+@keyframes pulseCore {
+  0% {
+    transform: scale(0.92) translateZ(0);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.08) translateZ(20px);
+    opacity: 0.95;
+  }
+}
+
+.coreRingOuter {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  border: 1px solid rgba(215, 250, 117, 0.2);
+  animation: spinOuterRing 20s linear infinite;
+}
+
+.coreRingInner {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 1px dashed rgba(215, 250, 117, 0.25);
+  animation: spinOuterRing 15s linear infinite reverse;
+}
+
+@keyframes spinOuterRing {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.coreBrandTitle {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--lime);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.coreBrandSub {
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+/* 3D Floating Career Cards Orbiting the Carousel */
+.careerCard3D {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 330px;
+  border-radius: 18px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  pointer-events: auto;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.careerCard3D:hover {
+  border-color: var(--lime);
+  box-shadow: 0 20px 48px rgba(215, 250, 117, 0.22);
+}
+
+.cardHeaderImg {
+  width: 100%;
+  height: 140px;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-surface-elevated);
+}
+
+.cardImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.careerCard3D:hover .cardImg {
+  transform: scale(1.08);
+}
+
+.cardGradientOverlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60%;
+  background: linear-gradient(to top, var(--card-bg) 0%, transparent 100%);
+}
+
+.cardCategoryBadge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 10px;
+  border-radius: 100px;
+  background: rgba(18, 25, 21, 0.85);
+  border: 1px solid var(--lime-border);
+  color: var(--lime);
+  font-size: 0.68rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  backdrop-filter: blur(6px);
+}
+
+[data-theme="light"] .cardCategoryBadge {
+  background: rgba(255, 255, 255, 0.9);
+  color: #17221E;
+}
+
+.cardBody {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+}
+
+.cardTitle {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.cardDesc {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  line-height: 1.35;
+  margin-bottom: 10px;
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--border-color);
+  padding-top: 10px;
+}
+
+.cardStat {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--lime);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+[data-theme="light"] .cardStat {
+  color: #17221E;
+}
+
+.cardIndicator {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+/* Transparent Overlay Veil to guarantee high contrast of foreground form */
+.contrastMask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, rgba(18, 25, 21, 0.65) 0%, rgba(18, 25, 21, 0.85) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+[data-theme="light"] .contrastMask {
+  background: radial-gradient(circle at center, rgba(245, 247, 243, 0.6) 0%, rgba(245, 247, 243, 0.82) 100%);
+}
+
+/* Floating Particle Elements */
+.particlesLayer {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.floatingParticle {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--lime);
+  opacity: 0.25;
+  filter: blur(1px);
+  animation: floatUpward 14s infinite linear;
+}
+
+@keyframes floatUpward {
+  0% {
+    transform: translateY(100vh) translateX(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.35;
+  }
+  80% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(-20vh) translateX(40px);
+    opacity: 0;
+  }
+}
+
+/* Accessibility & Mobile Fallbacks */
+@media (prefers-reduced-motion: reduce) {
+  .carousel360 {
+    animation: none !important;
+    transform: rotateX(4deg) rotateY(20deg) !important;
+  }
+  .coreHologram,
+  .coreRingOuter,
+  .coreRingInner,
+  .floatingParticle {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .carousel360 {
+    display: none;
+  }
+  .coreHologram {
+    width: 120px;
+    height: 120px;
+    margin-top: -60px;
+    margin-left: -60px;
+    opacity: 0.4;
+  }
+  .coreRingOuter {
+    width: 180px;
+    height: 180px;
+  }
+  .coreRingInner {
+    width: 150px;
+    height: 150px;
+  }
+}

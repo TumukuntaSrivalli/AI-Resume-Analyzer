@@ -1,0 +1,164 @@
+.authPage {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+}
+
+.authNav {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 36px;
+  max-width: 1300px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.navRightActions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.authNavBack {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+}
+
+.authNavBack:hover {
+  color: var(--lime);
+  border-color: var(--lime-border);
+}
+
+[data-theme="light"] .authNavBack:hover {
+  color: #17221E;
+  border-color: #17221E;
+}
+
+.mainContent {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px 48px;
+}
+
+.formCardContainer {
+  width: 100%;
+  max-width: 520px;
+  border-radius: 24px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+  padding: 40px;
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: slideUpFade 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.formCardContainerWide {
+  max-width: 780px;
+}
+
+@keyframes slideUpFade {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.formCardHeader {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.formTagline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--lime);
+  background: var(--lime-subtle);
+  border: 1px solid var(--lime-border);
+  padding: 4px 12px;
+  border-radius: 100px;
+  margin-bottom: 12px;
+}
+
+[data-theme="light"] .formTagline {
+  color: #17221E;
+  background: #EAF0E6;
+}
+
+.formTitle {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.formSubtitle {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.footerTrust {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.footerTrustItem {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Responsiveness */
+@media (max-width: 640px) {
+  .authNav {
+    padding: 14px 20px;
+  }
+  .formCardContainer {
+    padding: 26px 20px;
+    border-radius: 18px;
+  }
+  .formTitle {
+    font-size: 1.5rem;
+  }
+}
