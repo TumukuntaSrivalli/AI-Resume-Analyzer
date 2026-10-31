@@ -6,6 +6,7 @@ export const CustomCursor: React.FC = () => {
   const [isHovered, setIsHovered] = useState(false);
   const [isClicked, setIsClicked] = useState(false);
   const [isTextMode, setIsTextMode] = useState(false);
+  const [isTextHover, setIsTextHover] = useState(false);
 
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
@@ -35,14 +36,18 @@ export const CustomCursor: React.FC = () => {
       const target = e.target as HTMLElement | null;
       if (target) {
         const isClickable = Boolean(
-          target.closest('a, button, [role="button"], input[type="submit"], input[type="checkbox"], select, label, .clickable, .glass-panel:hover')
+          target.closest('a, button, [role="button"], input[type="submit"], input[type="button"], input[type="checkbox"], input[type="radio"], select, .clickable, .btn-primary, .btn-secondary, .btn-dark')
         );
         const isInputText = Boolean(
           target.closest('input[type="text"], input[type="email"], input[type="password"], input[type="number"], textarea')
         );
+        const isReadableText = !isClickable && !isInputText && Boolean(
+          target.closest('p, h1, h2, h3, h4, h5, h6, span, article, label, li, td, th, b, strong, em, code')
+        );
 
         setIsHovered(isClickable);
         setIsTextMode(isInputText);
+        setIsTextHover(isReadableText);
       }
     };
 
@@ -60,7 +65,7 @@ export const CustomCursor: React.FC = () => {
 
     // Smooth animation loop for trailing ring with lerp
     const render = () => {
-      const ease = 0.18; // smooth spring damping
+      const ease = 0.2; // responsive spring easing
       ringPos.current.x += (mousePos.current.x - ringPos.current.x) * ease;
       ringPos.current.y += (mousePos.current.y - ringPos.current.y) * ease;
 
@@ -92,15 +97,21 @@ export const CustomCursor: React.FC = () => {
       {/* Precision Inner Dot */}
       <div
         ref={dotRef}
-        className={`${styles.cursorDot} ${isHovered ? styles.cursorDotHover : ''} ${isClicked ? styles.cursorDotClick : ''}`}
+        className={`
+          ${styles.cursorDot} 
+          ${isHovered ? styles.cursorDotHover : ''} 
+          ${isTextHover ? styles.cursorDotText : ''}
+          ${isClicked ? styles.cursorDotClick : ''}
+        `}
       />
 
-      {/* Fluid Trailing Outer Ring */}
+      {/* Fluid Trailing Outer Ring - 100% Crystal-Clear Interior */}
       <div
         ref={ringRef}
         className={`
           ${styles.cursorRing} 
           ${isHovered ? styles.cursorRingHover : ''} 
+          ${isTextHover ? styles.cursorRingText : ''}
           ${isClicked ? styles.cursorRingClick : ''}
           ${isTextMode ? styles.cursorTextMode : ''}
         `}
