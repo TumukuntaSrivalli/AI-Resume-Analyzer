@@ -19,6 +19,7 @@ import ResetPasswordPage from './pages/auth/ResetPasswordPage';
 import CareerOnboardingPage from './pages/auth/CareerOnboardingPage';
 import WelcomePage from './pages/auth/WelcomePage';
 import Chatbot from './components/Chatbot';
+import CustomCursor from './components/CustomCursor';
 import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider } from './context/AuthContext';
 import './index.css';
@@ -29,6 +30,7 @@ function App() {
       <AuthProvider>
         <Router>
           <div className="app-container">
+            <CustomCursor />
             <Routes>
               <Route path="/" element={<LandingPage />} />
               <Route path="/login" element={<LoginPage />} />

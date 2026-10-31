@@ -1,0 +1,128 @@
+/* Custom Interactive Cursor */
+.cursorContainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 999999;
+  overflow: hidden;
+  transition: opacity 0.3s ease;
+}
+
+.cursorHidden {
+  opacity: 0;
+}
+
+/* Precision Inner Dot */
+.cursorDot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background-color: var(--lime);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              height 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.2s ease,
+              transform 0.1s ease;
+  box-shadow: 0 0 10px rgba(215, 250, 117, 0.7), 0 0 20px rgba(215, 250, 117, 0.3);
+  will-change: transform, left, top;
+}
+
+[data-theme="light"] .cursorDot {
+  background-color: #17221E;
+  box-shadow: 0 0 8px rgba(23, 34, 30, 0.4);
+}
+
+/* Fluid Trailing Outer Ring */
+.cursorRing {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid var(--lime);
+  background: rgba(215, 250, 117, 0.04);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              height 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.25s ease,
+              background-color 0.25s ease,
+              opacity 0.2s ease;
+  box-shadow: 0 0 15px rgba(215, 250, 117, 0.15);
+  will-change: transform, left, top;
+}
+
+[data-theme="light"] .cursorRing {
+  border-color: #27372E;
+  background: rgba(39, 55, 46, 0.05);
+  box-shadow: 0 0 12px rgba(39, 55, 46, 0.12);
+}
+
+/* Hovering Interactive Element (Button, Link, Card, Input) */
+.cursorRingHover {
+  width: 54px;
+  height: 54px;
+  border-width: 2px;
+  border-color: var(--lime);
+  background: rgba(215, 250, 117, 0.16);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  box-shadow: 0 0 24px rgba(215, 250, 117, 0.35);
+}
+
+[data-theme="light"] .cursorRingHover {
+  border-color: #17221E;
+  background: rgba(39, 55, 46, 0.12);
+  box-shadow: 0 0 20px rgba(23, 34, 30, 0.2);
+}
+
+.cursorDotHover {
+  width: 5px;
+  height: 5px;
+  background-color: #FFFFFF;
+}
+
+[data-theme="light"] .cursorDotHover {
+  background-color: #17221E;
+}
+
+/* Click / MouseDown Impulse State */
+.cursorRingClick {
+  width: 26px;
+  height: 26px;
+  border-color: #FFFFFF;
+  background: rgba(215, 250, 117, 0.4);
+  transform: translate(-50%, -50%) scale(0.9);
+}
+
+[data-theme="light"] .cursorRingClick {
+  border-color: #121915;
+  background: rgba(39, 55, 46, 0.25);
+}
+
+.cursorDotClick {
+  transform: translate(-50%, -50%) scale(1.6);
+}
+
+/* Text Input Hover (Subtle Precision Mode) */
+.cursorTextMode {
+  width: 20px;
+  height: 28px;
+  border-radius: 4px;
+  border-width: 1px;
+}
+
+/* Hide custom cursor on touch/mobile devices */
+@media (pointer: coarse), (hover: none) {
+  .cursorContainer {
+    display: none !important;
+  }
+}
