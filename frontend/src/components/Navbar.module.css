@@ -1,3 +1,9 @@
+/* ==========================================================================
+   CAREERPATH AI — NOTION / LINEAR / STRIPE INSPIRED NAVBAR STYLES
+   Minimal, elegant, premium navigation system.
+   Preserves existing font sizes (~0.88rem) with Notion typography styling.
+   ========================================================================== */
+
 .navbar {
   position: sticky;
   top: 0;
@@ -5,96 +11,487 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 14px 5%;
+  height: 76px;
+  min-height: 76px;
+  padding: 0 5%;
   background: var(--navbar-bg);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--glass-border);
-  transition: background-color 0.3s ease, border-color 0.3s ease;
+  border-bottom: 1px solid var(--border-color);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.012em;
 }
 
+.brandLink {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  outline: none;
+  flex-shrink: 0;
+}
+
+/* ── Central Navigation Links ── */
 .navLinks {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
+  white-space: nowrap;
 }
 
-.navLink {
-  display: flex;
-  flex-direction: column;
-  padding: 6px 12px;
+.navItemWrapper {
+  position: relative;
+}
+
+.navLink,
+.navDropdownTrigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 13px;
   border-radius: 8px;
   color: var(--text-secondary);
   font-size: 0.88rem;
-  font-weight: 600;
-  transition: all 0.2s;
-  text-decoration: none;
-  line-height: 1.2;
-}
-
-.navLink span {
-  font-size: 0.88rem;
-}
-
-.navSub {
-  font-size: 0.65rem;
-  color: var(--text-muted);
   font-weight: 500;
+  text-decoration: none;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-family: inherit;
+  letter-spacing: inherit;
+  line-height: 1.25;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
 }
 
-.navLink:hover {
+.navLink:hover,
+.navDropdownTrigger:hover {
   color: var(--text-primary);
-  background: var(--primary-subtle);
+  background: var(--bg-subtle);
 }
 
-.navLinkActive {
-  color: var(--primary) !important;
-  background: var(--primary-subtle);
+/* Active State — Subtle pale-green pill with forest-green/lime text */
+.navLinkActive,
+.navTriggerActive {
+  color: var(--text-primary) !important;
+  background: var(--sidebar-active-bg) !important;
+  border-color: var(--lime-border);
+  font-weight: 600;
 }
 
+.dropdownChevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  color: var(--text-muted);
+}
+
+.dropdownChevronOpen {
+  transform: rotate(180deg);
+  color: var(--text-primary);
+}
+
+/* ── Dropdown Popover Menus (Linear / Notion inspired) ── */
+.dropdownPopover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 320px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 8px;
+  box-shadow: 0 16px 38px -4px rgba(0, 0, 0, 0.22), 0 4px 14px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  z-index: 110;
+  animation: dropdownFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes dropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.dropdownItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.dropdownItem:hover {
+  background: var(--lime-subtle);
+  transform: translateX(2px);
+}
+
+.dropdownItemActive {
+  background: var(--sidebar-active-bg);
+}
+
+.dropdownIconBox {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--lime-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--text-primary);
+  transition: transform 0.15s ease;
+}
+
+.dropdownItem:hover .dropdownIconBox {
+  transform: scale(1.05);
+  background: var(--lime);
+  color: #121915;
+}
+
+.dropdownTextCol {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+}
+
+.dropdownItemTitle {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.dropdownItemDesc {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+  font-weight: 400;
+}
+
+/* ── Right-Side Actions ── */
 .navRight {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-shrink: 0;
 }
 
-.ctaBtn {
-  padding: 9px 20px !important;
-  font-size: 0.88rem !important;
-  border-radius: 10px !important;
+.signInLink {
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: all 0.18s ease;
+}
+
+.signInLink:hover {
+  background: var(--bg-subtle);
+}
+
+.getStartedBtn {
+  background: var(--lime);
+  color: #121915;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 8px 18px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 10px rgba(215, 250, 117, 0.3);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid transparent;
+  cursor: pointer;
   white-space: nowrap;
 }
 
+.getStartedBtn:hover {
+  background: var(--lime-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(215, 250, 117, 0.45);
+}
+
+/* ── User Profile Menu (When Logged In) ── */
+.userTrigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 6px;
+  border-radius: 9999px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  color: var(--text-primary);
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: border-color 0.2s, background-color 0.2s;
+  user-select: none;
+}
+
+.userTrigger:hover {
+  border-color: var(--lime);
+  background: var(--card-hover-bg);
+}
+
+.userAvatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--gradient-brand);
+  color: #121915;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.8rem;
+}
+
+.userDropdownPopover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 230px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 8px;
+  box-shadow: 0 16px 36px -4px rgba(0, 0, 0, 0.22);
+  z-index: 110;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  animation: dropdownFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.userDropdownHeader {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 4px;
+}
+
+.userName {
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.userEmail {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.userDropdownLink {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.userDropdownLink:hover {
+  background: var(--lime-subtle);
+  color: var(--text-primary);
+}
+
+.signOutBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: none;
+  border: none;
+  color: var(--danger);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  transition: all 0.15s ease;
+}
+
+.signOutBtn:hover {
+  background: var(--danger-subtle);
+}
+
+/* ── Mobile Hamburger Button ── */
 .mobileMenuBtn {
   display: none;
   background: transparent;
-  border: 1px solid var(--glass-border);
+  border: 1px solid var(--border-color);
   color: var(--text-primary);
   padding: 8px;
   border-radius: 8px;
   cursor: pointer;
   align-items: center;
   justify-content: center;
+  transition: background 0.15s;
 }
 
-/* Mobile Drawer */
+.mobileMenuBtn:hover {
+  background: var(--bg-subtle);
+}
+
+/* ── Mobile Drawer ── */
 .mobileDrawer {
   position: fixed;
-  top: 65px;
+  top: 76px;
   left: 0;
   right: 0;
-  background: var(--card-bg);
-  border-bottom: 1px solid var(--glass-border);
-  padding: 20px;
+  max-height: calc(100vh - 76px);
+  overflow-y: auto;
+  background: var(--navbar-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-color);
+  padding: 16px 20px 24px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  box-shadow: var(--shadow-lg);
+  gap: 6px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
   z-index: 99;
+  animation: mobileSlideDown 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-@media (max-width: 1024px) {
+@keyframes mobileSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mobileSectionTitle {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  padding: 10px 10px 4px;
+}
+
+.mobileSectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+
+.mobileSectionHeader:hover {
+  color: var(--text-primary);
+  background: var(--bg-subtle);
+}
+
+.mobileNavLink {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.mobileNavLink:hover {
+  color: var(--text-primary);
+  background: var(--bg-subtle);
+}
+
+.mobileNavLinkActive {
+  color: var(--text-primary) !important;
+  background: var(--sidebar-active-bg) !important;
+}
+
+.mobileSubLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 12px;
+  margin-bottom: 4px;
+}
+
+.mobileSubLink {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.mobileSubLink:hover {
+  color: var(--text-primary);
+  background: var(--lime-subtle);
+}
+
+.mobileAuthBlock {
+  border-top: 1px solid var(--border-color);
+  margin-top: 12px;
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ── Responsive Media Queries ── */
+@media (max-width: 1080px) {
   .navLinks {
+    display: none;
+  }
+  .signInLink,
+  .getStartedBtn {
     display: none;
   }
   .mobileMenuBtn {

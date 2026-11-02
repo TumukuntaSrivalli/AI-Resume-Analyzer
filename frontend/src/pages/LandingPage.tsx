@@ -798,6 +798,7 @@ const LandingPage = () => {
           <div className={styles.footerCol}>
             <h5>Transparency</h5>
             <ul>
+              <li><a href="/about">About</a></li>
               <li><a href="/about">Rubric Methodology</a></li>
               <li><a href="/about#privacy">Privacy &amp; Data Retention</a></li>
               <li><a href="/about#terms">Terms of Service</a></li>
