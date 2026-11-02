@@ -6,15 +6,15 @@
 
 ## 1. Summary of Weight Allocation
 
-| Dimension | Max Points | Weight | Devanagari Term | Focus Area |
-|:---|:---:|:---:|:---|:---|
-| **1. Skill Coverage** | 30 | 30% | कौशल विस्तार (*Kaushal Vistār*) | Exact & semantic alignment with target technical competencies |
-| **2. Experience Relevance & Seniority** | 20 | 20% | अनुभव प्रासंगिकता (*Anubhav Prāsangiktā*) | Demonstrated tenure, scope of ownership, and seniority fit |
-| **3. Projects & Practical Evidence** | 15 | 15% | परियोजना एवं प्रमाण (*Pramāṇa*) | Public GitHub repos, working deployments, and capstone code |
-| **4. Job Requirement Coverage** | 15 | 15% | आवश्यकता पूर्ति (*Āvaśyakatā Pūrti*) | Coverage of baseline role prerequisites and domain workflows |
-| **5. Achievement Specificity & Metrics** | 10 | 10% | मात्रात्मक परिणाम (*Mātrātmak Pariṇām*) | Google X-Y-Z quantified impact metrics (%, ms, $, users) |
-| **6. Readability & Structure** | 10 | 10% | संरचना एवं स्पष्टता (*Sanracẖanā*) | Clear hierarchy, clean typography, parse-safe structure |
-| **Total** | **100** | **100%** | **पूर्ण मूल्यांकन** | **Explainable Match Estimate** |
+| Dimension | Max Points | Weight | Focus Area |
+|:---|:---:|:---:|:---|
+| **1. Skill Coverage** | 30 | 30% | Exact & semantic alignment with target technical competencies |
+| **2. Experience Relevance & Seniority** | 20 | 20% | Demonstrated tenure, scope of ownership, and seniority fit |
+| **3. Projects & Practical Evidence** | 15 | 15% | Public GitHub repos, working deployments, and capstone code |
+| **4. Job Requirement Coverage** | 15 | 15% | Coverage of baseline role prerequisites and domain workflows |
+| **5. Achievement Specificity & Metrics** | 10 | 10% | Google X-Y-Z quantified impact metrics (%, ms, $, users) |
+| **6. Readability & Structure** | 10 | 10% | Clear hierarchy, clean typography, parse-safe structure |
+| **Total** | **100** | **100%** | **Explainable Match Estimate** |
 
 ---
 

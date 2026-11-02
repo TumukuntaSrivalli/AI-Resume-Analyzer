@@ -4,7 +4,7 @@ CAREER_ROLES: List[Dict[str, Any]] = [
     {
         "id": "full-stack",
         "title": "Full-Stack Engineer",
-        "devanagari": "पूर्ण-स्टैक अभियंता",
+        "devanagari": "",
         "level": "Mid-Level",
         "category": "Software Engineering",
         "description": "Architects, builds, and scales end-to-end web applications across modern frontends, robust REST/GraphQL backends, and cloud databases.",
@@ -48,7 +48,7 @@ CAREER_ROLES: List[Dict[str, Any]] = [
     {
         "id": "ai-ml",
         "title": "AI & Machine Learning Engineer",
-        "devanagari": "एआई एवं मशीन लर्निंग अभियंता",
+        "devanagari": "",
         "level": "Mid to Senior",
         "category": "Artificial Intelligence",
         "description": "Develops, trains, and operationalizes predictive machine learning models, neural networks, and generative AI pipelines.",
@@ -92,7 +92,7 @@ CAREER_ROLES: List[Dict[str, Any]] = [
     {
         "id": "data-analyst",
         "title": "Data Analyst",
-        "devanagari": "डेटा विश्लेषक",
+        "devanagari": "",
         "level": "Entry to Mid",
         "category": "Data & Analytics",
         "description": "Transforms raw transactional and business data into clear, actionable visual dashboards, KPI reports, and statistical insights.",
@@ -125,7 +125,7 @@ CAREER_ROLES: List[Dict[str, Any]] = [
     {
         "id": "cloud",
         "title": "Cloud Architect / Engineer",
-        "devanagari": "क्लाउड अभियंता",
+        "devanagari": "",
         "level": "Mid to Senior",
         "category": "Infrastructure",
         "description": "Designs, provisions, and secures high-availability cloud infrastructure, serverless architectures, and automated pipelines.",
@@ -158,7 +158,7 @@ CAREER_ROLES: List[Dict[str, Any]] = [
     {
         "id": "cybersecurity",
         "title": "Cybersecurity Analyst",
-        "devanagari": "साइबर सुरक्षा विश्लेषक",
+        "devanagari": "",
         "level": "Entry to Mid",
         "category": "Security",
         "description": "Protects organizational digital assets by monitoring vulnerabilities, configuring SIEM alerts, and executing incident response protocols.",
@@ -191,7 +191,7 @@ CAREER_ROLES: List[Dict[str, Any]] = [
     {
         "id": "ui-ux",
         "title": "UI/UX Product Designer",
-        "devanagari": "यूआई/यूएक्स उत्पाद डिज़ाइनर",
+        "devanagari": "",
         "level": "Entry to Mid",
         "category": "Design & Product",
         "description": "Designs intuitive, human-centered digital experiences, wireframes, accessible design systems, and responsive interactive prototypes.",
@@ -224,7 +224,7 @@ CAREER_ROLES: List[Dict[str, Any]] = [
     {
         "id": "backend",
         "title": "Backend Systems Engineer",
-        "devanagari": "बैकएंड प्रणाली अभियंता",
+        "devanagari": "",
         "level": "Mid-Level",
         "category": "Software Engineering",
         "description": "Specializes in scalable server-side architectures, database query optimization, high-throughput APIs, and reliable message queuing.",
@@ -257,7 +257,7 @@ CAREER_ROLES: List[Dict[str, Any]] = [
     {
         "id": "frontend",
         "title": "Frontend Engineer",
-        "devanagari": "फ़्रंटएंड अभियंता",
+        "devanagari": "",
         "level": "Mid-Level",
         "category": "Software Engineering",
         "description": "Builds high-performance, accessible, and reactive user interfaces using modern JavaScript/TypeScript, React/Next.js, and CSS architectures.",
@@ -290,7 +290,7 @@ CAREER_ROLES: List[Dict[str, Any]] = [
     {
         "id": "data-scientist",
         "title": "Data Scientist",
-        "devanagari": "डेटा वैज्ञानिक",
+        "devanagari": "",
         "level": "Mid to Senior",
         "category": "Data & Analytics",
         "description": "Applies rigorous statistical modeling, hypothesis testing, machine learning, and data wrangling to solve high-impact strategic business problems.",
@@ -418,7 +418,7 @@ ROADMAP_PHASES = [
     {
         "phase": 1,
         "name": "Phase 1: Foundational Literacy",
-        "sanskrit": "आरम्भ (Aarambh)",
+        "sanskrit": "Foundations",
         "description": "Establish core programming semantics, version control discipline, and command-line comfort.",
         "milestones": ["Master Git branch workflows", "Write clean Python or JavaScript functions", "Setup developer tooling"],
         "estimated_weeks": 3
@@ -426,7 +426,7 @@ ROADMAP_PHASES = [
     {
         "phase": 2,
         "name": "Phase 2: Data Persistence & Modeling",
-        "sanskrit": "आधार (Aadhaar)",
+        "sanskrit": "Data & Modeling",
         "description": "Understand structured relational data, SQL query execution plans, and schema normalization.",
         "milestones": ["Design 3NF relational schemas", "Write multi-table INNER and LEFT JOINs", "Implement database migrations"],
         "estimated_weeks": 3
@@ -434,7 +434,7 @@ ROADMAP_PHASES = [
     {
         "phase": 3,
         "name": "Phase 3: Service & Interface Development",
-        "sanskrit": "निर्माण (Nirmaan)",
+        "sanskrit": "Service Development",
         "description": "Build high-speed RESTful services, validate incoming payloads, and render reactive web interfaces.",
         "milestones": ["Build validated API endpoints with Pydantic/FastAPI", "Construct responsive React components", "Integrate state management"],
         "estimated_weeks": 4
@@ -442,7 +442,7 @@ ROADMAP_PHASES = [
     {
         "phase": 4,
         "name": "Phase 4: Containerization & Cloud Deployment",
-        "sanskrit": "प्रसार (Prasaar)",
+        "sanskrit": "Cloud Deployment",
         "description": "Package applications into reproducible Docker containers and deploy to managed cloud hosts.",
         "milestones": ["Write multi-stage Dockerfiles", "Deploy to cloud compute (AWS EC2/Lambda or Render)", "Configure environment variables securely"],
         "estimated_weeks": 3
@@ -450,7 +450,7 @@ ROADMAP_PHASES = [
     {
         "phase": 5,
         "name": "Phase 5: Capstone Portfolio Evidence",
-        "sanskrit": "प्रमाण (Pramāṇa)",
+        "sanskrit": "Portfolio Evidence",
         "description": "Create a fully documented real-world project with automated tests, live demo, and clean architecture.",
         "milestones": ["Achieve 80%+ test coverage with pytest/vitest", "Deploy public live demo", "Write architectural case study in README"],
         "estimated_weeks": 4
@@ -458,7 +458,7 @@ ROADMAP_PHASES = [
     {
         "phase": 6,
         "name": "Phase 6: Technical Interview Preparation",
-        "sanskrit": "अभ्यास (Abhyāsa)",
+        "sanskrit": "Interview Practice",
         "description": "Rehearse live technical system design, coding challenges, and STAR behavioral answers.",
         "milestones": ["Practice 30 LeetCode Medium/Easy problems", "Rehearse system design patterns", "Formulate 5 STAR behavioral stories"],
         "estimated_weeks": 3
@@ -466,9 +466,9 @@ ROADMAP_PHASES = [
     {
         "phase": 7,
         "name": "Phase 7: Resume Optimization & Application",
-        "sanskrit": "विकास (Vikās)",
+        "sanskrit": "Career Launch",
         "description": "Refine resume bullet points using quantified impact metrics and apply to aligned target opportunities.",
-        "milestones": ["Execute Kaushal Marg AI resume audit", "Incorporate missing high-priority keywords", "Target 10 high-match positions"],
+        "milestones": ["Execute CareerPath AI AI resume audit", "Incorporate missing high-priority keywords", "Target 10 high-match positions"],
         "estimated_weeks": 2
     }
 ]

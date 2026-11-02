@@ -1,1 +1,1 @@
-# Kaushal Marg (कौशल मार्ग) API Package
+# CareerPath AI API Package

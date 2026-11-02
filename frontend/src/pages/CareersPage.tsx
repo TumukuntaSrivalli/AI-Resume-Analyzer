@@ -44,7 +44,7 @@ const CareersPage = () => {
       <main style={{ flex: 1, padding: '40px 5% 60px', maxWidth: '1360px', margin: '0 auto', width: '100%' }}>
         <div style={{ marginBottom: '36px' }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'var(--violet)', fontWeight: 800, fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-            <Compass size={14} /> DISHĀ (दिशा) • CAREER EXPLORER
+            <Compass size={14} /> CAREER PATH EXPLORER
           </div>
           <h1 style={{ fontSize: '2.4rem', fontWeight: 800, color: 'var(--text-primary)', marginTop: '4px', letterSpacing: '-0.02em' }}>
             Nine Guided <span className="gradient-text">Engineering Pathways</span>
@@ -105,12 +105,9 @@ const CareersPage = () => {
                       </span>
                     </div>
 
-                    <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '2px' }}>
+                    <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '8px' }}>
                       {career.title}
                     </h3>
-                    <div className="devanagari" style={{ fontSize: '0.78rem', color: 'var(--violet)', fontWeight: 600, marginBottom: '10px' }}>
-                      {career.devanagari}
-                    </div>
 
                     <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.5, marginBottom: '18px' }}>
                       {career.description}

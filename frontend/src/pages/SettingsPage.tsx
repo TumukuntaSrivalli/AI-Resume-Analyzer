@@ -86,7 +86,7 @@ export const SettingsPage = () => {
         <div style={{ marginBottom: '32px' }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 14px', borderRadius: '100px', background: 'var(--primary-glow)', color: 'var(--primary)', fontSize: '0.82rem', fontWeight: 600, marginBottom: '16px' }}>
             <Settings size={14} />
-            <span>Vyavasthā • व्यवस्था — Configuration & Local Data Control</span>
+            <span>Configuration &amp; Local Data Control</span>
           </div>
           <h1 style={{ fontSize: '2.4rem', fontWeight: 800, letterSpacing: '-0.02em', margin: '0 0 12px 0' }}>
             System Settings & Privacy

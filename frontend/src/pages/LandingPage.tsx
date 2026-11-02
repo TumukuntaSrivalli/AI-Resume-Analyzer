@@ -32,7 +32,7 @@ const EIGHT_CAREERS = [
   {
     id: 'ai-ml',
     title: 'AI & Machine Learning',
-    devanagari: 'एआई एवं मशीन लर्निंग',
+    devanagari: '',
     level: 'Mid to Senior',
     desc: 'Develop predictive statistical models, neural networks, and generative RAG pipelines.',
     skills: ['Python', 'PyTorch', 'FastAPI', 'Scikit-Learn', 'RAG'],
@@ -41,7 +41,7 @@ const EIGHT_CAREERS = [
   {
     id: 'full-stack',
     title: 'Full-Stack Engineer',
-    devanagari: 'पूर्ण-स्टैक अभियंता',
+    devanagari: '',
     level: 'Mid-Level',
     desc: 'Build scalable web applications across modern React frontends and cloud-backed microservices.',
     skills: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Docker'],
@@ -50,7 +50,7 @@ const EIGHT_CAREERS = [
   {
     id: 'data-analyst',
     title: 'Data Analyst',
-    devanagari: 'डेटा विश्लेषक',
+    devanagari: '',
     level: 'Entry to Mid',
     desc: 'Turn raw operational records into actionable executive dashboards, KPI metrics, and cohort analysis.',
     skills: ['SQL', 'Python', 'Tableau', 'Excel', 'Statistics'],
@@ -59,7 +59,7 @@ const EIGHT_CAREERS = [
   {
     id: 'cloud',
     title: 'Cloud Architect',
-    devanagari: 'क्लाउड अभियंता',
+    devanagari: '',
     level: 'Mid to Senior',
     desc: 'Design, provision, and secure fault-tolerant multi-region cloud infrastructures and VPC networks.',
     skills: ['AWS', 'Docker', 'Terraform', 'Kubernetes', 'Linux'],
@@ -68,7 +68,7 @@ const EIGHT_CAREERS = [
   {
     id: 'cybersecurity',
     title: 'Cybersecurity Analyst',
-    devanagari: 'साइबर सुरक्षा विश्लेषक',
+    devanagari: '',
     level: 'Entry to Mid',
     desc: 'Defend digital infrastructure by analyzing threat intelligence, vulnerability scans, and SIEM logs.',
     skills: ['Network Security', 'Linux', 'Splunk', 'Wireshark', 'OWASP'],
@@ -77,7 +77,7 @@ const EIGHT_CAREERS = [
   {
     id: 'ui-ux',
     title: 'UI/UX Product Designer',
-    devanagari: 'उत्पाद डिज़ाइनर',
+    devanagari: '',
     level: 'Entry to Mid',
     desc: 'Craft intuitive, accessible digital experiences, design systems, and responsive interactive prototypes.',
     skills: ['Figma', 'User Research', 'Design Systems', 'WCAG', 'Wireframing'],
@@ -86,7 +86,7 @@ const EIGHT_CAREERS = [
   {
     id: 'backend',
     title: 'Backend Systems Engineer',
-    devanagari: 'बैकएंड प्रणाली अभियंता',
+    devanagari: '',
     level: 'Mid-Level',
     desc: 'Engineer resilient database transaction schemas, low-latency APIs, and asynchronous message queues.',
     skills: ['Python', 'PostgreSQL', 'Redis', 'Docker', 'System Design'],
@@ -95,7 +95,7 @@ const EIGHT_CAREERS = [
   {
     id: 'data-scientist',
     title: 'Data Scientist',
-    devanagari: 'डेटा वैज्ञानिक',
+    devanagari: '',
     level: 'Mid to Senior',
     desc: 'Apply rigorous inferential statistics, experimentation, and machine learning to high-impact challenges.',
     skills: ['Python', 'SQL', 'Predictive Modeling', 'Hypothesis Testing', 'R'],
@@ -192,7 +192,7 @@ const JOURNEY_STAGES = [
   {
     step: 1,
     title: 'Current Skills',
-    sanskrit: 'विद्यमान कौशल',
+    sanskrit: 'Baseline Skills',
     desc: 'Our semantic parser extracts every programming language, tool, and framework from your existing resume.',
     actionLabel: 'Audit My Resume',
     route: '/analyze'
@@ -200,7 +200,7 @@ const JOURNEY_STAGES = [
   {
     step: 2,
     title: 'Skill Gaps',
-    sanskrit: 'कौशल अंतर',
+    sanskrit: 'Skill Gap Matrix',
     desc: 'Compare your verified profile against real job descriptions to identify missing or partial competencies.',
     actionLabel: 'View Skill Gaps',
     route: '/skills'
@@ -208,7 +208,7 @@ const JOURNEY_STAGES = [
   {
     step: 3,
     title: 'Learning Projects',
-    sanskrit: 'परियोजनाएं',
+    sanskrit: 'Project Roadmaps',
     desc: 'Build targeted, practical capstones with defined deliverables to turn knowledge into functional code.',
     actionLabel: 'Explore Roadmaps',
     route: '/roadmap'
@@ -216,7 +216,7 @@ const JOURNEY_STAGES = [
   {
     step: 4,
     title: 'Portfolio Evidence',
-    sanskrit: 'प्रमाण (Proof)',
+    sanskrit: 'Verified Proof',
     desc: 'Attach verifiable GitHub repositories, demo links, and project summaries to substantiate your skills.',
     actionLabel: 'Attach Proof of Skills',
     route: '/portfolio'
@@ -224,7 +224,7 @@ const JOURNEY_STAGES = [
   {
     step: 5,
     title: 'Interview Prep',
-    sanskrit: 'अभ्यास (Practice)',
+    sanskrit: 'Mock Practice',
     desc: 'Rehearse role-specific technical, architectural, and behavioral questions with instant AI feedback.',
     actionLabel: 'Practice Questions',
     route: '/interview'
@@ -232,7 +232,7 @@ const JOURNEY_STAGES = [
   {
     step: 6,
     title: 'Career Readiness',
-    sanskrit: 'अवसर (Opportunity)',
+    sanskrit: 'Career Opportunities',
     desc: 'Export your optimized resume in multiple professional styles and apply with grounded confidence.',
     actionLabel: 'Open Resume Editor',
     route: '/editor'
@@ -495,7 +495,7 @@ const LandingPage = () => {
         {/* ── 5. EIGHT CAREER CARDS ── */}
         <section className={styles.careersSection}>
           <div className={styles.sectionHeader}>
-            <div className={styles.sectionBadge}>Dishā (दिशा) • Career Paths</div>
+            <div className={styles.sectionBadge}>Career Exploration Paths</div>
             <h2 className={styles.sectionTitle}>
               Curated Specializations for the <span className="gradient-text">Modern Tech Landscape</span>
             </h2>
@@ -515,7 +515,7 @@ const LandingPage = () => {
                     <span className={styles.careerLevel}>{career.level}</span>
                   </div>
                   <h3 className={styles.careerTitle}>{career.title}</h3>
-                  <div className={`${styles.careerDevanagari} devanagari`}>{career.devanagari}</div>
+                  {career.devanagari && <div className={`${styles.careerDevanagari}`}>{career.devanagari}</div>}
                   <p className={styles.careerDesc}>{career.desc}</p>
                   <div className={styles.careerSkills}>
                     {career.skills.map((s) => (
@@ -581,7 +581,7 @@ const LandingPage = () => {
         {/* ── 7. INTERACTIVE JOURNEY ── */}
         <section className={styles.journeySection}>
           <div className={styles.sectionHeader}>
-            <div className={styles.sectionBadge}>Sankalp (संकल्प) • The Full Journey</div>
+            <div className={styles.sectionBadge}>The 6-Stage Career Journey</div>
             <h2 className={styles.sectionTitle}>
               Six Stages From Learning to <span className="gradient-text">Interview Success</span>
             </h2>
@@ -599,7 +599,7 @@ const LandingPage = () => {
               >
                 <span className={styles.journeyStepNum}>Stage 0{stg.step}</span>
                 <span className={styles.journeyStepName}>{stg.title}</span>
-                <span className="devanagari" style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>{stg.sanskrit}</span>
+                <span className="sub-label" style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>{stg.sanskrit}</span>
               </button>
             ))}
           </div>

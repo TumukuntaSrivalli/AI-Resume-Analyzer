@@ -99,7 +99,7 @@ export const RoadmapPage = () => {
         <div style={{ marginBottom: '32px' }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 14px', borderRadius: '100px', background: 'var(--primary-glow)', color: 'var(--primary)', fontSize: '0.82rem', fontWeight: 600, marginBottom: '16px' }}>
             <Compass size={14} />
-            <span>Sankalp • संकल्प — Strategic Learning Pathway</span>
+            <span>Strategic Learning Pathway</span>
           </div>
           <h1 style={{ fontSize: '2.4rem', fontWeight: 800, letterSpacing: '-0.02em', margin: '0 0 12px 0' }}>
             Career Roadmap & Action Plan
@@ -144,7 +144,7 @@ export const RoadmapPage = () => {
             >
               {careers.map((c) => (
                 <option key={c.id} value={c.id}>
-                  {c.title} ({c.devanagari})
+                  {c.title}
                 </option>
               ))}
             </select>
@@ -205,7 +205,7 @@ export const RoadmapPage = () => {
             </div>
             <div>
               <div style={{ fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--primary)', fontWeight: 700 }}>
-                Next Recommended Step • संकल्प
+                Next Recommended Step
               </div>
               <h3 style={{ margin: '4px 0 6px 0', fontSize: '1.1rem', fontWeight: 700 }}>
                 {milestones.find((m) => m.status !== 'Completed')?.skill || 'All Current Milestones Achieved!'}
@@ -279,7 +279,7 @@ export const RoadmapPage = () => {
                             {phase.name.split(':')[1] || phase.name}
                           </span>
                         </div>
-                        <span className="devanagari" style={{ fontSize: '0.85rem', color: 'var(--primary)', fontWeight: 600 }}>
+                        <span style={{ fontSize: '0.85rem', color: 'var(--primary)', fontWeight: 600 }}>
                           {phase.sanskrit}
                         </span>
                       </div>
@@ -447,7 +447,7 @@ export const RoadmapPage = () => {
           color: 'var(--text-muted)',
           lineHeight: 1.6
         }}>
-          <strong>Honesty Notice • निष्ठा:</strong> All milestone time estimates reflect standard self-directed study schedules (~6 to 8 hours per week). Milestone statuses are stored locally in your active database session. External resource links connect to official, verified project documentation and open courseware.
+          <strong>Honesty Notice:</strong> All milestone time estimates reflect standard self-directed study schedules (~6 to 8 hours per week). Milestone statuses are stored locally in your active database session. External resource links connect to official, verified project documentation and open courseware.
         </div>
       </main>
     </div>

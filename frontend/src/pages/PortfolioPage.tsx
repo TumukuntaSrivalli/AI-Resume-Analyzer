@@ -104,7 +104,7 @@ export const PortfolioPage = () => {
         <div style={{ marginBottom: '32px' }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 14px', borderRadius: '100px', background: 'var(--primary-glow)', color: 'var(--primary)', fontSize: '0.82rem', fontWeight: 600, marginBottom: '16px' }}>
             <Award size={14} />
-            <span>Pramāṇa • प्रमाण — Verified Evidence & Artifacts</span>
+            <span>Verified Evidence &amp; Artifacts</span>
           </div>
           <h1 style={{ fontSize: '2.4rem', fontWeight: 800, letterSpacing: '-0.02em', margin: '0 0 12px 0' }}>
             Portfolio Evidence & Proof of Work

@@ -99,7 +99,7 @@ const CareerDetailPage = () => {
             <Compass size={14} /> SPECIALIZATION BLUEPRINT
           </div>
           <h1 style={{ fontSize: '2.4rem', fontWeight: 800, color: 'var(--text-primary)', marginTop: '2px' }}>
-            {career.title} <span className="devanagari" style={{ fontSize: '1.4rem', color: 'var(--violet)' }}>({career.devanagari})</span>
+            {career.title}
           </h1>
           <p style={{ color: 'var(--text-secondary)', fontSize: '1rem', maxWidth: '780px', marginTop: '6px', lineHeight: 1.6 }}>
             {career.description}
