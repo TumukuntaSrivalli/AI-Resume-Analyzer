@@ -736,8 +736,46 @@ def duplicate_version(version_id: int, db: Session = Depends(get_db)):
 
 # 16. Career Digital Twin Profile
 @api_router.get("/profile", response_model=CareerProfileResponse)
-def get_career_profile(db: Session = Depends(get_db)):
-    prof = db.query(CareerProfile).first()
+def get_career_profile(
+    authorization: Optional[str] = Header(None),
+    db: Session = Depends(get_db)
+):
+    user = None
+    if authorization and authorization.startswith("Bearer "):
+        token = authorization.split("Bearer ")[1].strip()
+        user = db.query(User).filter(User.auth_token == token).first()
+
+    prof = None
+    if user:
+        prof = db.query(CareerProfile).filter(CareerProfile.user_id == user.id).first()
+        if not prof:
+            prof = CareerProfile(
+                user_id=user.id,
+                full_name=user.full_name or "Career Explorer",
+                career_goal=(user.onboarding_data or {}).get("target_role", "Full-Stack Engineer"),
+                target_level=(user.onboarding_data or {}).get("experience_level", "Mid-Level"),
+                skills=(user.onboarding_data or {}).get("skills", ["Python", "JavaScript", "React", "SQL", "Git"]),
+                projects=[
+                    {"title": "Full-Stack Task Platform", "tech": "React, FastAPI, PostgreSQL", "metrics": "Reduced response latency by 35%"}
+                ],
+                education=[{"degree": (user.onboarding_data or {}).get("education_level", "B.Tech Computer Science"), "year": str((user.onboarding_data or {}).get("grad_year", 2024)), "institution": (user.onboarding_data or {}).get("college", "State University")}],
+                experience=[],
+                achievements=[]
+            )
+            db.add(prof)
+            db.commit()
+            db.refresh(prof)
+        elif user.full_name and (not prof.full_name or prof.full_name in ("Career Explorer", "Alex Vance", "Candidate")):
+            prof.full_name = user.full_name
+            db.commit()
+            db.refresh(prof)
+
+    if not prof:
+        prof = db.query(CareerProfile).filter(CareerProfile.user_id != None).first()
+
+    if not prof:
+        prof = db.query(CareerProfile).first()
+
     if not prof:
         prof = CareerProfile(
             full_name="Career Explorer",
@@ -757,13 +795,32 @@ def get_career_profile(db: Session = Depends(get_db)):
     return prof
 
 @api_router.put("/profile", response_model=CareerProfileResponse)
-def update_career_profile(req: CareerProfileUpdate, db: Session = Depends(get_db)):
-    prof = db.query(CareerProfile).first()
+def update_career_profile(
+    req: CareerProfileUpdate,
+    authorization: Optional[str] = Header(None),
+    db: Session = Depends(get_db)
+):
+    user = None
+    if authorization and authorization.startswith("Bearer "):
+        token = authorization.split("Bearer ")[1].strip()
+        user = db.query(User).filter(User.auth_token == token).first()
+
+    prof = None
+    if user:
+        prof = db.query(CareerProfile).filter(CareerProfile.user_id == user.id).first()
+        if not prof:
+            prof = CareerProfile(user_id=user.id, full_name=user.full_name)
+            db.add(prof)
+
+    if not prof:
+        prof = db.query(CareerProfile).first()
     if not prof:
         prof = CareerProfile()
         db.add(prof)
     if req.full_name is not None:
         prof.full_name = req.full_name
+        if user and not user.full_name:
+            user.full_name = req.full_name
     if req.career_goal is not None:
         prof.career_goal = req.career_goal
     if req.target_level is not None:

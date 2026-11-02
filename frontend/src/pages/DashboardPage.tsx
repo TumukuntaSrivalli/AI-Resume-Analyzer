@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { CircularProgressbar, buildStyles } from 'react-circular-progressbar';
 import { useTheme } from '../context/ThemeContext';
+import { useAuth } from '../context/AuthContext';
 import Navbar from '../components/Navbar';
 import { apiClient } from '../api';
 import 'react-circular-progressbar/dist/styles.css';
@@ -30,7 +31,11 @@ export const DashboardPage = () => {
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
   const { theme } = useTheme();
+  const { user } = useAuth();
   const isDark = theme === 'dark';
+
+  const displayName = user?.full_name || profile?.full_name || 'Career Explorer';
+  const targetGoal = user?.onboarding_data?.target_role || profile?.career_goal || 'Full-Stack Engineer';
 
   useEffect(() => {
     fetchDashboardData();
@@ -85,12 +90,12 @@ export const DashboardPage = () => {
               <LayoutDashboard size={14} /> Career Operating System
             </div>
             <h1 style={{ fontSize: '2.2rem', fontWeight: 800, margin: '0 0 6px 0', letterSpacing: '-0.02em' }}>
-              Welcome{profile?.full_name ? `, ${profile.full_name}` : ''}
+              Welcome, {displayName}
             </h1>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.98rem', margin: 0, maxWidth: '640px' }}>
               {isEmptyUser
                 ? 'Your intelligent workspace for resume auditing, skill gap benchmarking, and career roadmap mastery.'
-                : `Targeting: ${profile?.career_goal || 'Full-Stack Engineer'} • ${analyses.length} analysis reports recorded.`}
+                : `Targeting: ${targetGoal} • ${analyses.length} analysis reports recorded.`}
             </p>
           </div>
 
