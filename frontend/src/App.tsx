@@ -18,6 +18,7 @@ import ForgotPasswordPage from './pages/auth/ForgotPasswordPage';
 import ResetPasswordPage from './pages/auth/ResetPasswordPage';
 import CareerOnboardingPage from './pages/auth/CareerOnboardingPage';
 import WelcomePage from './pages/auth/WelcomePage';
+import ProtectedRoute from './components/auth/ProtectedRoute';
 import Chatbot from './components/Chatbot';
 import CustomCursor from './components/CustomCursor';
 import { ThemeProvider } from './context/ThemeContext';
@@ -32,25 +33,28 @@ function App() {
           <div className="app-container">
             <CustomCursor />
             <Routes>
+              {/* Public Routes */}
               <Route path="/" element={<LandingPage />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/signup" element={<SignupPage />} />
               <Route path="/forgot-password" element={<ForgotPasswordPage />} />
               <Route path="/reset-password" element={<ResetPasswordPage />} />
-              <Route path="/onboarding" element={<CareerOnboardingPage />} />
-              <Route path="/welcome" element={<WelcomePage />} />
-              <Route path="/dashboard" element={<DashboardPage />} />
-              <Route path="/analyze" element={<AnalyzerApp />} />
-              <Route path="/careers" element={<CareersPage />} />
-              <Route path="/careers/:id" element={<CareerDetailPage />} />
-              <Route path="/skills" element={<SkillsPage />} />
-              <Route path="/roadmap" element={<RoadmapPage />} />
-              <Route path="/interview" element={<InterviewPage />} />
-              <Route path="/editor" element={<EditorPage />} />
-              <Route path="/portfolio" element={<PortfolioPage />} />
-              <Route path="/settings" element={<SettingsPage />} />
-              <Route path="/about" element={<AboutPage />} />
-              <Route path="/history" element={<HistoryPage />} />
+
+              {/* Protected Routes (Accessible only after Login or Sign In) */}
+              <Route path="/onboarding" element={<ProtectedRoute><CareerOnboardingPage /></ProtectedRoute>} />
+              <Route path="/welcome" element={<ProtectedRoute><WelcomePage /></ProtectedRoute>} />
+              <Route path="/dashboard" element={<ProtectedRoute><DashboardPage /></ProtectedRoute>} />
+              <Route path="/analyze" element={<ProtectedRoute><AnalyzerApp /></ProtectedRoute>} />
+              <Route path="/careers" element={<ProtectedRoute><CareersPage /></ProtectedRoute>} />
+              <Route path="/careers/:id" element={<ProtectedRoute><CareerDetailPage /></ProtectedRoute>} />
+              <Route path="/skills" element={<ProtectedRoute><SkillsPage /></ProtectedRoute>} />
+              <Route path="/roadmap" element={<ProtectedRoute><RoadmapPage /></ProtectedRoute>} />
+              <Route path="/interview" element={<ProtectedRoute><InterviewPage /></ProtectedRoute>} />
+              <Route path="/editor" element={<ProtectedRoute><EditorPage /></ProtectedRoute>} />
+              <Route path="/portfolio" element={<ProtectedRoute><PortfolioPage /></ProtectedRoute>} />
+              <Route path="/settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
+              <Route path="/about" element={<ProtectedRoute><AboutPage /></ProtectedRoute>} />
+              <Route path="/history" element={<ProtectedRoute><HistoryPage /></ProtectedRoute>} />
             </Routes>
             <Chatbot />
           </div>
