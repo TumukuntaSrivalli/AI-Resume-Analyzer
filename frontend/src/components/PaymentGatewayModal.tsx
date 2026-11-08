@@ -9,14 +9,16 @@ import {
   ArrowRight, 
   Zap, 
   Building2, 
-  Smartphone, 
   Wallet, 
   Loader2, 
   AlertCircle,
-  Check
+  Check,
+  ChevronDown,
+  ChevronUp
 } from 'lucide-react';
 import { apiClient } from '../api';
 import { useAuth } from '../context/AuthContext';
+import styles from './PaymentGatewayModal.module.css';
 
 interface PaymentGatewayModalProps {
   isOpen: boolean;
@@ -35,6 +37,7 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
 
   const [billingCycle, setBillingCycle] = useState<'monthly' | 'annual'>('monthly');
   const [paymentMethod, setPaymentMethod] = useState<'card' | 'upi' | 'netbanking' | 'wallet'>('card');
+  const [showSummaryDetailsMobile, setShowSummaryDetailsMobile] = useState(false);
   
   // Customer details
   const [customerName, setCustomerName] = useState(user?.full_name || 'Srivalli');
@@ -72,7 +75,6 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
   if (!isOpen) return null;
 
   const basePrice = billingCycle === 'monthly' ? 12 : 99;
-  const periodText = billingCycle === 'monthly' ? '/ month' : '/ year';
   const savingsText = billingCycle === 'annual' ? 'Save 30% ($45/yr saved)' : null;
 
   // Format Card Number input
@@ -147,67 +149,19 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
   };
 
   return (
-    <div 
-      style={{
-        position: 'fixed',
-        inset: 0,
-        zIndex: 99999,
-        backgroundColor: 'rgba(0, 0, 0, 0.75)',
-        backdropFilter: 'blur(8px)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '16px',
-        animation: 'fadeIn 0.2s ease-out'
-      }}
-    >
-      <div 
-        style={{
-          width: '100%',
-          maxWidth: '880px',
-          maxHeight: '92vh',
-          backgroundColor: 'var(--card-bg, #18191b)',
-          border: '1px solid var(--border-color, #2d3139)',
-          borderRadius: '20px',
-          boxShadow: '0 25px 60px -15px rgba(0, 0, 0, 0.7), 0 0 40px rgba(215, 250, 117, 0.12)',
-          display: 'flex',
-          flexDirection: 'column',
-          overflow: 'hidden',
-          color: 'var(--text-primary, #ffffff)'
-        }}
-      >
+    <div className={styles.overlay}>
+      <div className={styles.modal}>
         {/* Top Header */}
-        <div 
-          style={{
-            padding: '18px 24px',
-            borderBottom: '1px solid var(--border-color, #2d3139)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            background: 'var(--bg-subtle, rgba(255, 255, 255, 0.02))'
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <div 
-              style={{
-                width: '34px',
-                height: '34px',
-                borderRadius: '10px',
-                background: 'var(--lime, #d7fa75)',
-                color: '#0d1117',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontWeight: 800
-              }}
-            >
+        <div className={styles.header}>
+          <div className={styles.headerLeft}>
+            <div className={styles.headerIcon}>
               <Zap size={18} />
             </div>
             <div>
-              <h2 style={{ fontSize: '1.15rem', fontWeight: 800, margin: 0, letterSpacing: '-0.01em' }}>
-                CareerPath AI &bull; Secure Payment Gateway
+              <h2 className={styles.headerTitle}>
+                CareerPath AI &bull; Secure Checkout
               </h2>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.75rem', color: 'var(--text-secondary, #9aa0a6)' }}>
+              <div className={styles.headerBadges}>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color: '#34d399' }}>
                   <Lock size={12} /> 256-Bit SSL Encrypted
                 </span>
@@ -219,17 +173,7 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
 
           <button
             onClick={onClose}
-            style={{
-              background: 'transparent',
-              border: 'none',
-              color: 'var(--text-secondary, #9aa0a6)',
-              cursor: 'pointer',
-              padding: '6px',
-              borderRadius: '8px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center'
-            }}
+            className={styles.closeBtn}
             title="Cancel payment and close"
           >
             <X size={20} />
@@ -239,7 +183,7 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
         {/* Content Body */}
         {status === 'success' ? (
           /* Payment Success & Receipt View */
-          <div style={{ padding: '40px 32px', textAlign: 'center', overflowY: 'auto' }}>
+          <div style={{ padding: '36px 20px', textAlign: 'center', overflowY: 'auto' }}>
             <div 
               style={{
                 width: '68px',
@@ -251,54 +195,54 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                margin: '0 auto 20px',
+                margin: '0 auto 16px',
                 animation: 'scaleIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)'
               }}
             >
               <CheckCircle size={38} />
             </div>
 
-            <h3 style={{ fontSize: '1.8rem', fontWeight: 800, margin: '0 0 8px', color: 'var(--text-primary, #ffffff)' }}>
+            <h3 style={{ fontSize: '1.6rem', fontWeight: 800, margin: '0 0 8px', color: 'var(--text-primary, #ffffff)' }}>
               🎉 Payment Confirmed & Verified!
             </h3>
-            <p style={{ color: 'var(--text-secondary, #9aa0a6)', fontSize: '0.95rem', maxWidth: '520px', margin: '0 auto 28px' }}>
-              Your Pro Career Builder plan has been activated. You now have full unlocked access to all AI analyses, bullet rewriters, and unlimited mock interviews.
+            <p style={{ color: 'var(--text-secondary, #9aa0a6)', fontSize: '0.9rem', maxWidth: '520px', margin: '0 auto 24px', lineHeight: 1.5 }}>
+              Your Pro Career Builder membership is now active. All AI analyses, STAR bullet rewriting, and interview modules are unlocked.
             </p>
 
             {/* Receipt Summary Card */}
             <div 
               style={{
-                maxWidth: '520px',
-                margin: '0 auto 32px',
-                padding: '24px',
+                maxWidth: '480px',
+                margin: '0 auto 28px',
+                padding: '20px',
                 borderRadius: '16px',
                 backgroundColor: 'var(--bg-subtle, rgba(255, 255, 255, 0.03))',
                 border: '1px solid var(--border-color, #2d3139)',
                 textAlign: 'left'
               }}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '14px', borderBottom: '1px solid var(--border-color, #2d3139)', paddingBottom: '12px' }}>
-                <span style={{ color: 'var(--text-secondary, #9aa0a6)', fontSize: '0.85rem' }}>Transaction ID</span>
-                <span style={{ fontWeight: 700, fontFamily: 'monospace', fontSize: '0.88rem', color: 'var(--lime, #d7fa75)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '12px', borderBottom: '1px solid var(--border-color, #2d3139)', paddingBottom: '10px' }}>
+                <span style={{ color: 'var(--text-secondary, #9aa0a6)', fontSize: '0.82rem' }}>Transaction ID</span>
+                <span style={{ fontWeight: 700, fontFamily: 'monospace', fontSize: '0.84rem', color: 'var(--lime, #d7fa75)' }}>
                   {receiptData?.transaction_id || 'CP-TXN-2026849102'}
                 </span>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px' }}>
-                <span style={{ color: 'var(--text-secondary, #9aa0a6)', fontSize: '0.85rem' }}>Plan Activated</span>
-                <span style={{ fontWeight: 700, fontSize: '0.9rem' }}>Pro Career Builder ({billingCycle})</span>
+                <span style={{ color: 'var(--text-secondary, #9aa0a6)', fontSize: '0.84rem' }}>Plan Activated</span>
+                <span style={{ fontWeight: 700, fontSize: '0.88rem' }}>Pro Career Builder ({billingCycle})</span>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px' }}>
-                <span style={{ color: 'var(--text-secondary, #9aa0a6)', fontSize: '0.85rem' }}>Amount Paid</span>
-                <span style={{ fontWeight: 800, fontSize: '1.05rem', color: '#34d399' }}>${basePrice}.00 USD</span>
+                <span style={{ color: 'var(--text-secondary, #9aa0a6)', fontSize: '0.84rem' }}>Amount Paid</span>
+                <span style={{ fontWeight: 800, fontSize: '1rem', color: '#34d399' }}>${basePrice}.00 USD</span>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px' }}>
-                <span style={{ color: 'var(--text-secondary, #9aa0a6)', fontSize: '0.85rem' }}>Billed To</span>
-                <span style={{ fontWeight: 600, fontSize: '0.85rem' }}>{customerName} ({customerEmail})</span>
+                <span style={{ color: 'var(--text-secondary, #9aa0a6)', fontSize: '0.84rem' }}>Billed To</span>
+                <span style={{ fontWeight: 600, fontSize: '0.84rem' }}>{customerName}</span>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <span style={{ color: 'var(--text-secondary, #9aa0a6)', fontSize: '0.85rem' }}>Payment Status</span>
-                <span style={{ fontWeight: 700, fontSize: '0.82rem', padding: '2px 8px', borderRadius: '100px', background: 'rgba(52, 211, 153, 0.2)', color: '#34d399' }}>
-                  COMPLETED &bull; ACTIVE
+                <span style={{ color: 'var(--text-secondary, #9aa0a6)', fontSize: '0.84rem' }}>Status</span>
+                <span style={{ fontWeight: 700, fontSize: '0.78rem', padding: '2px 8px', borderRadius: '100px', background: 'rgba(52, 211, 153, 0.2)', color: '#34d399' }}>
+                  ACTIVE &bull; PRO
                 </span>
               </div>
             </div>
@@ -307,67 +251,73 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
             <button
               onClick={handleOpenProApp}
               style={{
-                padding: '16px 36px',
+                width: '100%',
+                maxWidth: '360px',
+                padding: '15px 32px',
                 borderRadius: '12px',
                 backgroundColor: 'var(--lime, #d7fa75)',
                 color: '#0d1117',
                 border: 'none',
                 fontWeight: 800,
-                fontSize: '1.05rem',
+                fontSize: '1rem',
                 cursor: 'pointer',
                 display: 'inline-flex',
                 alignItems: 'center',
+                justifyContent: 'center',
                 gap: '10px',
                 boxShadow: '0 8px 24px rgba(215, 250, 117, 0.35)',
-                transition: 'transform 0.15s ease'
+                minHeight: '48px'
               }}
             >
               <span>Open Pro Dashboard</span>
-              <ArrowRight size={20} />
+              <ArrowRight size={18} />
             </button>
           </div>
         ) : (
           /* Normal Gateway Checkout View */
-          <div 
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'minmax(300px, 340px) 1fr',
-              flex: 1,
-              overflowY: 'auto'
-            }}
-          >
+          <div className={styles.contentGrid}>
             {/* Left Summary Column */}
-            <div 
-              style={{
-                padding: '28px 24px',
-                borderRight: '1px solid var(--border-color, #2d3139)',
-                backgroundColor: 'var(--bg-subtle, rgba(255, 255, 255, 0.015))',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between'
-              }}
-            >
+            <div className={styles.summaryCol}>
               <div>
-                <span 
-                  style={{
-                    fontSize: '0.72rem',
-                    fontWeight: 700,
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.05em',
-                    color: 'var(--lime, #d7fa75)',
-                    background: 'var(--lime-subtle, rgba(215, 250, 117, 0.1))',
-                    padding: '3px 8px',
-                    borderRadius: '6px',
-                    border: '1px solid var(--lime-border, rgba(215, 250, 117, 0.25))'
-                  }}
-                >
-                  Selected Tier
-                </span>
-                <h3 style={{ fontSize: '1.35rem', fontWeight: 800, margin: '10px 0 4px', color: 'var(--text-primary)' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <span 
+                    style={{
+                      fontSize: '0.72rem',
+                      fontWeight: 700,
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.05em',
+                      color: 'var(--lime, #d7fa75)',
+                      background: 'var(--lime-subtle, rgba(215, 250, 117, 0.1))',
+                      padding: '3px 8px',
+                      borderRadius: '6px',
+                      border: '1px solid var(--lime-border, rgba(215, 250, 117, 0.25))'
+                    }}
+                  >
+                    Selected Tier
+                  </span>
+                  {/* Mobile toggle for order details */}
+                  <button
+                    type="button"
+                    onClick={() => setShowSummaryDetailsMobile(!showSummaryDetailsMobile)}
+                    style={{
+                      background: 'transparent',
+                      border: 'none',
+                      color: 'var(--text-secondary)',
+                      fontSize: '0.78rem',
+                      cursor: 'pointer',
+                      display: 'none'
+                    }}
+                    className="mobile-details-btn"
+                  >
+                    {showSummaryDetailsMobile ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                  </button>
+                </div>
+
+                <h3 style={{ fontSize: '1.3rem', fontWeight: 800, margin: '10px 0 4px', color: 'var(--text-primary)' }}>
                   {defaultPlan}
                 </h3>
-                <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', margin: '0 0 20px', lineHeight: 1.4 }}>
-                  Comprehensive AI power for career acceleration & interviews.
+                <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', margin: '0 0 16px', lineHeight: 1.4 }}>
+                  Comprehensive AI tools for career acceleration & interviews.
                 </p>
 
                 {/* Billing Cycle Switcher */}
@@ -378,7 +328,7 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
                     padding: '4px',
                     borderRadius: '10px',
                     border: '1px solid var(--border-color, #2d3139)',
-                    marginBottom: '20px'
+                    marginBottom: '16px'
                   }}
                 >
                   <button
@@ -386,14 +336,15 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
                     onClick={() => setBillingCycle('monthly')}
                     style={{
                       flex: 1,
-                      padding: '8px',
+                      padding: '9px 6px',
                       borderRadius: '7px',
                       border: 'none',
                       fontSize: '0.8rem',
                       fontWeight: 700,
                       cursor: 'pointer',
                       background: billingCycle === 'monthly' ? 'var(--lime, #d7fa75)' : 'transparent',
-                      color: billingCycle === 'monthly' ? '#0d1117' : 'var(--text-secondary)'
+                      color: billingCycle === 'monthly' ? '#0d1117' : 'var(--text-secondary)',
+                      minHeight: '38px'
                     }}
                   >
                     Monthly ($12)
@@ -403,14 +354,15 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
                     onClick={() => setBillingCycle('annual')}
                     style={{
                       flex: 1,
-                      padding: '8px',
+                      padding: '9px 6px',
                       borderRadius: '7px',
                       border: 'none',
                       fontSize: '0.8rem',
                       fontWeight: 700,
                       cursor: 'pointer',
                       background: billingCycle === 'annual' ? 'var(--lime, #d7fa75)' : 'transparent',
-                      color: billingCycle === 'annual' ? '#0d1117' : 'var(--text-secondary)'
+                      color: billingCycle === 'annual' ? '#0d1117' : 'var(--text-secondary)',
+                      minHeight: '38px'
                     }}
                   >
                     Annual ($99)
@@ -418,7 +370,7 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
                 </div>
 
                 {/* Line Items */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '0.84rem' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '0.84rem' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--text-secondary)' }}>
                     <span>Plan Subscription</span>
                     <span>${basePrice}.00</span>
@@ -427,13 +379,9 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
                     <span>AI Cloud Compute</span>
                     <span style={{ color: '#34d399', fontWeight: 600 }}>FREE</span>
                   </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--text-secondary)' }}>
-                    <span>Estimated Tax / GST</span>
-                    <span>$0.00</span>
-                  </div>
                   {savingsText && (
                     <div style={{ display: 'flex', justifyContent: 'space-between', color: '#34d399', fontWeight: 600 }}>
-                      <span>Annual Discount</span>
+                      <span>Annual Savings</span>
                       <span>-$45.00</span>
                     </div>
                   )}
@@ -441,22 +389,22 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
                   <div 
                     style={{
                       borderTop: '1px solid var(--border-color, #2d3139)',
-                      paddingTop: '12px',
-                      marginTop: '6px',
+                      paddingTop: '10px',
+                      marginTop: '4px',
                       display: 'flex',
                       justifyContent: 'space-between',
                       alignItems: 'baseline'
                     }}
                   >
-                    <span style={{ fontWeight: 800, fontSize: '0.95rem' }}>Total Due Now</span>
-                    <span style={{ fontWeight: 800, fontSize: '1.45rem', color: 'var(--lime, #d7fa75)' }}>
+                    <span style={{ fontWeight: 800, fontSize: '0.92rem' }}>Total Due Now</span>
+                    <span style={{ fontWeight: 800, fontSize: '1.4rem', color: 'var(--lime, #d7fa75)' }}>
                       ${basePrice}.00
                     </span>
                   </div>
                 </div>
 
                 {/* What's Unlocked */}
-                <div style={{ marginTop: '24px', borderTop: '1px solid var(--border-color, #2d3139)', paddingTop: '16px' }}>
+                <div style={{ marginTop: '18px', borderTop: '1px solid var(--border-color, #2d3139)', paddingTop: '14px' }}>
                   <span style={{ fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', color: 'var(--text-secondary)', display: 'block', marginBottom: '8px' }}>
                     Unlocked after payment:
                   </span>
@@ -480,32 +428,32 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
               {/* Security Trust Note */}
               <div 
                 style={{
-                  marginTop: '20px',
-                  padding: '12px',
+                  marginTop: '16px',
+                  padding: '10px',
                   borderRadius: '10px',
                   background: 'var(--bg-color, #101216)',
                   border: '1px solid var(--border-color, #2d3139)',
-                  fontSize: '0.75rem',
+                  fontSize: '0.74rem',
                   color: 'var(--text-secondary)',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '8px'
                 }}
               >
-                <ShieldCheck size={18} color="var(--lime)" style={{ flexShrink: 0 }} />
-                <span>14-day money back guarantee. Cancel anytime with one click.</span>
+                <ShieldCheck size={16} color="var(--lime)" style={{ flexShrink: 0 }} />
+                <span>14-day money-back guarantee. Cancel anytime.</span>
               </div>
             </div>
 
             {/* Right Payment Form Column */}
-            <div style={{ padding: '28px 32px' }}>
+            <div className={styles.formCol}>
               <form onSubmit={handlePay}>
                 {/* Customer Information */}
-                <div style={{ marginBottom: '22px' }}>
-                  <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, marginBottom: '6px', color: 'var(--text-secondary)' }}>
+                <div style={{ marginBottom: '18px' }}>
+                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px', color: 'var(--text-secondary)' }}>
                     ACCOUNT DETAILS
                   </label>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+                  <div className={styles.inputRow}>
                     <div>
                       <input
                         type="text"
@@ -513,15 +461,7 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
                         value={customerName}
                         onChange={(e) => setCustomerName(e.target.value)}
                         placeholder="Your full name"
-                        style={{
-                          width: '100%',
-                          padding: '10px 14px',
-                          borderRadius: '8px',
-                          border: '1px solid var(--border-color, #2d3139)',
-                          background: 'var(--bg-color, #101216)',
-                          color: 'var(--text-primary, #ffffff)',
-                          fontSize: '0.85rem'
-                        }}
+                        className={styles.inputField}
                       />
                     </div>
                     <div>
@@ -531,48 +471,25 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
                         value={customerEmail}
                         onChange={(e) => setCustomerEmail(e.target.value)}
                         placeholder="Email for receipt & access"
-                        style={{
-                          width: '100%',
-                          padding: '10px 14px',
-                          borderRadius: '8px',
-                          border: '1px solid var(--border-color, #2d3139)',
-                          background: 'var(--bg-color, #101216)',
-                          color: 'var(--text-primary, #ffffff)',
-                          fontSize: '0.85rem'
-                        }}
+                        className={styles.inputField}
                       />
                     </div>
                   </div>
                 </div>
 
                 {/* Payment Method Selector */}
-                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, marginBottom: '8px', color: 'var(--text-secondary)' }}>
+                <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '8px', color: 'var(--text-secondary)' }}>
                   SELECT PAYMENT METHOD
                 </label>
-                <div 
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(4, 1fr)',
-                    gap: '8px',
-                    marginBottom: '20px'
-                  }}
-                >
+                <div className={styles.methodsGrid}>
                   <button
                     type="button"
                     onClick={() => setPaymentMethod('card')}
+                    className={styles.methodBtn}
                     style={{
-                      padding: '12px 6px',
-                      borderRadius: '10px',
                       border: paymentMethod === 'card' ? '2px solid var(--lime, #d7fa75)' : '1px solid var(--border-color, #2d3139)',
                       background: paymentMethod === 'card' ? 'var(--lime-subtle, rgba(215, 250, 117, 0.08))' : 'var(--bg-color, #101216)',
-                      color: paymentMethod === 'card' ? 'var(--lime, #d7fa75)' : 'var(--text-secondary)',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      alignItems: 'center',
-                      gap: '6px',
-                      fontSize: '0.76rem',
-                      fontWeight: 700,
-                      cursor: 'pointer'
+                      color: paymentMethod === 'card' ? 'var(--lime, #d7fa75)' : 'var(--text-secondary)'
                     }}
                   >
                     <CreditCard size={18} />
@@ -582,19 +499,11 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setPaymentMethod('upi')}
+                    className={styles.methodBtn}
                     style={{
-                      padding: '12px 6px',
-                      borderRadius: '10px',
                       border: paymentMethod === 'upi' ? '2px solid var(--lime, #d7fa75)' : '1px solid var(--border-color, #2d3139)',
                       background: paymentMethod === 'upi' ? 'var(--lime-subtle, rgba(215, 250, 117, 0.08))' : 'var(--bg-color, #101216)',
-                      color: paymentMethod === 'upi' ? 'var(--lime, #d7fa75)' : 'var(--text-secondary)',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      alignItems: 'center',
-                      gap: '6px',
-                      fontSize: '0.76rem',
-                      fontWeight: 700,
-                      cursor: 'pointer'
+                      color: paymentMethod === 'upi' ? 'var(--lime, #d7fa75)' : 'var(--text-secondary)'
                     }}
                   >
                     <QrCode size={18} />
@@ -604,19 +513,11 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setPaymentMethod('netbanking')}
+                    className={styles.methodBtn}
                     style={{
-                      padding: '12px 6px',
-                      borderRadius: '10px',
                       border: paymentMethod === 'netbanking' ? '2px solid var(--lime, #d7fa75)' : '1px solid var(--border-color, #2d3139)',
                       background: paymentMethod === 'netbanking' ? 'var(--lime-subtle, rgba(215, 250, 117, 0.08))' : 'var(--bg-color, #101216)',
-                      color: paymentMethod === 'netbanking' ? 'var(--lime, #d7fa75)' : 'var(--text-secondary)',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      alignItems: 'center',
-                      gap: '6px',
-                      fontSize: '0.76rem',
-                      fontWeight: 700,
-                      cursor: 'pointer'
+                      color: paymentMethod === 'netbanking' ? 'var(--lime, #d7fa75)' : 'var(--text-secondary)'
                     }}
                   >
                     <Building2 size={18} />
@@ -626,19 +527,11 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setPaymentMethod('wallet')}
+                    className={styles.methodBtn}
                     style={{
-                      padding: '12px 6px',
-                      borderRadius: '10px',
                       border: paymentMethod === 'wallet' ? '2px solid var(--lime, #d7fa75)' : '1px solid var(--border-color, #2d3139)',
                       background: paymentMethod === 'wallet' ? 'var(--lime-subtle, rgba(215, 250, 117, 0.08))' : 'var(--bg-color, #101216)',
-                      color: paymentMethod === 'wallet' ? 'var(--lime, #d7fa75)' : 'var(--text-secondary)',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      alignItems: 'center',
-                      gap: '6px',
-                      fontSize: '0.76rem',
-                      fontWeight: 700,
-                      cursor: 'pointer'
+                      color: paymentMethod === 'wallet' ? 'var(--lime, #d7fa75)' : 'var(--text-secondary)'
                     }}
                   >
                     <Wallet size={18} />
@@ -648,7 +541,7 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
 
                 {/* Method Specific Form */}
                 {paymentMethod === 'card' && (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginBottom: '24px' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '20px' }}>
                     <div>
                       <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '4px' }}>
                         CARD NUMBER
@@ -661,22 +554,14 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
                           onChange={handleCardNumberChange}
                           placeholder="4242 4242 4242 4242"
                           maxLength={19}
-                          style={{
-                            width: '100%',
-                            padding: '11px 40px 11px 14px',
-                            borderRadius: '8px',
-                            border: '1px solid var(--border-color, #2d3139)',
-                            background: 'var(--bg-color, #101216)',
-                            color: 'var(--text-primary)',
-                            fontSize: '0.9rem',
-                            letterSpacing: '0.05em'
-                          }}
+                          className={styles.inputField}
+                          style={{ paddingRight: '40px', letterSpacing: '0.05em' }}
                         />
-                        <CreditCard size={18} color="var(--lime)" style={{ position: 'absolute', right: '12px', top: '12px' }} />
+                        <CreditCard size={18} color="var(--lime)" style={{ position: 'absolute', right: '12px', top: '14px' }} />
                       </div>
                     </div>
 
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+                    <div className={styles.inputRow}>
                       <div>
                         <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '4px' }}>
                           EXPIRY DATE
@@ -688,15 +573,7 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
                           onChange={handleExpiryChange}
                           placeholder="MM/YY"
                           maxLength={5}
-                          style={{
-                            width: '100%',
-                            padding: '11px 14px',
-                            borderRadius: '8px',
-                            border: '1px solid var(--border-color, #2d3139)',
-                            background: 'var(--bg-color, #101216)',
-                            color: 'var(--text-primary)',
-                            fontSize: '0.9rem'
-                          }}
+                          className={styles.inputField}
                         />
                       </div>
                       <div>
@@ -710,15 +587,7 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
                           onChange={(e) => setCardCvv(e.target.value.substring(0, 4))}
                           placeholder="888"
                           maxLength={4}
-                          style={{
-                            width: '100%',
-                            padding: '11px 14px',
-                            borderRadius: '8px',
-                            border: '1px solid var(--border-color, #2d3139)',
-                            background: 'var(--bg-color, #101216)',
-                            color: 'var(--text-primary)',
-                            fontSize: '0.9rem'
-                          }}
+                          className={styles.inputField}
                         />
                       </div>
                     </div>
@@ -732,58 +601,52 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
                         required
                         value={nameOnCard}
                         onChange={(e) => setNameOnCard(e.target.value)}
-                        placeholder="Name as it appears on your card"
-                        style={{
-                          width: '100%',
-                          padding: '11px 14px',
-                          borderRadius: '8px',
-                          border: '1px solid var(--border-color, #2d3139)',
-                          background: 'var(--bg-color, #101216)',
-                          color: 'var(--text-primary)',
-                          fontSize: '0.9rem'
-                        }}
+                        placeholder="Name as it appears on card"
+                        className={styles.inputField}
                       />
                     </div>
                   </div>
                 )}
 
                 {paymentMethod === 'upi' && (
-                  <div style={{ marginBottom: '24px' }}>
+                  <div style={{ marginBottom: '20px' }}>
                     <div 
                       style={{
-                        padding: '16px',
+                        padding: '14px',
                         borderRadius: '12px',
                         background: 'var(--bg-color, #101216)',
                         border: '1px solid var(--border-color, #2d3139)',
                         display: 'flex',
                         alignItems: 'center',
-                        gap: '16px',
-                        marginBottom: '16px'
+                        gap: '14px',
+                        marginBottom: '14px',
+                        flexWrap: 'wrap'
                       }}
                     >
                       <div 
                         style={{
-                          width: '84px',
-                          height: '84px',
+                          width: '76px',
+                          height: '76px',
                           background: '#ffffff',
-                          padding: '6px',
+                          padding: '4px',
                           borderRadius: '8px',
                           display: 'flex',
                           alignItems: 'center',
-                          justifyContent: 'center'
+                          justifyContent: 'center',
+                          flexShrink: 0
                         }}
                       >
-                        <QrCode size={70} color="#0d1117" />
+                        <QrCode size={64} color="#0d1117" />
                       </div>
                       <div>
                         <span style={{ fontSize: '0.85rem', fontWeight: 700, display: 'block', color: 'var(--text-primary)' }}>
                           Scan with any UPI App
                         </span>
-                        <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', display: 'block', marginBottom: '8px' }}>
+                        <span style={{ fontSize: '0.74rem', color: 'var(--text-secondary)', display: 'block', marginBottom: '6px' }}>
                           Google Pay, PhonePe, Paytm, BHIM, CRED
                         </span>
                         <span style={{ fontSize: '0.72rem', color: '#34d399', fontWeight: 600 }}>
-                          Instant auto-verification enabled
+                          Instant verification enabled
                         </span>
                       </div>
                     </div>
@@ -800,15 +663,8 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
                           setUpiVerified(false);
                         }}
                         placeholder="yourname@okaxis"
-                        style={{
-                          flex: 1,
-                          padding: '11px 14px',
-                          borderRadius: '8px',
-                          border: '1px solid var(--border-color, #2d3139)',
-                          background: 'var(--bg-color, #101216)',
-                          color: 'var(--text-primary)',
-                          fontSize: '0.9rem'
-                        }}
+                        className={styles.inputField}
+                        style={{ flex: 1 }}
                       />
                       <button
                         type="button"
@@ -821,7 +677,8 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
                           border: '1px solid var(--border-color)',
                           fontSize: '0.8rem',
                           fontWeight: 700,
-                          cursor: 'pointer'
+                          cursor: 'pointer',
+                          minHeight: '46px'
                         }}
                       >
                         {upiVerified ? 'Verified ✓' : 'Verify'}
@@ -831,27 +688,28 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
                 )}
 
                 {paymentMethod === 'netbanking' && (
-                  <div style={{ marginBottom: '24px' }}>
+                  <div style={{ marginBottom: '20px' }}>
                     <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '8px' }}>
                       POPULAR BANKS
                     </label>
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '8px' }}>
                       {['HDFC Bank', 'ICICI Bank', 'State Bank of India', 'Axis Bank'].map((bank) => (
                         <div
                           key={bank}
                           onClick={() => setSelectedBank(bank)}
                           style={{
-                            padding: '12px 14px',
+                            padding: '12px 10px',
                             borderRadius: '8px',
                             border: selectedBank === bank ? '2px solid var(--lime, #d7fa75)' : '1px solid var(--border-color, #2d3139)',
                             background: selectedBank === bank ? 'var(--lime-subtle, rgba(215, 250, 117, 0.08))' : 'var(--bg-color, #101216)',
                             color: selectedBank === bank ? 'var(--lime, #d7fa75)' : 'var(--text-primary)',
-                            fontSize: '0.82rem',
+                            fontSize: '0.8rem',
                             fontWeight: 700,
                             cursor: 'pointer',
                             display: 'flex',
                             alignItems: 'center',
-                            gap: '8px'
+                            gap: '8px',
+                            minHeight: '46px'
                           }}
                         >
                           <Building2 size={16} />
@@ -863,7 +721,7 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
                 )}
 
                 {paymentMethod === 'wallet' && (
-                  <div style={{ marginBottom: '24px' }}>
+                  <div style={{ marginBottom: '20px' }}>
                     <div 
                       style={{
                         padding: '16px',
@@ -872,15 +730,15 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
                         border: '1px solid var(--border-color, #2d3139)',
                         display: 'flex',
                         flexDirection: 'column',
-                        gap: '10px'
+                        gap: '12px'
                       }}
                     >
-                      <label style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.85rem', cursor: 'pointer' }}>
-                        <input type="radio" name="wallet" defaultChecked />
+                      <label style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.85rem', cursor: 'pointer', minHeight: '36px' }}>
+                        <input type="radio" name="wallet" defaultChecked style={{ transform: 'scale(1.2)' }} />
                         <span>PayPal Express Checkout (One-Click)</span>
                       </label>
-                      <label style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.85rem', cursor: 'pointer' }}>
-                        <input type="radio" name="wallet" />
+                      <label style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.85rem', cursor: 'pointer', minHeight: '36px' }}>
+                        <input type="radio" name="wallet" style={{ transform: 'scale(1.2)' }} />
                         <span>Apple Pay / Google Wallet</span>
                       </label>
                     </div>
@@ -900,7 +758,7 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
                       display: 'flex',
                       alignItems: 'center',
                       gap: '8px',
-                      marginBottom: '18px'
+                      marginBottom: '16px'
                     }}
                   >
                     <AlertCircle size={16} style={{ flexShrink: 0 }} />
@@ -909,22 +767,12 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
                 )}
 
                 {/* Action Submit Buttons */}
-                <div style={{ display: 'flex', gap: '12px' }}>
+                <div className={styles.actionRow}>
                   <button
                     type="button"
                     onClick={onClose}
                     disabled={status === 'processing'}
-                    style={{
-                      flex: 1,
-                      padding: '13px',
-                      borderRadius: '10px',
-                      backgroundColor: 'transparent',
-                      color: 'var(--text-secondary)',
-                      border: '1px solid var(--border-color, #2d3139)',
-                      fontWeight: 700,
-                      fontSize: '0.9rem',
-                      cursor: 'pointer'
-                    }}
+                    className={styles.cancelBtn}
                   >
                     Cancel
                   </button>
@@ -932,26 +780,11 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
                   <button
                     type="submit"
                     disabled={status === 'processing'}
-                    style={{
-                      flex: 2,
-                      padding: '13px 20px',
-                      borderRadius: '10px',
-                      backgroundColor: 'var(--lime, #d7fa75)',
-                      color: '#0d1117',
-                      border: 'none',
-                      fontWeight: 800,
-                      fontSize: '0.95rem',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      gap: '8px',
-                      cursor: status === 'processing' ? 'not-allowed' : 'pointer',
-                      boxShadow: '0 4px 16px rgba(215, 250, 117, 0.25)'
-                    }}
+                    className={styles.submitBtn}
                   >
                     {status === 'processing' ? (
                       <>
-                        <Loader2 size={18} className="spin" style={{ animation: 'spin 1s linear infinite' }} />
+                        <Loader2 size={18} style={{ animation: 'spin 1s linear infinite' }} />
                         <span>{processingMessage}</span>
                       </>
                     ) : (
@@ -967,7 +800,7 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
                 <div 
                   style={{
                     textAlign: 'center',
-                    marginTop: '14px',
+                    marginTop: '12px',
                     fontSize: '0.72rem',
                     color: 'var(--text-secondary)'
                   }}
@@ -984,4 +817,3 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
 };
 
 export default PaymentGatewayModal;
-

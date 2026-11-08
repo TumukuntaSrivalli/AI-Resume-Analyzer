@@ -94,14 +94,14 @@ export const PricingPage: React.FC = () => {
     <div style={{ minHeight: '100vh', backgroundColor: 'var(--bg-color)', color: 'var(--text-primary)' }}>
       <Navbar />
 
-      <main style={{ maxWidth: '1200px', margin: '0 auto', padding: '60px 24px 100px' }}>
+      <main style={{ maxWidth: '1200px', margin: '0 auto', padding: '40px 16px 80px' }}>
         {/* Notice Banner if user cancelled without paying */}
         {paymentNotice && (
           <div
             style={{
               maxWidth: '680px',
-              margin: '0 auto 32px',
-              padding: '12px 18px',
+              margin: '0 auto 28px',
+              padding: '12px 16px',
               borderRadius: '12px',
               background: 'rgba(239, 68, 68, 0.12)',
               border: '1px solid rgba(239, 68, 68, 0.3)',
@@ -110,11 +110,12 @@ export const PricingPage: React.FC = () => {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              gap: '12px'
+              gap: '12px',
+              flexWrap: 'wrap'
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Lock size={16} />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: '240px', flex: 1 }}>
+              <Lock size={16} style={{ flexShrink: 0 }} />
               <span>{paymentNotice}</span>
             </div>
             <button
@@ -123,12 +124,13 @@ export const PricingPage: React.FC = () => {
                 background: 'var(--lime)',
                 color: '#0d1117',
                 border: 'none',
-                padding: '6px 12px',
+                padding: '8px 14px',
                 borderRadius: '6px',
                 fontWeight: 700,
-                fontSize: '0.78rem',
+                fontSize: '0.8rem',
                 cursor: 'pointer',
-                whiteSpace: 'nowrap'
+                whiteSpace: 'nowrap',
+                minHeight: '38px'
               }}
             >
               Pay & Unlock Now
@@ -137,7 +139,7 @@ export const PricingPage: React.FC = () => {
         )}
 
         {/* Header */}
-        <div style={{ textAlign: 'center', marginBottom: '56px' }}>
+        <div style={{ textAlign: 'center', marginBottom: '44px' }}>
           <div
             style={{
               display: 'inline-flex',
@@ -152,7 +154,7 @@ export const PricingPage: React.FC = () => {
               fontWeight: 700,
               textTransform: 'uppercase',
               letterSpacing: '0.05em',
-              marginBottom: '16px'
+              marginBottom: '14px'
             }}
           >
             <Sparkles size={13} />
@@ -160,22 +162,22 @@ export const PricingPage: React.FC = () => {
           </div>
           <h1
             style={{
-              fontSize: '2.5rem',
+              fontSize: 'clamp(1.8rem, 4vw, 2.5rem)',
               fontWeight: 800,
               letterSpacing: '-0.025em',
               color: 'var(--text-primary)',
-              marginBottom: '14px'
+              marginBottom: '12px'
             }}
           >
             Simple, honest plans for your career journey.
           </h1>
           <p
             style={{
-              fontSize: '1rem',
+              fontSize: '0.95rem',
               color: 'var(--text-secondary)',
               maxWidth: '620px',
               margin: '0 auto',
-              lineHeight: 1.6
+              lineHeight: 1.55
             }}
           >
             Choose the plan that fits your ambition. Pro access unlocks immediately through our secure payment gateway.
@@ -186,8 +188,8 @@ export const PricingPage: React.FC = () => {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-            gap: '24px',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))',
+            gap: '20px',
             alignItems: 'stretch'
           }}
         >
@@ -198,13 +200,12 @@ export const PricingPage: React.FC = () => {
                 background: 'var(--card-bg)',
                 border: tier.highlighted ? '2px solid var(--lime)' : '1px solid var(--border-color)',
                 borderRadius: '20px',
-                padding: '36px 32px',
+                padding: '30px 24px',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
                 position: 'relative',
                 boxShadow: tier.highlighted ? '0 16px 48px rgba(215, 250, 117, 0.15)' : 'var(--shadow-md)',
-                transform: tier.highlighted ? 'scale(1.02)' : 'none',
                 transition: 'transform 0.3s ease, box-shadow 0.3s ease'
               }}
             >
