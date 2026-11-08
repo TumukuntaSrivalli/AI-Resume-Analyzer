@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   X, 
   CreditCard, 
@@ -38,7 +38,17 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
   
   // Customer details
   const [customerName, setCustomerName] = useState(user?.full_name || 'Srivalli');
-  const [customerEmail, setCustomerEmail] = useState(user?.email || 'srivalli@careerpath.ai');
+  const [customerEmail, setCustomerEmail] = useState(user?.email || 'srivalli@gmail.com');
+
+  useEffect(() => {
+    if (user?.full_name) {
+      setCustomerName(user.full_name);
+      setNameOnCard(user.full_name);
+    }
+    if (user?.email) {
+      setCustomerEmail(user.email);
+    }
+  }, [user]);
 
   // Card fields
   const [cardNumber, setCardNumber] = useState('4242 •••• •••• 4242');
@@ -974,3 +984,4 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
 };
 
 export default PaymentGatewayModal;
+

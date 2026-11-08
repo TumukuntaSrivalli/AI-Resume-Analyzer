@@ -3,13 +3,17 @@ import { useNavigate } from 'react-router-dom';
 import { Check, Sparkles, ArrowRight, ShieldCheck, Zap, Lock } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import PaymentGatewayModal from '../components/PaymentGatewayModal';
+import CampusInquiryModal from '../components/CampusInquiryModal';
 import { useAuth } from '../context/AuthContext';
 import styles from './LandingPage.module.css';
 
 export const PricingPage: React.FC = () => {
   const navigate = useNavigate();
   const { user, isAuthenticated } = useAuth();
+  
+  // Modals state
   const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
+  const [isCampusModalOpen, setIsCampusModalOpen] = useState(false);
   const [selectedPlanForPayment, setSelectedPlanForPayment] = useState('Pro Career Builder');
   const [paymentNotice, setPaymentNotice] = useState<string | null>(null);
 
@@ -46,7 +50,7 @@ export const PricingPage: React.FC = () => {
         'Basic interview practice questions',
         'Privacy first: zero plaintext retention'
       ],
-      ctaText: isAuthenticated ? 'Go to Free Dashboard' : 'Start for Free',
+      ctaText: isAuthenticated ? 'Explore Free Tier' : 'Start for Free',
       ctaAction: () => navigate(isAuthenticated ? '/dashboard' : '/signup')
     },
     {
@@ -64,14 +68,8 @@ export const PricingPage: React.FC = () => {
         'Unlimited AI mock interview sessions with grading',
         'Export tailored resumes in PDF & Word formats'
       ],
-      ctaText: user?.is_pro ? 'Your Current Plan ✓' : 'Get Pro Access',
-      ctaAction: () => {
-        if (user?.is_pro) {
-          navigate('/dashboard');
-        } else {
-          handleProClick();
-        }
-      }
+      ctaText: 'Get Pro Access',
+      ctaAction: () => handleProClick()
     },
     {
       name: 'Campus / Enterprise',
@@ -88,9 +86,7 @@ export const PricingPage: React.FC = () => {
         'API access for campus placement portals'
       ],
       ctaText: 'Contact Campus Team',
-      ctaAction: () => {
-        window.location.href = 'mailto:support@careerpathai.local?subject=Campus%20Inquiry';
-      }
+      ctaAction: () => setIsCampusModalOpen(true)
     }
   ];
 
@@ -323,6 +319,12 @@ export const PricingPage: React.FC = () => {
         onClose={handleModalClose}
         onSuccess={handlePaymentSuccess}
         defaultPlan={selectedPlanForPayment}
+      />
+
+      {/* Campus / Enterprise Inquiry Modal */}
+      <CampusInquiryModal
+        isOpen={isCampusModalOpen}
+        onClose={() => setIsCampusModalOpen(false)}
       />
 
       {/* Footer */}
