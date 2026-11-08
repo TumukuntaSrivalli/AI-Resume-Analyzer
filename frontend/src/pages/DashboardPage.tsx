@@ -13,7 +13,8 @@ import {
   Edit3,
   Award,
   Layers,
-  RotateCcw
+  RotateCcw,
+  Zap
 } from 'lucide-react';
 import { CircularProgressbar, buildStyles } from 'react-circular-progressbar';
 import { useTheme } from '../context/ThemeContext';
@@ -89,9 +90,44 @@ export const DashboardPage = () => {
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'var(--primary)', background: 'var(--primary-glow)', padding: '4px 12px', borderRadius: '100px', fontSize: '0.8rem', fontWeight: 600, marginBottom: '8px' }}>
               <LayoutDashboard size={14} /> Career Operating System
             </div>
-            <h1 style={{ fontSize: '2.2rem', fontWeight: 800, margin: '0 0 6px 0', letterSpacing: '-0.02em' }}>
-              Welcome, {displayName}
-            </h1>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '6px', flexWrap: 'wrap' }}>
+              <h1 style={{ fontSize: '2.2rem', fontWeight: 800, margin: 0, letterSpacing: '-0.02em' }}>
+                Welcome, {displayName}
+              </h1>
+              {user?.is_pro ? (
+                <span
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '4px',
+                    fontSize: '0.72rem',
+                    fontWeight: 800,
+                    background: 'var(--lime)',
+                    color: '#0d1117',
+                    padding: '3px 10px',
+                    borderRadius: '100px',
+                    letterSpacing: '0.04em'
+                  }}
+                >
+                  <Zap size={13} />
+                  <span>PRO MEMBER</span>
+                </span>
+              ) : (
+                <span
+                  style={{
+                    fontSize: '0.72rem',
+                    fontWeight: 600,
+                    background: 'var(--card-bg)',
+                    border: '1px solid var(--border-color)',
+                    color: 'var(--text-muted)',
+                    padding: '3px 10px',
+                    borderRadius: '100px'
+                  }}
+                >
+                  Free Starter
+                </span>
+              )}
+            </div>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.98rem', margin: 0, maxWidth: '640px' }}>
               {isEmptyUser
                 ? 'Your intelligent workspace for resume auditing, skill gap benchmarking, and career roadmap mastery.'

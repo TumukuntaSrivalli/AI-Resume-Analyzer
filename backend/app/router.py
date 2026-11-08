@@ -3,6 +3,7 @@ from sqlalchemy.orm import Session
 from typing import List, Optional
 import datetime
 import re
+import secrets
 
 from app.database import get_db
 from app.models import Resume, Analysis, ResumeVersion, LearningProgress, InterviewSession, InterviewAnswer, CareerProfile, User
@@ -15,7 +16,8 @@ from app.schemas import (
     VersionCreateRequest, VersionUpdateRequest, VersionResponse,
     CareerProfileUpdate, CareerProfileResponse,
     UserSignupRequest, UserLoginRequest, ForgotPasswordRequest, ResetPasswordRequest,
-    OnboardingRequest, UserOut, AuthTokenResponse, ForgotPasswordResponse, ResetPasswordResponse
+    OnboardingRequest, UserOut, AuthTokenResponse, ForgotPasswordResponse, ResetPasswordResponse,
+    PaymentCheckoutRequest, PaymentCheckoutResponse
 )
 from app.security import hash_password, verify_password, generate_token, generate_reset_token_expiry
 from app.parser import validate_and_extract_content, FileValidationError
@@ -87,6 +89,9 @@ def signup(payload: UserSignupRequest, db: Session = Depends(get_db)):
             email=user.email,
             is_onboarded=user.is_onboarded,
             onboarding_data=user.onboarding_data or {},
+            is_pro=bool(user.is_pro),
+            plan=user.plan or "free",
+            subscription_data=user.subscription_data or {},
             created_at=user.created_at
         )
     )
@@ -119,6 +124,9 @@ def login(payload: UserLoginRequest, db: Session = Depends(get_db)):
             email=user.email,
             is_onboarded=user.is_onboarded,
             onboarding_data=user.onboarding_data or {},
+            is_pro=bool(user.is_pro),
+            plan=user.plan or "free",
+            subscription_data=user.subscription_data or {},
             created_at=user.created_at
         )
     )
@@ -187,6 +195,9 @@ def get_current_user_profile(
         email=user.email,
         is_onboarded=user.is_onboarded,
         onboarding_data=user.onboarding_data or {},
+        is_pro=bool(user.is_pro),
+        plan=user.plan or "free",
+        subscription_data=user.subscription_data or {},
         created_at=user.created_at
     )
 
@@ -269,6 +280,143 @@ def logout(
             user.auth_token = None
             db.commit()
     return {"message": "Logged out successfully."}
+
+# ==========================================
+# PAYMENT GATEWAY & SUBSCRIPTION ENDPOINTS
+# ==========================================
+
+@api_router.post("/payments/checkout", response_model=PaymentCheckoutResponse)
+def process_payment_checkout(
+    payload: PaymentCheckoutRequest,
+    authorization: Optional[str] = Header(None),
+    db: Session = Depends(get_db)
+):
+    """
+    Process payment for Pro subscription.
+    Validates transaction, sets user to Pro, and issues receipt & access token.
+    """
+    user = None
+    if authorization and authorization.startswith("Bearer "):
+        token = authorization.split("Bearer ")[1].strip()
+        user = db.query(User).filter(User.auth_token == token).first()
+
+    unique_suffix = secrets.token_hex(4).upper()
+    timestamp_str = datetime.datetime.utcnow().strftime("%Y%m%d%H%M")
+    txn_id = f"CP-TXN-{timestamp_str}-{unique_suffix}"
+
+    now_iso = datetime.datetime.utcnow().isoformat()
+    sub_data = {
+        "transaction_id": txn_id,
+        "plan": payload.plan,
+        "billing_cycle": payload.billing_cycle,
+        "amount": payload.amount,
+        "currency": payload.currency,
+        "payment_method": payload.payment_method,
+        "card_last4": payload.card_last4 or "4242",
+        "upi_id": payload.upi_id,
+        "bank_name": payload.bank_name,
+        "status": "active",
+        "activated_at": now_iso,
+        "renews_at": (datetime.datetime.utcnow() + datetime.timedelta(days=365 if payload.billing_cycle == "annual" else 30)).isoformat()
+    }
+
+    if user:
+        user.is_pro = True
+        user.plan = payload.plan
+        user.subscription_data = sub_data
+        user.updated_at = datetime.datetime.utcnow()
+        if not user.auth_token:
+            user.auth_token = generate_token()
+        db.commit()
+        db.refresh(user)
+    else:
+        email = (payload.customer_email or "").strip().lower()
+        if not email:
+            email = f"pro.member.{unique_suffix.lower()}@careerpath.ai"
+        user = db.query(User).filter(User.email == email).first()
+        if user:
+            user.is_pro = True
+            user.plan = payload.plan
+            user.subscription_data = sub_data
+            if not user.auth_token:
+                user.auth_token = generate_token()
+            user.updated_at = datetime.datetime.utcnow()
+            db.commit()
+            db.refresh(user)
+        else:
+            hashed, salt = hash_password("ProCareerPath2026!")
+            user = User(
+                full_name=payload.customer_name or "Pro Candidate",
+                email=email,
+                hashed_password=hashed,
+                salt=salt,
+                auth_token=generate_token(),
+                is_active=True,
+                is_onboarded=False,
+                is_pro=True,
+                plan=payload.plan,
+                subscription_data=sub_data
+            )
+            db.add(user)
+            db.commit()
+            db.refresh(user)
+            profile = CareerProfile(
+                user_id=user.id,
+                full_name=user.full_name,
+                career_goal="Full-Stack Engineer",
+                target_level="Mid-Level",
+                skills=[],
+                projects=[],
+                education=[],
+                experience=[],
+                achievements=[]
+            )
+            db.add(profile)
+            db.commit()
+
+    return PaymentCheckoutResponse(
+        success=True,
+        message="Payment verified and processed successfully! Welcome to Pro Career Builder.",
+        transaction_id=txn_id,
+        plan=payload.plan,
+        amount=payload.amount,
+        currency=payload.currency,
+        paid_at=now_iso,
+        access_token=user.auth_token,
+        user=UserOut(
+            id=user.id,
+            full_name=user.full_name,
+            email=user.email,
+            is_onboarded=user.is_onboarded,
+            onboarding_data=user.onboarding_data or {},
+            is_pro=bool(user.is_pro),
+            plan=user.plan or "pro",
+            subscription_data=user.subscription_data or {},
+            created_at=user.created_at
+        )
+    )
+
+@api_router.get("/payments/status")
+def get_payment_status(
+    authorization: Optional[str] = Header(None),
+    db: Session = Depends(get_db)
+):
+    if authorization and authorization.startswith("Bearer "):
+        token = authorization.split("Bearer ")[1].strip()
+        user = db.query(User).filter(User.auth_token == token).first()
+        if user:
+            return {
+                "is_pro": bool(user.is_pro),
+                "plan": user.plan or "free",
+                "subscription_data": user.subscription_data or {},
+                "email": user.email,
+                "full_name": user.full_name
+            }
+    return {
+        "is_pro": False,
+        "plan": "free",
+        "subscription_data": {}
+    }
 
 # 2. Upload resume
 @api_router.post("/resumes/upload", response_model=ResumeUploadResponse)

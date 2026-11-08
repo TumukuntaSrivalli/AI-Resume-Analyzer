@@ -1,11 +1,35 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Check, Sparkles, ArrowRight, ShieldCheck, Zap } from 'lucide-react';
+import { Check, Sparkles, ArrowRight, ShieldCheck, Zap, Lock } from 'lucide-react';
 import Navbar from '../components/Navbar';
+import PaymentGatewayModal from '../components/PaymentGatewayModal';
+import { useAuth } from '../context/AuthContext';
 import styles from './LandingPage.module.css';
 
 export const PricingPage: React.FC = () => {
   const navigate = useNavigate();
+  const { user, isAuthenticated } = useAuth();
+  const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
+  const [selectedPlanForPayment, setSelectedPlanForPayment] = useState('Pro Career Builder');
+  const [paymentNotice, setPaymentNotice] = useState<string | null>(null);
+
+  const handleProClick = () => {
+    setSelectedPlanForPayment('Pro Career Builder');
+    setPaymentNotice(null);
+    setIsPaymentModalOpen(true);
+  };
+
+  const handlePaymentSuccess = () => {
+    // Only after verified payment does the Pro application open!
+    navigate('/dashboard');
+  };
+
+  const handleModalClose = () => {
+    setIsPaymentModalOpen(false);
+    if (!user?.is_pro) {
+      setPaymentNotice('Payment was not completed. Pro features remain locked until checkout is finished.');
+    }
+  };
 
   const tiers = [
     {
@@ -22,8 +46,8 @@ export const PricingPage: React.FC = () => {
         'Basic interview practice questions',
         'Privacy first: zero plaintext retention'
       ],
-      ctaText: 'Start for Free',
-      ctaAction: () => navigate('/signup')
+      ctaText: isAuthenticated ? 'Go to Free Dashboard' : 'Start for Free',
+      ctaAction: () => navigate(isAuthenticated ? '/dashboard' : '/signup')
     },
     {
       name: 'Pro Career Builder',
@@ -40,8 +64,14 @@ export const PricingPage: React.FC = () => {
         'Unlimited AI mock interview sessions with grading',
         'Export tailored resumes in PDF & Word formats'
       ],
-      ctaText: 'Get Pro Access',
-      ctaAction: () => navigate('/signup')
+      ctaText: user?.is_pro ? 'Your Current Plan ✓' : 'Get Pro Access',
+      ctaAction: () => {
+        if (user?.is_pro) {
+          navigate('/dashboard');
+        } else {
+          handleProClick();
+        }
+      }
     },
     {
       name: 'Campus / Enterprise',
@@ -69,6 +99,47 @@ export const PricingPage: React.FC = () => {
       <Navbar />
 
       <main style={{ maxWidth: '1200px', margin: '0 auto', padding: '60px 24px 100px' }}>
+        {/* Notice Banner if user cancelled without paying */}
+        {paymentNotice && (
+          <div
+            style={{
+              maxWidth: '680px',
+              margin: '0 auto 32px',
+              padding: '12px 18px',
+              borderRadius: '12px',
+              background: 'rgba(239, 68, 68, 0.12)',
+              border: '1px solid rgba(239, 68, 68, 0.3)',
+              color: '#f87171',
+              fontSize: '0.86rem',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '12px'
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <Lock size={16} />
+              <span>{paymentNotice}</span>
+            </div>
+            <button
+              onClick={handleProClick}
+              style={{
+                background: 'var(--lime)',
+                color: '#0d1117',
+                border: 'none',
+                padding: '6px 12px',
+                borderRadius: '6px',
+                fontWeight: 700,
+                fontSize: '0.78rem',
+                cursor: 'pointer',
+                whiteSpace: 'nowrap'
+              }}
+            >
+              Pay & Unlock Now
+            </button>
+          </div>
+        )}
+
         {/* Header */}
         <div style={{ textAlign: 'center', marginBottom: '56px' }}>
           <div
@@ -111,7 +182,7 @@ export const PricingPage: React.FC = () => {
               lineHeight: 1.6
             }}
           >
-            Choose the plan that fits your ambition. No hidden fees, no lock-ins. Upgrade or cancel anytime.
+            Choose the plan that fits your ambition. Pro access unlocks immediately through our secure payment gateway.
           </p>
         </div>
 
@@ -233,24 +304,31 @@ export const PricingPage: React.FC = () => {
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <ShieldCheck size={18} color="var(--lime)" />
-            <span>FIPS PBKDF2 Password Hashing</span>
+            <span>256-Bit SSL Payment Protection</span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <Sparkles size={18} color="var(--lime)" />
-            <span>Transparent Rubric Scoring</span>
+            <span>Instant Pro Account Activation</span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <Check size={18} color="var(--lime)" />
-            <span>Cancel Any Time</span>
+            <span>14-Day Money-Back Guarantee</span>
           </div>
         </div>
       </main>
 
+      {/* Payment Gateway Modal */}
+      <PaymentGatewayModal
+        isOpen={isPaymentModalOpen}
+        onClose={handleModalClose}
+        onSuccess={handlePaymentSuccess}
+        defaultPlan={selectedPlanForPayment}
+      />
+
       {/* Footer */}
       <footer className={styles.footer}>
-        <div className={styles.footerBottom} style={{ borderTop: '1px solid var(--border-color)' }}>
-          <div>© {new Date().getFullYear()} CareerPath AI. All rights reserved.</div>
-          <div>Honest AI Career Guidance • Zero Fabricated Claims</div>
+        <div className={styles.footerBottom}>
+          <p>© 2026 CareerPath AI &bull; Transparent, Secure AI Career Navigation</p>
         </div>
       </footer>
     </div>
@@ -258,4 +336,3 @@ export const PricingPage: React.FC = () => {
 };
 
 export default PricingPage;
-

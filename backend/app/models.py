@@ -17,6 +17,9 @@ class User(Base):
     is_active = Column(Boolean, default=True)
     is_onboarded = Column(Boolean, default=False)
     onboarding_data = Column(JSON, default=dict)
+    is_pro = Column(Boolean, default=False)
+    plan = Column(String(50), default="free")
+    subscription_data = Column(JSON, default=dict)
     created_at = Column(DateTime, default=datetime.datetime.utcnow)
     updated_at = Column(DateTime, default=datetime.datetime.utcnow, onupdate=datetime.datetime.utcnow)
 

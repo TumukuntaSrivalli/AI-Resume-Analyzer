@@ -398,6 +398,9 @@ class UserOut(BaseModel):
     email: str
     is_onboarded: bool
     onboarding_data: Optional[Dict[str, Any]] = None
+    is_pro: bool = False
+    plan: str = "free"
+    subscription_data: Optional[Dict[str, Any]] = None
     created_at: datetime.datetime
 
 
@@ -417,4 +420,30 @@ class ForgotPasswordResponse(BaseModel):
 class ResetPasswordResponse(BaseModel):
     message: str
     success: bool
+
+
+class PaymentCheckoutRequest(BaseModel):
+    plan: str = "pro"
+    billing_cycle: str = "monthly"  # "monthly" | "annual"
+    amount: float = 12.00
+    currency: str = "USD"
+    payment_method: str = "card"    # "card" | "upi" | "netbanking" | "wallet"
+    customer_email: Optional[str] = None
+    customer_name: Optional[str] = None
+    card_last4: Optional[str] = "4242"
+    upi_id: Optional[str] = None
+    bank_name: Optional[str] = None
+
+
+class PaymentCheckoutResponse(BaseModel):
+    success: bool
+    message: str
+    transaction_id: str
+    plan: str
+    amount: float
+    currency: str
+    paid_at: str
+    access_token: Optional[str] = None
+    user: Optional[UserOut] = None
+
 

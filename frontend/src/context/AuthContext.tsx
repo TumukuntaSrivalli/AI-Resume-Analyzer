@@ -6,6 +6,9 @@ export interface UserProfile {
   full_name: string;
   email: string;
   is_onboarded: boolean;
+  is_pro?: boolean;
+  plan?: string;
+  subscription_data?: any;
   onboarding_data?: {
     full_name?: string;
     education_level?: string;
@@ -52,6 +55,7 @@ interface AuthContextType {
   logout: () => Promise<void>;
   saveOnboarding: (data: OnboardingPayload) => Promise<any>;
   refreshUser: () => Promise<void>;
+  upgradeToPro: (paymentResult: { token?: string; user?: UserProfile }) => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -150,6 +154,18 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     return res.data;
   };
 
+  const upgradeToPro = (paymentResult: { token?: string; user?: UserProfile }) => {
+    if (paymentResult.token) {
+      localStorage.setItem('careerpath_token', paymentResult.token);
+      setToken(paymentResult.token);
+    }
+    if (paymentResult.user) {
+      setUser(paymentResult.user);
+    } else {
+      setUser((prev) => (prev ? { ...prev, is_pro: true, plan: 'pro' } : null));
+    }
+  };
+
   return (
     <AuthContext.Provider
       value={{
@@ -161,7 +177,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         signup,
         logout,
         saveOnboarding,
-        refreshUser
+        refreshUser,
+        upgradeToPro
       }}
     >
       {children}

@@ -310,6 +310,22 @@ export const Navbar: React.FC = () => {
                   {user.full_name ? user.full_name.charAt(0).toUpperCase() : 'U'}
                 </div>
                 <span>{user.full_name ? user.full_name.split(' ')[0] : 'Profile'}</span>
+                {user.is_pro && (
+                  <span
+                    style={{
+                      fontSize: '0.64rem',
+                      fontWeight: 800,
+                      background: 'var(--lime)',
+                      color: '#0d1117',
+                      padding: '2px 6px',
+                      borderRadius: '4px',
+                      letterSpacing: '0.04em',
+                      lineHeight: 1
+                    }}
+                  >
+                    PRO
+                  </span>
+                )}
                 <span
                   className={`${styles.dropdownChevron} ${
                     userDropdownOpen ? styles.dropdownChevronOpen : ''
