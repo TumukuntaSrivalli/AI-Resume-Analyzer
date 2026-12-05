@@ -68,7 +68,7 @@ const CustomSelect: React.FC<CustomSelectProps> = ({ label, value, options, onCh
           justifyContent: 'space-between',
           padding: '12px 16px',
           borderRadius: '10px',
-          border: open ? '1px solid var(--lime)' : '1px solid var(--border-color)',
+          border: open ? '1px solid var(--primary)' : '1px solid var(--border-color)',
           background: 'var(--bg-surface)',
           color: 'var(--text-primary)',
           fontSize: '0.95rem',
@@ -150,7 +150,7 @@ const CustomSelect: React.FC<CustomSelectProps> = ({ label, value, options, onCh
                 }}
               >
                 <span>{opt.label}</span>
-                {isSelected && <Check size={16} color="var(--lime)" />}
+                {isSelected && <Check size={16} color="var(--primary)" />}
               </button>
             );
           })}
@@ -241,7 +241,7 @@ export const InterviewPage = () => {
       <main style={{ maxWidth: '1200px', margin: '0 auto', padding: '40px 24px 80px' }}>
         {/* Header Breadcrumb & Sanskrit Title */}
         <div style={{ marginBottom: '32px' }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 14px', borderRadius: '100px', background: 'var(--primary-subtle)', color: 'var(--lime)', fontSize: '0.82rem', fontWeight: 600, marginBottom: '16px', border: '1px solid var(--lime-border)' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 14px', borderRadius: '100px', background: 'var(--primary-subtle)', color: 'var(--primary)', fontSize: '0.82rem', fontWeight: 600, marginBottom: '16px', border: '1px solid var(--lime-border)' }}>
             <Terminal size={14} />
             <span>Technical &amp; Behavioral Mock Arena</span>
           </div>
@@ -346,7 +346,7 @@ export const InterviewPage = () => {
             border: '1px dashed var(--border-color)',
             borderRadius: '16px'
           }}>
-            <Terminal size={48} style={{ color: 'var(--lime)', marginBottom: '16px', opacity: 0.8 }} />
+            <Terminal size={48} style={{ color: 'var(--primary)', marginBottom: '16px', opacity: 0.8 }} />
             <h3 style={{ fontSize: '1.25rem', fontWeight: 700, margin: '0 0 8px 0' }}>No active interview session</h3>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', maxWidth: '480px', margin: '0 auto 20px' }}>
               Select your target role and seniority level above, then click &ldquo;Generate Mock Questions&rdquo; to launch realistic practice prompts.
@@ -362,7 +362,7 @@ export const InterviewPage = () => {
                 <span style={{ fontSize: '0.85rem', fontWeight: 700, textTransform: 'uppercase', color: 'var(--text-muted)' }}>
                   Session Questions ({questions.length})
                 </span>
-                <span style={{ fontSize: '0.78rem', color: 'var(--lime)' }}>
+                <span style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--primary)' }}>
                   Session #{sessionId}
                 </span>
               </div>
@@ -382,7 +382,7 @@ export const InterviewPage = () => {
                         padding: '16px',
                         borderRadius: '12px',
                         background: isSelected ? 'var(--sidebar-active-bg)' : 'var(--card-bg)',
-                        border: isSelected ? '1px solid var(--lime)' : '1px solid var(--border-color)',
+                        border: isSelected ? '1px solid var(--primary)' : '1px solid var(--border-color)',
                         cursor: 'pointer',
                         transition: 'all 0.18s ease'
                       }}
@@ -395,11 +395,11 @@ export const InterviewPage = () => {
                           fontWeight: 700,
                           textTransform: 'uppercase',
                           background: 'var(--primary-subtle)',
-                          color: 'var(--lime)'
+                          color: 'var(--primary)'
                         }}>
                           {q.category}
                         </span>
-                        <ChevronRight size={16} style={{ color: isSelected ? 'var(--lime)' : 'var(--text-muted)' }} />
+                        <ChevronRight size={16} style={{ color: isSelected ? 'var(--primary)' : 'var(--text-muted)' }} />
                       </div>
                       <p style={{ margin: 0, fontSize: '0.92rem', fontWeight: 600, color: isSelected ? 'var(--text-primary)' : 'var(--text-muted)', lineHeight: 1.5 }}>
                         {q.question}
@@ -426,7 +426,7 @@ export const InterviewPage = () => {
                     border: 'none',
                     padding: 0,
                     cursor: 'pointer',
-                    color: 'var(--lime)',
+                    color: 'var(--primary)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
@@ -461,7 +461,7 @@ export const InterviewPage = () => {
                   boxShadow: 'var(--shadow-md)'
                 }}>
                   <div style={{ marginBottom: '16px' }}>
-                    <div style={{ fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--lime)', fontWeight: 700, marginBottom: '4px' }}>
+                    <div style={{ fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--primary)', fontWeight: 700, marginBottom: '4px' }}>
                       Active Prompt • {activeQuestion.category}
                     </div>
                     <h3 style={{ fontSize: '1.15rem', fontWeight: 700, margin: '0 0 10px 0', lineHeight: 1.4 }}>
@@ -473,7 +473,7 @@ export const InterviewPage = () => {
                       borderRadius: '8px', 
                       fontSize: '0.82rem', 
                       color: 'var(--text-muted)',
-                      borderLeft: '3px solid var(--lime)'
+                      borderLeft: '3px solid var(--primary)'
                     }}>
                       <strong>Rubric Focus:</strong> {activeQuestion.star_hint}
                     </div>
@@ -542,7 +542,7 @@ export const InterviewPage = () => {
                       marginTop: '20px'
                     }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '16px' }}>
-                        <CheckCircle2 size={18} color="var(--lime)" />
+                        <CheckCircle2 size={18} color="var(--primary)" />
                         <h4 style={{ margin: 0, fontSize: '1rem', fontWeight: 700 }}>Rubric Feedback &amp; Score</h4>
                       </div>
 
@@ -550,7 +550,7 @@ export const InterviewPage = () => {
                       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '14px', marginBottom: '20px' }}>
                         <div style={{ background: 'var(--card-bg)', padding: '14px', borderRadius: '10px', textAlign: 'center', border: '1px solid var(--border-color)' }}>
                           <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>Clarity</div>
-                          <div style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--lime)', marginTop: '4px' }}>
+                          <div style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--primary)', marginTop: '4px' }}>
                             {evaluation.clarity_score}/100
                           </div>
                         </div>
